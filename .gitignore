@@ -1,0 +1,14 @@
+/build*/
+/bin/
+/dist/
+/Intermediate/
+/EditorCache/
+/Cache/
+/Log/
+/Save/
+/Ludork-startup-error.log
+/Main.ini
+/Main.plist
+/CMakeUserPresets.json
+**/__pycache__/
+.DS_Store

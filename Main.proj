@@ -1,0 +1,9 @@
+{
+  "version": "v1.0",
+  "Cpp": true,
+  "packaging": {
+    "version": "1.0.0",
+    "dev": false
+  },
+  "IndividualWindow": true
+}
