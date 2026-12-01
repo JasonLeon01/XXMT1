@@ -19,8 +19,8 @@
 ---@field private _localeChangedToken               integer | nil
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 ---@field private _mapInputBlockFrames              integer
----@field _pickup Source.Windows.WindowPickup | nil
----@field _towerVolume number | nil
+---@field _pickup                                   Source.Windows.WindowPickup | nil
+---@field _towerVolume                              number | nil
 local Scene = {}
 
 ---@param kind string
@@ -40,7 +40,6 @@ function Scene:toggleTowerMusic() end
 ---@param itemName string
 ---@return Engine.AsyncOperation
 function Scene:showPickup(itemName) end
-
 
 ---@return Engine.AsyncOperation
 function Scene:openPlayerName() end
@@ -156,6 +155,15 @@ function Scene:showVoiceMessage(name, message, voiceFileName, refActor, minDista
 ---@param localeArgs?  table<string, any>
 ---@return Engine.AsyncOperation
 function Scene:showSelection(name, options, refActor, allowCancel, localeArgs) end
+
+---@param name        string
+---@param message     string
+---@param options     string[]
+---@param speaker     Engine.Actor | nil
+---@param allowCancel boolean
+---@param cursorX?    number
+---@return Engine.AsyncOperation
+function Scene:showDialogueChoice(name, message, options, speaker, allowCancel, cursorX) end
 
 ---@brief Apply a loaded game instance and force-reload the cached map.
 ---

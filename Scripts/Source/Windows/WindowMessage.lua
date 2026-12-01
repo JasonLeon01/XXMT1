@@ -1,30 +1,38 @@
+local Engine = require("Engine")
 local FlashUI = require("Source.Windows.FlashUI")
 local Locale = require("Source.Locale.Core")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.WindowMessage")
+local WindowBase = require("Internal.UIBase.WindowBase")
 
 ---@type fun(key: string): string
 local getText = Locale.GetContent
+local PAGE_LINES = 4
 
 ---@class Source.Windows.WindowMessage.Controller
 local Controller = {}
-Controller.windowOptions = { hidden = true, focusable = true }
+Controller.windowOptions = {
+    hidden = true,
+    focusable = true,
+    frame = "SpeechFrame",
+    content = "Content",
+    returnButton = false
+}
 
 function Controller:init()
     self._inDialogue = false
     self._options = {}
+    self._lines = {}
+    self._page = 1
+    self.host:setPauseMarkEnabled(false)
 end
 
 function Controller:bind()
-    FlashUI.Bind(self, "Advance", function (owner)
-        if #owner._options == 0 then
-            owner:confirmMessage()
-        end
-    end)
-    FlashUI.Bind(self, "Return", self.onReturn)
+    FlashUI.Bind(self, "Advance", self.confirmMessage)
+    FlashUI.Bind(self, "AdvanceChoice", self.confirmMessage)
     for index = 1, 4 do
-        FlashUI.Bind(self, "Option" .. index, function (owner)
-            if owner._options[index] ~= nil then
+        FlashUI.Bind(self, "Choose" .. index, function (owner)
+            if owner:_choosing() and owner._options[index] ~= nil then
                 owner:_finish(index - 1)
             end
         end)
@@ -35,8 +43,16 @@ function Controller:isInDialogue()
     return self._inDialogue
 end
 
+function Controller:_moreText()
+    return #self._lines > self._page * PAGE_LINES
+end
+
+function Controller:_choosing()
+    return #self._options > 0 and not self:_moreText()
+end
+
 function Controller:isAwaitingMessageConfirm()
-    return self._inDialogue and #self._options == 0
+    return self._inDialogue and not self:_choosing()
 end
 
 function Controller:getSelectionResult()
@@ -44,17 +60,22 @@ function Controller:getSelectionResult()
 end
 
 function Controller:confirmMessage()
-    if self:isAwaitingMessageConfirm() then
-        self:_finish(0)
-        return true
+    if not self:isAwaitingMessageConfirm() then
+        return false
     end
-    return false
+    if self:_moreText() then
+        self._page = self._page + 1
+        self:_showPage()
+    else
+        self:_finish(0)
+    end
+    return true
 end
 
 function Controller:cancelDialogue()
     self._inDialogue = false
     self._onFinished = nil
-    FlashUI.Show(self.host, false)
+    self.host:hideImmediate()
 end
 
 function Controller:_finish(index)
@@ -70,121 +91,116 @@ function Controller:_finish(index)
 end
 
 function Controller:onReturn()
-    if self:isAwaitingMessageConfirm() then
+    if #self._options > 0 then
+        if self._allowCancel then
+            self:_finish(-1)
+        end
+    else
         self:confirmMessage()
-    elseif self._allowCancel then
-        self:_finish(-1)
     end
 end
 
-function Controller:_start(done, cancel)
+function Controller:_start(presentation, done, allowCancel)
     self._selectionResult = nil
-    self._allowCancel = cancel
+    self._allowCancel = allowCancel
     self._onFinished = done
     self._inDialogue = true
     self._index = 1
+    self._page = 1
     self._armed = false
+    self._presentation = presentation
     FlashUI.Show(self.host, true)
 end
 
-function Controller:setMessage(_, name, message, done, key)
-    self:_start(done, true)
-    self._key = key
+function Controller:setMessage(presentation, name, message, done)
+    self:_start(presentation, done, true)
     self:refreshMessage(name, message)
 end
 
-function Controller:setSelection(_, name, options, allowCancel, done, key)
-    self:_start(done, allowCancel ~= false)
-    self._key = key
-    self:refreshSelection(name, options)
+function Controller:setSelection(presentation, name, message, options, allowCancel, done)
+    self:_start(presentation, done, allowCancel ~= false)
+    self:refreshSelection(name, message, options)
 end
 
 function Controller:refreshMessage(name, message)
     self._options = {}
-    self._name = name
-    self._message = message
-    self:_layout()
+    self:_setContent(name, message)
 end
 
-function Controller:refreshSelection(name, options)
+function Controller:refreshSelection(name, message, options)
+    assert(#options <= 4, "WindowMessage supports up to four choices")
     self._options = options
-    self._name = ""
-    self._message = name
-    self:_layout()
+    self:_setContent(name, message)
 end
 
-function Controller:_layout()
-    local id = (self._key or ""):match("TOWER_%u+_(%d+)")
-    local chosen = false
-    local choices = #self._options > 0
-    if choices then
-        local merchants = { ["1467"] = "TOWER_GEM_SELLER", ["1497"] = "TOWER_TEXT_1496", ["1551"] = "TOWER_TEXT_1490" }
-        self._name = merchants[id] and getText(merchants[id]) or ""
+function Controller:_setContent(name, message)
+    local choice = #self._options > 0
+    self._group = choice and "Choice" or "Speech"
+    local group = self._group
+    self.ui.controls.Speech:setVisible(not choice)
+    self.ui.controls.Speech:setActive(not choice)
+    self.ui.controls.Choice:setVisible(choice)
+    self.ui.controls.Choice:setActive(choice)
+    local x = choice and 255 or 237
+    local y = choice and 63 or self._presentation.lower and 223 or 65
+    self.host:setPosition(sf.Vector2f.new(x, y))
+    local panel = choice and self.ui.controls.Choice or self.ui.controls.Speech
+    self.host:resize(panel:getSize())
+    self.host:setView(self.host:getDefaultView())
+    self:setText(group .. "Name", name)
+    self:setText("ContinueText", getText("FLASH_TEXT_250"))
+
+    local portrait = self:requireControl(group .. "Portrait")
+    ---@cast portrait Engine.CharacterView
+    local texture = self._presentation.texture
+    self:requireControl(group .. "PortraitMount"):setVisible(texture ~= nil)
+    portrait:setVisible(texture ~= nil)
+    if texture ~= nil then
+        portrait:setCharacter(
+            texture, self._presentation.rect, sf.Vector2f.new(1, 1), self._presentation.animated,
+            self._presentation.interval
+        )
     end
-    local fields = { "DialoguePanel", "Speaker", "Message", "Options" }
-    local defaultPos = sf.Vector2f.new(237, 63)
-    FlashUI.RefreshText(self)
-    for name, control in pairs(self.ui.controls) do
-        local symbol, top, messageHash, speakerHash, optionHash = name:match("^Page(%d+)Y(%d+)M(%x+)N(%x+)O(%x+)$")
-        if symbol ~= nil then
-            local match = symbol == id and FlashUI.Digest(self._message) == messageHash
-                and (FlashUI.Digest(self._name) == speakerHash) and (not choices
-                    or FlashUI.Digest(table.concat(self._options, "\n")) == optionHash)
-                and FlashUI.Digest(getText("FLASH_TEXT_250")) == "ee3acd89"
-            control:setVisible(match)
-            if match then
-                chosen = true
-                defaultPos = sf.Vector2f.new(237, assert(tonumber(top)))
-            end
-        end
+
+    local firstLine = self:requireControl(group .. "Line1")
+    ---@cast firstLine Engine.PlainText
+    local wrapped = Engine.TextLayout.wrapPlainText(message:gsub("\\n", "\n"), choice and 154 or 199, firstLine)
+    self._lines = {}
+    for line in (wrapped .. "\n"):gmatch("([^\n]*)\n") do
+        self._lines[#self._lines + 1] = line
     end
-    self.host:setPosition(defaultPos)
-    for _, name in ipairs(fields) do
-        self.ui.controls[name]:setVisible(not chosen)
+    self._page = math.min(self._page, math.max(1, math.ceil(#self._lines / PAGE_LINES)))
+    self:_showPage()
+end
+
+function Controller:_showPage()
+    for row = 1, PAGE_LINES do
+        local line = self._lines[(self._page - 1) * PAGE_LINES + row]
+        self:setText(self._group .. "Line" .. row, line or "")
     end
-    if not chosen then
-        self:setText("Speaker", self._name)
-        self:setText("Message", self._message)
-        self:setText("Options", table.concat(self._options, "\n"))
-    end
-    for name, control in pairs(self.ui.controls) do
-        if name:match("^DialogueText250") then
-            control:setVisible(
-                not chosen and not choices
-                    and ((name:match("Ink_") ~= nil) == (FlashUI.Digest(getText("FLASH_TEXT_250")) == "ee3acd89"))
-            )
-        end
-    end
-    self.ui.controls.Advance:setVisible(not choices)
-    self.ui.controls.Advance:setActive(not choices)
-    self.ui.controls.OptionCursor:setVisible(choices)
-    for index = 1, 4 do
-        local hit = self:requireControl("Option" .. index)
+    local choosing = self:_choosing()
+    self:setText("ChoiceContinue", (not choosing and self:_moreText()) and getText("FLASH_TEXT_250") or "")
+    self.ui.controls.ChoiceCursor:setVisible(choosing)
+    self.ui.controls.AdvanceChoice:setActive(not choosing)
+    self.ui.controls.AdvanceChoice:setVisible(not choosing)
+    for i = 1, 4 do
+        local available = choosing and self._options[i] ~= nil
+        self:setText("ChoiceText" .. i, available and self._options[i] or "")
+        local hit = self:requireControl("Choose" .. i)
         ---@cast hit Engine.Button
-        hit:setActive(index <= #self._options)
-        hit:setVisible(index <= #self._options)
+        hit:setVisible(available)
+        hit:setActive(available)
     end
     self.view:reflow()
-    self._choiceX = id == "1551" and 42 or 82
-    self:_positionOptions(chosen)
+    self:_moveCursor()
 end
 
-function Controller:_positionOptions(original)
-    if #self._options == 0 then
-        return
-    end
-    self._firstChoiceY = original and 125 or 62
-    for index = 1, #self._options do
-        self.ui.controls["Option" .. index]:setPosition(sf.Vector2f.new(0, self._firstChoiceY + (index - 1) * 31))
-    end
-    self.ui.controls.OptionCursor:setPosition(sf.Vector2f.new(
-            self._choiceX,
-            self._firstChoiceY + (self._index - 1) * 31
-                + 5
-        ))
+function Controller:_moveCursor()
+    self.ui.controls.ChoiceCursor:setPosition(sf.Vector2f.new(self._presentation.cursorX, 130 + (self._index - 1) * 31))
 end
 
-function Controller:onTick(_)
+function Controller:onTick(deltaTime)
+    WindowBase.onTick(self.host, deltaTime)
     if not self._inDialogue then
         return
     end
@@ -195,18 +211,18 @@ function Controller:onTick(_)
     if FlashUI.Cancel() then
         self:onReturn()
     elseif FlashUI.Confirm() then
-        self:_finish(self._index - 1)
-    elseif #self._options > 0 then
+        if self:_choosing() then
+            self:_finish(self._index - 1)
+        else
+            self:confirmMessage()
+        end
+    elseif self:_choosing() then
         local step = FlashUI.Step()
         if step ~= 0 then
             self._index = math.max(1, math.min(#self._options, self._index + step))
-            self.ui.controls.OptionCursor:setPosition(sf.Vector2f.new(
-                    self._choiceX,
-                    self._firstChoiceY + (self._index - 1) * 31
-                        + 5
-                ))
+            self:_moveCursor()
         end
     end
 end
 
-return Ui.DefineWindow(View, Controller)
+return Ui.DefineWindow(View, Controller, WindowBase)

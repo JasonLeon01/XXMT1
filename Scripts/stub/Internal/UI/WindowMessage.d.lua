@@ -2,35 +2,45 @@
 ---@meta Internal.UI.WindowMessage
 
 ---@class Internal.UIBase.GeneratedControls.WindowMessage
----@field Advance                                 Engine.Button
----@field DialoguePanel                           Engine.Image
----@field DialogueText250Ink_ee3acd89             Engine.Image
----@field DialogueText250Text                     Engine.PlainText
----@field Message                                 Engine.PlainText
----@field Option1                                 Engine.Button
----@field Option2                                 Engine.Button
----@field Option3                                 Engine.Button
----@field Option4                                 Engine.Button
----@field OptionCursor                            Engine.Image
----@field Options                                 Engine.PlainText
----@field Page1458Y65M15a4d1d4Nd744f7adO811c9dc5  Engine.Image
----@field Page1461Y65M32c241dbNd744f7adO811c9dc5  Engine.Image
----@field Page1463Y65Mdf69e1dbNd744f7adO811c9dc5  Engine.Image
----@field Page1467Y63M3beb6aacN13286468Of508cf08  Engine.Image
----@field Page1472Y65M9901022fN9d3cec08O811c9dc5  Engine.Image
----@field Page1489Y223M9c4181b1Ne0e25c2dO811c9dc5 Engine.Image
----@field Page1491Y65M44c62567Na8a18f2bO811c9dc5  Engine.Image
----@field Page1492Y65M04307be3N9d3cec08O811c9dc5  Engine.Image
----@field Page1494Y65M7ba6a112N6a989ec4O811c9dc5  Engine.Image
----@field Page1497Y63M087d94c9Nd744f7adOf508cf08  Engine.Image
----@field Page1502Y65Mbba316b6N7a9079b8O811c9dc5  Engine.Image
----@field Page1551Y63M8a59f691Na8a18f2bOb157dae5  Engine.Image
----@field Page1563Y65M5742e7e3N6a989ec4O811c9dc5  Engine.Image
----@field Return                                  Engine.Button
----@field Root                                    Engine.Canvas
----@field Speaker                                 Engine.PlainText
+---@field Advance             Engine.Button
+---@field AdvanceChoice       Engine.Button
+---@field Choice              Engine.Canvas
+---@field ChoiceContinue      Engine.PlainText
+---@field ChoiceCursor        Engine.Image
+---@field ChoiceFrame         Engine.Window
+---@field ChoiceLine1         Engine.PlainText
+---@field ChoiceLine2         Engine.PlainText
+---@field ChoiceLine3         Engine.PlainText
+---@field ChoiceLine4         Engine.PlainText
+---@field ChoiceName          Engine.PlainText
+---@field ChoiceOutline       Engine.Image
+---@field ChoicePortrait      Engine.CharacterView
+---@field ChoicePortraitMount Engine.Image
+---@field ChoiceText1         Engine.PlainText
+---@field ChoiceText2         Engine.PlainText
+---@field ChoiceText3         Engine.PlainText
+---@field ChoiceText4         Engine.PlainText
+---@field Choose1             Engine.Button
+---@field Choose2             Engine.Button
+---@field Choose3             Engine.Button
+---@field Choose4             Engine.Button
+---@field Content             Engine.Canvas
+---@field ContinueText        Engine.PlainText
+---@field Root                Engine.Canvas
+---@field Speech              Engine.Canvas
+---@field SpeechFrame         Engine.Window
+---@field SpeechLine1         Engine.PlainText
+---@field SpeechLine2         Engine.PlainText
+---@field SpeechLine3         Engine.PlainText
+---@field SpeechLine4         Engine.PlainText
+---@field SpeechName          Engine.PlainText
+---@field SpeechOutline       Engine.Image
+---@field SpeechPortrait      Engine.CharacterView
+---@field SpeechPortraitMount Engine.Image
 
 ---@class Internal.UIBase.GeneratedAssets.WindowMessage
+---@field WindowChrome    Internal.UI.Parts.Shared.WindowChrome
+---@field WindowPauseMark Internal.UI.Parts.Shared.WindowPauseMark
 
 ---@class Internal.UI.WindowMessage: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

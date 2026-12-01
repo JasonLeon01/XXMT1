@@ -12,9 +12,10 @@
 ---@field content string
 
 ---@class Source.Scenes.SceneMap.Dialogue.SelectionLocaleSource
----@field kind    "selection"
----@field context Source.Scenes.SceneMap.Dialogue.LocaleContext
----@field content string[]
+---@field kind     "selection"
+---@field context  Source.Scenes.SceneMap.Dialogue.LocaleContext
+---@field question string
+---@field content  string[]
 
 ---@class Source.Scenes.SceneMap.Dialogue
 ---@field new              fun(scene: Source.Scenes.SceneMap.SceneMap): Source.Scenes.SceneMap.Dialogue
@@ -62,7 +63,9 @@ function Dialogue:showVoiceMessage(name, message, voiceFileName, refActor, minDi
 ---@param localeArgs  table<string, any> | nil
 ---@param localVars   table<string, any>
 ---@return Engine.AsyncOperation
-function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars) end
+---@param question?   string
+---@param cursorX?    number
+function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX) end
 
 ---@return boolean
 function Dialogue:isBlocking() end

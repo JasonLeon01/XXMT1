@@ -21,13 +21,1256 @@
     "editor": {},
     "children": [
       {
-        "name": "DialoguePanel",
-        "controlId": "Engine.Image",
+        "name": "Content",
+        "controlId": "Engine.Canvas",
         "properties": {
-          "texture": "/Game/Assets/System/Flash/DialoguePanel.png"
+          "size": [
+            259,
+            259
+          ]
         },
         "editor": {},
-        "children": [],
+        "children": [
+          {
+            "name": "Speech",
+            "controlId": "Engine.Canvas",
+            "properties": {
+              "size": [
+                259,
+                131
+              ]
+            },
+            "editor": {},
+            "children": [
+              {
+                "name": "SpeechFrame",
+                "controlId": "Engine.Window",
+                "properties": {
+                  "size": [
+                    259,
+                    131
+                  ],
+                  "windowSkin": "/Game/Assets/System/Flash/DialogueStone.png",
+                  "repeated": true
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 259,
+                    "bottom": 131
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "SpeechOutline",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/SpeechOutline.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 259,
+                    "bottom": 131
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 1
+                }
+              },
+              {
+                "name": "SpeechPortrait",
+                "controlId": "Engine.CharacterView",
+                "properties": {
+                  "size": [
+                    32,
+                    32
+                  ],
+                  "texture": "",
+                  "animatable": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 14,
+                    "top": 11,
+                    "right": 32,
+                    "bottom": 32
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 2
+                }
+              },
+              {
+                "name": "SpeechPortraitMount",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/SpeechPortraitMount.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 13,
+                    "top": 10,
+                    "right": 35,
+                    "bottom": 35
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 3
+                }
+              },
+              {
+                "name": "SpeechName",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 19,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": true
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 139,
+                    "top": 8,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0.5,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "SpeechLine1",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": true
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 57,
+                    "top": 32,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "SpeechLine2",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": true
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 57,
+                    "top": 49,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "SpeechLine3",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": true
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 57,
+                    "top": 66,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "SpeechLine4",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": true
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 57,
+                    "top": 83,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "ContinueText",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 16,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 248,
+                    "top": 103,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    1,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "Advance",
+                "controlId": "Engine.Button",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/Hit.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 259,
+                    "bottom": 131
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 10
+                }
+              }
+            ],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 259,
+                "bottom": 131
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Choice",
+            "controlId": "Engine.Canvas",
+            "properties": {
+              "size": [
+                227,
+                259
+              ]
+            },
+            "editor": {},
+            "children": [
+              {
+                "name": "ChoiceFrame",
+                "controlId": "Engine.Window",
+                "properties": {
+                  "size": [
+                    227,
+                    259
+                  ],
+                  "windowSkin": "/Game/Assets/System/Flash/DialogueStone.png",
+                  "repeated": true
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 227,
+                    "bottom": 259
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "ChoiceOutline",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/ChoiceOutline.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 227,
+                    "bottom": 259
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 1
+                }
+              },
+              {
+                "name": "ChoicePortrait",
+                "controlId": "Engine.CharacterView",
+                "properties": {
+                  "size": [
+                    32,
+                    32
+                  ],
+                  "texture": "",
+                  "animatable": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 33,
+                    "top": 33,
+                    "right": 32,
+                    "bottom": 32
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 2
+                }
+              },
+              {
+                "name": "ChoicePortraitMount",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/ChoicePortraitMount.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 31,
+                    "right": 226,
+                    "bottom": 84
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 3
+                }
+              },
+              {
+                "name": "ChoiceName",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 19,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": true
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 120,
+                    "top": 8,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0.5,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "ChoiceLine1",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 70,
+                    "top": 32,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "ChoiceLine2",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 70,
+                    "top": 49,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "ChoiceLine3",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 70,
+                    "top": 66,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "ChoiceLine4",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 70,
+                    "top": 83,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "ChoiceText1",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 19,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 111,
+                    "top": 126,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0.5,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "Choose1",
+                "controlId": "Engine.Button",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/Hit.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 2,
+                    "top": 116,
+                    "right": 223,
+                    "bottom": 31
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 10
+                }
+              },
+              {
+                "name": "ChoiceText2",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 19,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 111,
+                    "top": 157,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0.5,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "Choose2",
+                "controlId": "Engine.Button",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/Hit.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 2,
+                    "top": 147,
+                    "right": 223,
+                    "bottom": 31
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 10
+                }
+              },
+              {
+                "name": "ChoiceText3",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 19,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 111,
+                    "top": 188,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0.5,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "Choose3",
+                "controlId": "Engine.Button",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/Hit.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 2,
+                    "top": 178,
+                    "right": 223,
+                    "bottom": 31
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 10
+                }
+              },
+              {
+                "name": "ChoiceText4",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 19,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 111,
+                    "top": 219,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0.5,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "Choose4",
+                "controlId": "Engine.Button",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/Hit.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 2,
+                    "top": 209,
+                    "right": 223,
+                    "bottom": 31
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 10
+                }
+              },
+              {
+                "name": "ChoiceCursor",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/ChoiceArrow.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 64,
+                    "top": 130,
+                    "right": 14,
+                    "bottom": 14
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 7
+                }
+              },
+              {
+                "name": "ChoiceContinue",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 16,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 215,
+                    "top": 227,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    1,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
+                "name": "AdvanceChoice",
+                "controlId": "Engine.Button",
+                "properties": {
+                  "texture": "/Game/Assets/System/Flash/Hit.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 227,
+                    "bottom": 259
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 10
+                }
+              }
+            ],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 227,
+                "bottom": 259
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          }
+        ],
         "slot": {
           "anchors": {
             "min": [
@@ -43,7 +1286,7 @@
             "left": 0,
             "top": 0,
             "right": 259,
-            "bottom": 131
+            "bottom": 259
           },
           "alignment": [
             0,
@@ -54,206 +1297,9 @@
         }
       },
       {
-        "name": "DialogueText250Ink_ee3acd89",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/DialogueText250.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 192,
-            "top": 104,
-            "right": 55,
-            "bottom": 14
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 3
-        }
-      },
-      {
-        "name": "DialogueText250Text",
-        "controlId": "Engine.PlainText",
-        "properties": {
-          "text": "",
-          "characterSize": 16,
-          "colour": [
-            255,
-            255,
-            255,
-            255
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 192,
-            "top": 104,
-            "right": 0,
-            "bottom": 0
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": true,
-          "zOrder": 4
-        }
-      },
-      {
-        "name": "Speaker",
-        "controlId": "Engine.PlainText",
-        "properties": {
-          "text": "",
-          "characterSize": 19,
-          "colour": [
-            255,
-            255,
-            255,
-            255
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 119,
-            "top": 7,
-            "right": 0,
-            "bottom": 0
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": true,
-          "zOrder": 4
-        }
-      },
-      {
-        "name": "Message",
-        "controlId": "Engine.PlainText",
-        "properties": {
-          "text": "",
-          "characterSize": 15,
-          "colour": [
-            255,
-            255,
-            255,
-            255
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 57,
-            "top": 31,
-            "right": 0,
-            "bottom": 0
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": true,
-          "zOrder": 4
-        }
-      },
-      {
-        "name": "Options",
-        "controlId": "Engine.PlainText",
-        "properties": {
-          "text": "",
-          "characterSize": 15,
-          "colour": [
-            255,
-            255,
-            255,
-            255
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 57,
-            "top": 61,
-            "right": 0,
-            "bottom": 0
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": true,
-          "zOrder": 4
-        }
-      },
-      {
-        "name": "Advance",
-        "controlId": "Engine.Button",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Hit.png"
-        },
-        "editor": {},
-        "children": [],
+        "name": "WindowPauseMark",
+        "controlId": "Project:Parts/Shared/WindowPauseMark",
+        "properties": {},
         "slot": {
           "anchors": {
             "min": [
@@ -268,454 +1314,23 @@
           "offsets": {
             "left": 0,
             "top": 0,
-            "right": 259,
-            "bottom": 133
+            "right": 16,
+            "bottom": 16
           },
           "alignment": [
             0,
             0
           ],
           "autoSize": false,
-          "zOrder": 10
-        }
-      },
-      {
-        "name": "Return",
-        "controlId": "Engine.Button",
-        "properties": {
-          "texture": "/Game/Assets/System/ReturnButton.png"
+          "zOrder": 0
         },
         "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 21,
-            "bottom": 21
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 10
-        }
+        "children": []
       },
       {
-        "name": "Page1458Y65M15a4d1d4Nd744f7adO811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1458.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 259,
-            "bottom": 131
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1461Y65M32c241dbNd744f7adO811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1461.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 259,
-            "bottom": 131
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1463Y65Mdf69e1dbNd744f7adO811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1463.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 259,
-            "bottom": 131
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1467Y63M3beb6aacN13286468Of508cf08",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1467.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 18,
-            "top": 0,
-            "right": 227,
-            "bottom": 259
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1472Y65M9901022fN9d3cec08O811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1472.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 259,
-            "bottom": 131
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1489Y223M9c4181b1Ne0e25c2dO811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1489.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 259,
-            "bottom": 131
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1491Y65M44c62567Na8a18f2bO811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1491.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 259,
-            "bottom": 131
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1492Y65M04307be3N9d3cec08O811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1492.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 259,
-            "bottom": 131
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1494Y65M7ba6a112N6a989ec4O811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1494.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 259,
-            "bottom": 131
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1497Y63M087d94c9Nd744f7adOf508cf08",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1497.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 18,
-            "top": 0,
-            "right": 227,
-            "bottom": 259
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1502Y65Mbba316b6N7a9079b8O811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1502.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 259,
-            "bottom": 131
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1551Y63M8a59f691Na8a18f2bOb157dae5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1551.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 18,
-            "top": 0,
-            "right": 227,
-            "bottom": 259
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Page1563Y65M5742e7e3N6a989ec4O811c9dc5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Npc1563.png"
-        },
-        "editor": {},
-        "children": [],
+        "name": "WindowChrome",
+        "controlId": "Project:Parts/Shared/WindowChrome",
+        "properties": {},
         "slot": {
           "anchors": {
             "min": [
@@ -730,181 +1345,18 @@
           "offsets": {
             "left": 0,
             "top": 0,
-            "right": 259,
-            "bottom": 131
+            "right": 227,
+            "bottom": 26
           },
           "alignment": [
             0,
             0
           ],
           "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "OptionCursor",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/ChoiceArrow.png"
+          "zOrder": 11
         },
         "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 82,
-            "top": 130,
-            "right": 14,
-            "bottom": 14
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 8
-        }
-      },
-      {
-        "name": "Option1",
-        "controlId": "Engine.Button",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Hit.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 125,
-            "right": 259,
-            "bottom": 31
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 10
-        }
-      },
-      {
-        "name": "Option2",
-        "controlId": "Engine.Button",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Hit.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 156,
-            "right": 259,
-            "bottom": 31
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 10
-        }
-      },
-      {
-        "name": "Option3",
-        "controlId": "Engine.Button",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Hit.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 187,
-            "right": 259,
-            "bottom": 31
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 10
-        }
-      },
-      {
-        "name": "Option4",
-        "controlId": "Engine.Button",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/Hit.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 218,
-            "right": 259,
-            "bottom": 31
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 10
-        }
+        "children": []
       }
     ]
   }

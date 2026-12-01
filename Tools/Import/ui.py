@@ -384,57 +384,74 @@ def build_menu():
     ui('WindowMenu',[frame,cursor,panel('RestartPanel',confirm,(259,133),slot(237,63,259,133)),button('Return',2,2,26,26,True)])
 
 
-def build_windows():
-    sdir=args.export/'sprites/DefineSprite_1608'
-    def sprite(frame):
-        return Image.open(sdir/f'{frame}.png'), Image.open(blank/f'DefineSprite_1608/{frame}.png')
-    # The widest bounds of this movie clip start 20 pixels to the left of its origin.
-    fg,bg=sprite(49)
-    # Upper and lower message positions are selected by the original speaker.
-    # The white Flash arrow is shared by the command and dialogue selectors.
+def dialogue_skin():
+    # Shapes 1409 and 1453 both tile bitmap 27. The clipped Flash shapes
+    # produce transparent columns when separately rasterised by FFDec. Sample
+    # the opaque source with wraparound at the SWF's half-pixel origin.
+    bitmap = Image.open(args.export/'images/27.png').convert('RGB')
+    assert bitmap.size == (32,32)
+    tile = Image.new('RGBA',bitmap.size)
+    for y in range(32):
+        for x in range(32):
+            samples = [bitmap.getpixel(((x-i)%32,(y-j)%32)) for i in (1,2) for j in (1,2)]
+            tile.putpixel((x,y),tuple((sum(c)+2)//4 for c in zip(*samples))+(255,))
+    atlas = Image.new('RGBA',(192,128))
+    for x in range(0,128,32):
+        for y in range(0,128,32):
+            atlas.paste(tile,(x,y))
+    atlas.save(ART/'DialogueStone.png',optimize=True)
+
+
+def dialogue_outline(clip):
+    # Keep only the original three-pixel stroke. The logical-size Image
+    # preserves its width at both 1x and Retina scale.
+    rim=Image.open(args.export/f'sprites/DefineSprite_{clip}/1.png').convert('RGBA')
+    w,h=rim.size
+    ImageDraw.Draw(rim).rectangle((3,3,w-4,h-4),fill=BLANK)
+    return rim
+
+
+def build_message_window():
     arrow_source=Image.open(args.export/'buttons/DefineButton2_1592/1_up.png')
-    visible=arrow_source.getbbox()
-    arrow_source.crop(visible).save(ART/'ChoiceArrow.png',optimize=True)
-    frame=bg.getbbox()
-    crop=bg.crop(frame)
-    # The source portraits vary by speaker. Retain the common cyan portrait mount.
-    crop.paste(crop.crop((54,15,80,40)),(16,14))
-    parts=[graphic('DialoguePanel',crop)]
-    for n,box,sz in [(250,(170,245,259,291),16)]:
-        t=text_layer('Dialogue',n,box,fg,bg,sz)
-        for o in t: o['slot']['offsets']['top']-=frame[1]
-        parts.extend(t)
-    parts.extend([text_node('Speaker',119,7,19),text_node('Message',57,31,15),text_node('Options',57,61,15),
-                  button('Advance',0,0,259,133),button('Return',0,0,21,21,True)])
-    frames = [(30,1458,'1456'),(31,1461,'1456'),(32,1463,'1456'),(33,1467,'TOWER_GEM_SELLER'),(37,1472,'1471'),
-              (49,1489,'1475'),(50,1491,'1490'),(51,1492,'1471'),(53,1494,'TOWER_ELDER'),(54,1497,'1496'),
-              (58,1502,'TOWER_THIEF'),(97,1551,'1490'),(105,1563,'TOWER_ELDER')]
-    map_words=json.loads((ROOT/'Tools/Locale/maps.json').read_text()) | json.loads((ROOT/'Tools/Locale/ui.json').read_text())
-    for fr,n,actor in frames:
-        fg,_=sprite(fr)
-        bounds=fg.getbbox()
-        if bounds is None: continue
-        key=f'TOWER_TEXT_{n}' if f'TOWER_TEXT_{n}' in map_words else f'TOWER_SHAPE_{n}'
-        words=map_words[key]
-        name=text_value(int(actor)) if actor.isdigit() else map_words[actor]
-        options= {33:['TOWER_ACCEPT','TOWER_LEAVE'],54:['TOWER_ACCEPT','TOWER_LEAVE'],97:['TOWER_BUY','TOWER_DECLINE']}.get(fr,[])
-        options='\n'.join(map_words[k] for k in options)
-        plate=fg.crop(bounds)
-        if options:
-            # Buttons on neighbouring selection frames differ only in their cursor.
-            next_frame,_=sprite(fr+1)
-            selector_x=42 if fr==97 else 82
-            selector_box=(selector_x,125,selector_x+18,151)
-            plate.paste(next_frame.crop(selector_box),(selector_x-bounds[0],125-bounds[1]))
-        filename=f'Npc{n}.png'
-        plate.save(ART/filename,optimize=True)
-        reference=f'Page{n}Y{63+bounds[1]}M{digest(words)}N{digest(name)}O{digest(options)}'
-        parts.append(picture(reference,filename,bounds[0],0,*plate.size,2))
-    parts.append(picture('OptionCursor','ChoiceArrow.png',82,130,14,14,8))
+    arrow_source.crop(arrow_source.getbbox()).save(ART/'ChoiceArrow.png',optimize=True)
+    dialogue_skin()
+    speech, choice = [], []
+    for group,size,clip,children in [('Speech',(259,131),1454,speech),('Choice',(227,259),1410,choice)]:
+        is_choice=group=='Choice'
+        children.append(node(group+'Frame','Window',dict(size=list(size),windowSkin=ART_PATH+'DialogueStone.png',repeated=True),
+                             slot(0,0,*size)))
+        children.append(graphic(group+'Outline',dialogue_outline(clip),z=1))
+        # Map actors supply a live portrait texture. The Hero uses the idle
+        # front-facing cell even when movement last faced the other direction.
+        px,py=(33,33) if is_choice else (14,11)
+        children.append(node(group+'Portrait','CharacterView',dict(size=[32,32],texture='',animatable=False),
+                             slot(px,py,32,32,2)))
+        symbol,origin=(1411,(0,31)) if is_choice else (1402,(13,10))
+        mount=Image.open(work/f'chrome/{symbol}.png')
+        children.append(graphic(group+'PortraitMount',mount,*origin,3))
+        name=text_node(group+'Name',120 if is_choice else 139,8,19,align=0.5)
+        name['properties']['bold']=True
+        children.append(name)
+        for i in range(4):
+            row=text_node(f'{group}Line{i+1}',70 if is_choice else 57,32+17*i,14)
+            row['properties']['bold']=not is_choice
+            children.append(row)
+    speech.extend([text_node('ContinueText',248,103,16,align=1),button('Advance',0,0,259,131)])
     for i in range(4):
-        parts.append(button(f'Option{i+1}',0,125+i*31,259,31))
-    ui('WindowMessage',parts,size=(259,259))
-    return frame
+        choice.append(text_node(f'ChoiceText{i+1}',111,126+i*31,19,align=0.5))
+        choice.append(button(f'Choose{i+1}',2,116+i*31,223,31))
+    choice.append(picture('ChoiceCursor','ChoiceArrow.png',64,130,14,14,7))
+    # Long replacement text paginates in the upper part of an offer before
+    # exposing purchase choices.
+    choice.append(text_node('ChoiceContinue',215,227,16,align=1))
+    choice.append(button('AdvanceChoice',0,0,227,259))
+    content=panel('Content',[panel('Speech',speech,(259,131),slot(0,0,259,131)),
+                             panel('Choice',choice,(227,259),slot(0,0,227,259))],(259,259),slot(0,0,259,259))
+    chrome=dict(name='WindowChrome',controlId='Project:Parts/Shared/WindowChrome',properties={},
+                slot=slot(0,0,227,26,11),editor={},children=[])
+    pause=dict(name='WindowPauseMark',controlId='Project:Parts/Shared/WindowPauseMark',properties={},
+               slot=slot(0,0,16,16,0),editor={},children=[])
+    ui('WindowMessage',[content,pause,chrome],(259,259))
 
 
 def build_pickup():
@@ -478,7 +495,7 @@ def build():
     build_title()
     build_hud()
     build_menu()
-    build_windows()
+    build_message_window()
     build_pickup()
     build_item()
     build_map_cover()
@@ -498,6 +515,7 @@ if __name__=='__main__':
     remove_text(args.swf,work/'blank.swf')
     subprocess.run([*java,'-select','1,4,108-111,181','-export','frame',str(blank),str(work/'blank.swf')],check=True)
     subprocess.run([*java,'-selectid','1608,1616,1648,1658,1672,1673','-export','sprite',str(blank),str(work/'blank.swf')],check=True)
+    subprocess.run([*java,'-selectid','1402,1411','-format','shape:png','-export','shape',str(work/'chrome'),str(args.swf)],check=True)
     tags=ET.parse(xml).getroot().find('tags')
     definitions={}
     for t in tags:

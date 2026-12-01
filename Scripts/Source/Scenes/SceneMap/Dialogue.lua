@@ -69,13 +69,13 @@ local function formatMessage(source)
 end
 
 ---@param source Source.Scenes.SceneMap.Dialogue.SelectionLocaleSource
----@return string, string[]
+---@return string, string, string[]
 local function formatSelection(source)
     local options = {}
     for _, option in ipairs(source.content) do
         options[#options + 1] = formatText(option, source.context)
     end
-    return formatText(source.context.name, source.context), options
+    return formatText(source.context.name, source.context), formatText(source.question, source.context), options
 end
 
 ---@param self Source.Scenes.SceneMap.Dialogue
@@ -125,12 +125,27 @@ function Dialogue.CaptureLocalVars(nodeFunction)
     return result
 end
 
+---@param actor    Engine.Actor | nil
+---@param player   Source.MapActors.Player.Player
+---@param cursorX? number
+---@return Source.Windows.WindowMessage.Presentation
+local function speakerPresentation(actor, player, cursorX)
+    local hero = actor ~= nil and actor == player
+    local portrait = actor ~= nil and actor:getTexture() or nil
+    -- In the SWF the speaking Hero looks out of the panel in all four map directions.
+    local rect = actor ~= nil and not hero and actor:getTextureRect() or Engine.ToIntRect(0, 0, 32, 32)
+    return {
+        texture = portrait,
+        rect = rect,
+        lower = hero,
+        animated = actor ~= nil and actor.animatable and not hero,
+        interval = actor ~= nil and actor.switchInterval or 4 / 26,
+        cursorX = cursorX or 64
+    }
+end
+
 function Dialogue:showMessage(name, message, refActor, localeArgs, localVars)
     self:cancel()
-    local refPosition = nil
-    if refActor ~= nil then
-        refPosition = self._scene:getGameMap():worldToUIScreenPosition(refActor:getPosition())
-    end
     local restoreMove = suspendPlayerMovement(self._scene:getPlayer(), function ()
         self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
     end)
@@ -146,14 +161,18 @@ function Dialogue:showMessage(name, message, refActor, localeArgs, localVars)
     self._operation = operation
     self._restoreMovement = restoreMove
     self._localeSource = source
-    window:setMessage(refPosition, formattedName, formattedMessage, function ()
-        if self._operation ~= operation then
-            return
+    window:setMessage(
+        speakerPresentation(refActor, self._scene:getPlayer()),
+        formattedName,
+        formattedMessage,
+        function ()
+            if self._operation ~= operation then
+                return
+            end
+            self._operation = nil
+            release(self)
+            operation:complete(true)
         end
-        self._operation = nil
-        release(self)
-        operation:complete(true)
-    end, message
     )
     return operation
 end
@@ -168,14 +187,10 @@ function Dialogue:showVoiceMessage(name, message, voiceFileName, refActor, minDi
     return operation
 end
 
-function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars)
+function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX)
     self:cancel()
     if allowCancel == nil then
         allowCancel = true
-    end
-    local refPosition = nil
-    if refActor ~= nil then
-        refPosition = self._scene:getGameMap():worldToUIScreenPosition(refActor:getPosition())
     end
     local restoreMove = suspendPlayerMovement(self._scene:getPlayer(), function ()
         self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
@@ -184,24 +199,31 @@ function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs
     local source = {
         kind = "selection",
         context = createLocaleContext(self._scene:getGameInstance(), name, localeArgs, localVars),
+        question = question or "",
         content = copy(options)
     }
-    local formattedName, formattedOptions = formatSelection(source)
+    local formattedName, formattedQuestion, formattedOptions = formatSelection(source)
     local window = self._window:get()
     local operation = Engine.AsyncOperation.new()
     self._operation = operation
     self._restoreMovement = restoreMove
     self._localeSource = source
-    window:setSelection(refPosition, formattedName, formattedOptions, allowCancel, function ()
-        if self._operation ~= operation then
-            return
+    window:setSelection(
+        speakerPresentation(refActor, self._scene:getPlayer(), cursorX),
+        formattedName,
+        formattedQuestion,
+        formattedOptions,
+        allowCancel,
+        function ()
+            if self._operation ~= operation then
+                return
+            end
+            local result = window:getSelectionResult()
+            assert(result ~= nil, "Selection finished without a result")
+            self._operation = nil
+            release(self)
+            operation:complete(result)
         end
-        local result = window:getSelectionResult()
-        assert(result ~= nil, "Selection finished without a result")
-        self._operation = nil
-        release(self)
-        operation:complete(result)
-    end, name
     )
     return operation
 end
@@ -224,8 +246,8 @@ function Dialogue:refreshLocale()
     end
     if self._localeSource.kind == "selection" then
         ---@cast self._localeSource Source.Scenes.SceneMap.Dialogue.SelectionLocaleSource
-        local name, options = formatSelection(self._localeSource)
-        window:refreshSelection(name, options)
+        local name, question, options = formatSelection(self._localeSource)
+        window:refreshSelection(name, question, options)
     else
         ---@cast self._localeSource Source.Scenes.SceneMap.Dialogue.MessageLocaleSource
         local name, message = formatMessage(self._localeSource)

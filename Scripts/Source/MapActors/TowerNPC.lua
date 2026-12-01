@@ -41,8 +41,8 @@ function TowerNPC:onTick(_delta)
     end
 end
 
-local function message(actor, scene, speaker, text, after)
-    local operation = scene:showMessage("{" .. speaker .. "}", "{" .. text .. "}", actor)
+local function message(actor, scene, speaker, text, after, speakerActor)
+    local operation = scene:showMessage("{" .. speaker .. "}", "{" .. text .. "}", speakerActor or actor)
     waitFor(actor, operation, after)
 end
 
@@ -53,14 +53,16 @@ local function upgradeCrown(actor, scene, player)
     end)
 end
 
-local function offer(actor, scene, player, text, price, changes, tip, permanent)
+local function offer(actor, scene, player, speaker, text, price, changes, tip, permanent)
     local function choose()
         -- The source displays the question above two options in a single panel.
         local options = { "{TOWER_ACCEPT}", "{TOWER_LEAVE}" }
         if permanent then
             options = { "{TOWER_BUY}", "{TOWER_DECLINE}" }
         end
-        local operation = scene:showSelection("{" .. text .. "}", options, actor, true)
+        local operation = scene:showDialogueChoice(
+            "{" .. speaker .. "}", "{" .. text .. "}", options, actor, true, permanent and 24 or nil
+        )
         waitFor(actor, operation, function (index)
             if index ~= 0 then
                 return
@@ -113,11 +115,14 @@ local function interact(actor, other)
     local instance = scene:getGameInstance()
     local event = actor.encounter
     if event == "Entrance" then
-        message(actor, scene, "TOWER_TEXT_1475", "TOWER_TEXT_1489")
+        message(actor, scene, "TOWER_TEXT_1475", "TOWER_TEXT_1489", nil, player)
         instance:setVariable("TowerIntroSeen", 1)
     elseif event == "EntranceMerchant" then
         if player:getAttr("BRAVE") == 1 and player:getAttr("LEVEL") >= 20 then
-            offer(actor, scene, player, "TOWER_SHAPE_1551", 500, { HITS = 1, BRAVE = 1 }, "TOWER_BRAVE_UPGRADE", true)
+            offer(
+                actor, scene, player, "TOWER_TEXT_1490", "TOWER_SHAPE_1551", 500, { HITS = 1, BRAVE = 1 },
+                "TOWER_BRAVE_UPGRADE", true
+            )
         else
             message(actor, scene, "TOWER_TEXT_1490", "TOWER_TEXT_1491")
         end
@@ -134,9 +139,9 @@ local function interact(actor, other)
     elseif event == "PickaxeMerchant" then
         message(actor, scene, "TOWER_TEXT_1456", "TOWER_TEXT_1463")
     elseif event == "Healing" then
-        offer(actor, scene, player, "TOWER_TEXT_1497", 15, { HP = 200 })
+        offer(actor, scene, player, "TOWER_TEXT_1496", "TOWER_TEXT_1497", 15, { HP = 200 })
     elseif event == "TwoGems" then
-        offer(actor, scene, player, "TOWER_TEXT_1467", 40, { ATK = 4 }, "TOWER_TWO_GEMS")
+        offer(actor, scene, player, "TOWER_GEM_MERCHANT", "TOWER_TEXT_1467", 40, { ATK = 4 }, "TOWER_TWO_GEMS")
     elseif event == "MirrorElder" then
         grantItem(actor, scene, player, "EnemyBook", "TOWER_TEXT_1472", "TOWER_MIRROR")
     elseif event == "FeatherElder" then

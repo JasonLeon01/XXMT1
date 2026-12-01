@@ -287,13 +287,14 @@ function Scene.ConsumeMapClickMoveInput()
 end
 
 function Scene:isInputBlocked()
-    return (self._maps ~= nil and self._maps:isLeavingByStairs()) or (self._windowBattle ~= nil and self._windowBattle:isRunning())
-        or (self._windowDefeat ~= nil and self._windowDefeat:isBlocking()) or super(Scene, self).isInputBlocked()
+    return (self._maps ~= nil and self._maps:isLeavingByStairs()) or (self._windowBattle ~= nil
+            and self._windowBattle:isRunning()) or (self._windowDefeat ~= nil and self._windowDefeat:isBlocking())
+        or super(Scene, self).isInputBlocked()
 end
 
 function Scene:_isMapClickMoveBlocked()
-    return self:isInputBlocked() or self:isTutorialBlocking() or self:isDialogueBlocking()
-        or self._windows:isBlocking() or self._mapInputBlockFrames > 0
+    return self:isInputBlocked() or self:isTutorialBlocking() or self:isDialogueBlocking() or self._windows:isBlocking()
+        or self._mapInputBlockFrames > 0
 end
 
 function Scene:blockMapInput(frames)
@@ -413,6 +414,10 @@ function Scene:showSelection(name, options, refActor, allowCancel, localeArgs)
     return self:showSelectionWithContext(
         name, options, refActor, allowCancel, localeArgs, Dialogue.CaptureLocalVars(Scene.showSelection)
     )
+end
+
+function Scene:showDialogueChoice(name, message, options, speaker, allowCancel, cursorX)
+    return self._dialogue:showSelection(name, options, speaker, allowCancel, nil, {}, message, cursorX)
 end
 
 function Scene:showSelectionWithContext(name, options, refActor, allowCancel, localeArgs, localVars)
@@ -594,7 +599,8 @@ function Scene:showTowerDeparture(targetMap, onCovered)
         if self._maps:isLeavingByStairs() then
             self._playerHUD:setFloorName(MapDisplayName.Resolve(targetMap, self.inst:getCurrentMapPath()))
         end
-    end, false)
+    end, false
+    )
 end
 
 function Scene.ShowRegionTitle(region)
