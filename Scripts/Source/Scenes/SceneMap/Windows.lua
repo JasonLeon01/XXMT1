@@ -9,7 +9,6 @@ local GameInstance = require("Source.GameInstance")
 local Save = require("Source.Save")
 local WindowSaveSlot = require("Source.Windows.WindowSaveLoad.Slot")
 local SaveLoadMode = require("Enums.SaveLoadMode")
-local SaveLoadCloseReason = require("Enums.SaveLoadCloseReason")
 
 local Direction = Engine.FocusDirection
 local FocusGroup = GlobalCore.FocusGroup
@@ -325,8 +324,8 @@ function Windows:init(scene)
             function ()
                 return self._scene:getGameInstance()
             end,
-            function (reason)
-                self:onSaveLoadClose(reason)
+            function ()
+                self:onSaveLoadClose()
             end,
             function (inst)
                 self._scene:applyLoadedGame(inst)
@@ -341,9 +340,7 @@ function Windows:init(scene)
     self._configWindow = LazyWindow.new(function ()
         local ConfigWindow = require("Source.Windows.ConfigWindow")
 
-        local window = ConfigWindow.new(function ()
-            self:onConfigClose()
-        end)
+        local window = ConfigWindow.new()
         window:setZOrder(MENU_Z_ORDER)
         window:mount(manager)
         return window
@@ -351,20 +348,7 @@ function Windows:init(scene)
     self._windowMenu = LazyWindow.new(function ()
         local WindowMenu = require("Source.Windows.WindowMenu")
 
-        local window = WindowMenu.new(
-            self._scene:getPlayer(),
-            {
-                item = self._windowItem,
-                equip = self._windowEquip,
-                saveLoad = self._windowSaveLoad,
-                config = self._configWindow
-            },
-            function ()
-                local SceneTitle = require("Source.Scenes.SceneTitle")
-
-                GlobalCore.SceneManager.setScene(SceneTitle.new())
-            end
-        )
+        local window = WindowMenu.new(self._scene)
         window:setZOrder(MENU_Z_ORDER)
         window:setMoveRestoreGuard(function ()
             return not self:hasVisibleBlockingWindow()
@@ -381,8 +365,9 @@ function Windows:init(scene)
 end
 
 function Windows:canOpenMenu()
-    return not self._scene:isTutorialBlocking() and not self._pendingMenuOpen and self._pendingSaveLoadOpen == nil
-        and not self._pendingQuickSave and not self:isBlocking() and not self._scene:isDialogueBlocking()
+    return not self._scene:isInputBlocked() and not self._scene:isTutorialBlocking() and not self._pendingMenuOpen
+        and self._pendingSaveLoadOpen == nil and not self._pendingQuickSave and not self:isBlocking()
+        and not self._scene:isDialogueBlocking()
 end
 
 function Windows:canOpenItemOverlay()
@@ -412,11 +397,12 @@ function Windows:isBlocking()
     return self:isMenuBlocking() or self:hasVisibleBlockingWindow()
 end
 
-function Windows:openMenu()
+function Windows:openMenu(restart)
     if not self:canOpenMenu() then
         return false
     end
     self._pendingMenuOpen = true
+    self._restartOnOpen = restart == true
     return true
 end
 
@@ -437,7 +423,7 @@ function Windows:openLoadUI()
     return self:openSaveLoadUI(SaveLoadMode.LOAD)
 end
 
-function Windows:openItemUI()
+function Windows:openItemUI(kind)
     if not self:canOpenMenu() then
         return false
     end
@@ -445,7 +431,7 @@ function Windows:openItemUI()
     local player = self._scene:getPlayer()
     self._itemMovement = createMovement(player, true)
     player:setMoveEnabled(false)
-    self._windowItem:get():open(WindowTransitionProfile.DEFAULT)
+    self._windowItem:get():open(self._scene, kind)
     self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
     return true
 end
@@ -494,7 +480,11 @@ function Windows:afterRender()
     if self._pendingMenuOpen then
         self._pendingMenuOpen = false
         captureScreenSnapshot()
-        self._windowMenu:get():open()
+        local menu = self._windowMenu:get()
+        menu:open()
+        if self._restartOnOpen then
+            menu:choose("Restart")
+        end
         return
     end
     if self._pendingSaveLoadOpen == nil and not self._pendingQuickSave then
@@ -611,17 +601,11 @@ function Windows:onShopRecordConfirm(mapPath, tag)
             return
         end
         self:onShopRecordsClose()
-        Engine.Actor.BlueprintEvent(
-            actor,
-            Engine.Actor,
-            "onCollision",
-            { other = { self._scene:getPlayer() } },
-            function ()
-                if self._remoteShopActor == actor then
-                    releaseRemoteShop(self)
-                end
+        Engine.Actor.BlueprintEvent(actor, Engine.Actor, "onCollision", { other = { self._scene:getPlayer() } }, function ()
+            if self._remoteShopActor == actor then
+                releaseRemoteShop(self)
             end
-        )
+        end)
     end)
 end
 
@@ -696,31 +680,16 @@ function Windows:onPlayerNameClose()
 end
 
 function Windows:onItemClose()
-    local menu = self._windowMenu:peek()
-    if menu ~= nil and menu:getVisible() then
-        menu:onSubMenuClose()
-        return
-    end
     restoreMovement(self, self._itemMovement, WINDOW_CLOSE_INPUT_BLOCK_FRAMES)
     self._itemMovement = nil
 end
 
 function Windows:onEquipClose()
-    local menu = self._windowMenu:peek()
-    if menu ~= nil and menu:getVisible() then
-        menu:onSubMenuClose()
-        return
-    end
     restoreMovement(self, self._equipMovement, WINDOW_CLOSE_INPUT_BLOCK_FRAMES)
     self._equipMovement = nil
 end
 
 function Windows:onHotkeyItemUsed()
-    local menu = self._windowMenu:peek()
-    if menu ~= nil and menu:getVisible() then
-        menu:close()
-        return
-    end
     restoreMovement(self, self._itemMovement, WINDOW_CLOSE_INPUT_BLOCK_FRAMES)
     self._itemMovement = nil
 end
@@ -750,29 +719,17 @@ function Windows:onFloorTeleporterConfirm(mapKey, telepoint)
     if window ~= nil then
         window:close()
     end
-    self._scene:gotoMapAndPos(targetMap, targetPosition)
+    local sameFloor = self._scene:getGameInstance():getCurrentMapPath() == targetMap
+    self._scene:gotoMapAndPos(targetMap, targetPosition, true)
+    if sameFloor then
+        self._scene.ShowRegionTitle(nil)
+    end
     restoreMovement(self, self._floorTeleporterMovement, MAP_INPUT_BLOCK_FRAMES)
 end
 
-function Windows:onSaveLoadClose(reason)
-    local menu = self._windowMenu:peek()
-    if menu ~= nil and menu:getVisible() then
-        if reason == SaveLoadCloseReason.CANCEL then
-            menu:onSaveLoadClose()
-            return
-        end
-        menu:close()
-        return
-    end
+function Windows:onSaveLoadClose()
     restoreMovement(self, self._saveLoadMovement, WINDOW_CLOSE_INPUT_BLOCK_FRAMES)
     self._saveLoadMovement = nil
-end
-
-function Windows:onConfigClose()
-    local menu = self._windowMenu:peek()
-    if menu ~= nil then
-        menu:onConfigClose()
-    end
 end
 
 function Windows:cancelAsyncOperations()

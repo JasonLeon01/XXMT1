@@ -15,6 +15,7 @@
 ---@field new                              fun(scene: Source.Scenes.SceneMap.SceneMap): Source.Scenes.SceneMap.Windows
 ---@field _scene                           Source.Scenes.SceneMap.SceneMap
 ---@field _windowPlayerName                Internal.UIBase.LazyWindow<Source.Windows.WindowPlayerName>
+---@field _restartOnOpen                   boolean
 ---@field _windowItem                      Internal.UIBase.LazyWindow<Source.Windows.WindowItem>
 ---@field _windowEquip                     Internal.UIBase.LazyWindow<Source.Windows.WindowEquip>
 ---@field _windowShop                      Internal.UIBase.LazyWindow<Source.Windows.WindowShop>
@@ -83,7 +84,8 @@ function Windows:hasVisibleBlockingWindow() end
 function Windows:isBlocking() end
 
 ---@return boolean
-function Windows:openMenu() end
+---@param restart boolean?
+function Windows:openMenu(restart) end
 
 ---@private
 ---@param mode Enums.SaveLoadMode
@@ -97,7 +99,8 @@ function Windows:openSaveUI() end
 function Windows:openLoadUI() end
 
 ---@return boolean
-function Windows:openItemUI() end
+---@param kind string
+function Windows:openItemUI(kind) end
 
 ---@return boolean
 function Windows:openEquipUI() end
@@ -184,11 +187,9 @@ function Windows:onFloorTeleporterClose() end
 function Windows:onFloorTeleporterConfirm(mapKey, telepoint) end
 
 ---@private
----@param reason Enums.SaveLoadCloseReason
-function Windows:onSaveLoadClose(reason) end
+function Windows:onSaveLoadClose() end
 
 ---@private
-function Windows:onConfigClose() end
 
 --- Cancel active shop and name operations, dismissing only their existing windows.
 function Windows:cancelAsyncOperations() end

@@ -1,0 +1,91 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/Tower/NPC132.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "animatable": true,
+    "switchInterval": 0.15384615384615385,
+    "collisionEnabled": true
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Scene.OpenShop",
+            "params": [
+              [
+                "KEY_Y",
+                "KEY_B"
+              ],
+              false,
+              null
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Utils.SELF",
+            "params": [],
+            "pos": [
+              -640,
+              280
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 1,
+            "right": 0,
+            "leftOutPin": 0,
+            "rightInPin": 2,
+            "linkType": "Params"
+          }
+        ]
+      },
+      "onCreate": {
+        "nodes": [],
+        "links": []
+      },
+      "onDestroy": {
+        "nodes": [],
+        "links": []
+      },
+      "onFixedTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onLateTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onOverlap": {
+        "nodes": [],
+        "links": []
+      },
+      "onTick": {
+        "nodes": [],
+        "links": []
+      }
+    },
+    "startNodes": {
+      "onCollision": 0,
+      "onCreate": null,
+      "onDestroy": null,
+      "onFixedTick": null,
+      "onLateTick": null,
+      "onOverlap": null,
+      "onTick": null
+    }
+  }
+}

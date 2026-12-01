@@ -1,0 +1,192 @@
+{
+  "type": "animation",
+  "name": "BattleCritical50",
+  "frameRate": 26,
+  "assets": [
+    "/Game/Assets/Animations/Battle/Critical50.png",
+    "/Game/Assets/Sounds/Flash/987.mp3",
+    "/Game/Assets/Animations/Battle/Critical51.png",
+    "/Game/Assets/Animations/Battle/Critical52.png",
+    "/Game/Assets/Animations/Battle/Critical53.png",
+    "/Game/Assets/Animations/Battle/Critical54.png"
+  ],
+  "timeLines": [
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 0,
+          "startFrame": {
+            "time": 0.0,
+            "position": [
+              0.5,
+              5.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.038461538461538464,
+            "position": [
+              0.5,
+              5.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 2,
+          "startFrame": {
+            "time": 0.038461538461538464,
+            "position": [
+              0.5,
+              -5.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.07692307692307693,
+            "position": [
+              0.5,
+              -5.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 3,
+          "startFrame": {
+            "time": 0.07692307692307693,
+            "position": [
+              0.5,
+              -6.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.11538461538461539,
+            "position": [
+              0.5,
+              -6.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 4,
+          "startFrame": {
+            "time": 0.11538461538461539,
+            "position": [
+              0.5,
+              -7.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.15384615384615385,
+            "position": [
+              0.5,
+              -7.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 5,
+          "startFrame": {
+            "time": 0.15384615384615385,
+            "position": [
+              0.5,
+              -9.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.19230769230769232,
+            "position": [
+              0.5,
+              -9.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 1,
+          "startFrame": {
+            "time": 0.0,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.038461538461538464,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "timeTags": []
+}

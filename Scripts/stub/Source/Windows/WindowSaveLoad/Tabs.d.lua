@@ -20,3 +20,5 @@ function Controller:dispose() end
 function Controller:bind() end
 
 function Controller:refresh() end
+
+function Controller:onReturn() end

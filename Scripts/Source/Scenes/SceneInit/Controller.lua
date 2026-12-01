@@ -1,73 +1,60 @@
-local Locale = require("Source.Locale.Core")
-local EventKey = require("Enums.EventKey")
-local SourceSystem = require("Source.System")
+local Engine = require("Engine")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.Init")
+local FlashUI = require("Source.Windows.FlashUI")
 
-local LOC = Locale.ApplyStringLocaleFormat
+---@class Source.Scenes.SceneInit.Controller
+local Controller = {}
 
-local SceneInitController = {}
-
-SceneInitController.refreshEvents = { EventKey.LocaleChanged }
-
-function SceneInitController:init(model, logicalSize)
+function Controller:init(model, logicalSize)
     self._logicalSize = logicalSize
-    self._progress = 0.0
-    self._phaseKey = model.phaseKey
-    super(SceneInitController, self).init(model, nil)
+    self._progress = 0
+    local metrics = Engine.loadData("./Data/Flash/Presentation.json")
+    assert(Class.isInstance(metrics, "table"), "Expected Flash presentation data")
+    ---@cast metrics table
+    assert(Class.isInstance(metrics.digitAdvance, "table") and Class.isInstance(metrics.sourceBytes, "number"))
+    ---@cast metrics { digitAdvance: integer[], sourceBytes: integer }
+    self._metrics = metrics
+    super(Controller, self).init(model, nil)
 end
 
-function SceneInitController:bind()
-    self:setProperty("Background", "texture", SourceSystem.GetTitleBackgroundFile())
+function Controller:refresh()
+    FlashUI.RefreshText(self)
+    self:setProgress(self._progress)
 end
 
-function SceneInitController:refresh()
-    local hasPhase = self._phaseKey ~= ""
-    self.ui.controls["Splash"]:setVisible(not hasPhase)
-    self.ui.controls["Background"]:setVisible(hasPhase)
-    self.ui.controls["ProgressBar"]:setVisible(hasPhase)
-    self.ui.controls["OperationText"]:setVisible(hasPhase)
-    self.ui.controls["ProgressBar"]:setProgress(self._progress)
-    if hasPhase then
-        self:setText("OperationText", LOC(self._phaseKey))
+---@param self  Source.Scenes.SceneInit.Controller
+---@param name  string
+---@param value number
+---@param limit integer
+---@param y     integer
+local function numberRow(self, name, value, limit, y)
+    local digits = string.format("%d", value)
+    local x = 69
+    for i = 1, limit do
+        local image = self.ui.controls[name .. i]
+        ---@cast image Engine.Image
+        image:setVisible(i <= #digits)
+        if i <= #digits then
+            local digit = digits:byte(i) - 48
+            image:setTextureRect(sf.IntRect.new(digit * 33, 0, 33, 66))
+            image:setPosition(sf.Vector2f.new(x, y))
+            x = x + assert(self._metrics.digitAdvance[digit + 1])
+        end
     end
 end
 
-function SceneInitController:onViewUpdate(payload)
-    if payload.progress ~= nil then
-        self:setProgress(payload.progress)
+function Controller:setProgress(value)
+    self._progress = math.clamp(value, 0, 1)
+    local total = self._metrics.sourceBytes
+    numberRow(self, "Loaded", math.round(total * self._progress), 7, 55)
+    numberRow(self, "Total", total, 7, 132)
+    numberRow(self, "Percent", math.round(100 * self._progress), 3, 206)
+    local fill = self.ui.controls.LoadingFill
+    fill:setVisible(value > 0)
+    if value > 0 then
+        fill:setTextureRect(sf.IntRect.new(0, 0, math.max(1, math.round(553 * self._progress)), 25))
     end
-    if payload.phaseKey ~= nil then
-        self._phaseKey = payload.phaseKey
-    end
 end
 
----@param image Engine.Image
----@param size  sf.Vector2u
-local function fitSplashImage(image, size)
-    local pixels = image:getTextureRect().size
-    local scale = math.min(size.x / pixels.x, size.y / pixels.y)
-    image:setScale(sf.Vector2f.new(scale, scale))
-    image:setPosition(sf.Vector2f.new((size.x - pixels.x * scale) / 2, (size.y - pixels.y * scale) / 2))
-end
-
-function SceneInitController:prepare(logicalSize)
-    if logicalSize ~= nil then
-        self._logicalSize = logicalSize
-    end
-    local root = super(SceneInitController, self).prepare(self._logicalSize)
-    if self._phaseKey == "" then
-        fitSplashImage(self.ui.controls["SplashImage"], self._logicalSize)
-    end
-    return root
-end
-
-function SceneInitController:getBackground()
-    return self.ui.controls["Background"]
-end
-
-function SceneInitController:setProgress(value)
-    self._progress = math.clamp(value, 0.0, 1.0)
-end
-
-return Ui.Define(View, SceneInitController)
+return Ui.Define(View, Controller)

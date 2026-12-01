@@ -2,11 +2,11 @@
 
 ---@class Source.Scenes.SceneMap.RegionTitle.Controller: Internal.UIBase.UiController
 ---@field ui            Internal.UI.RegionTitle
+---@field root          Engine.Canvas
 ---@field new           fun(logicalSize: sf.Vector2u): Source.Scenes.SceneMap.RegionTitle.Controller
 ---@field Publish       fun(payload: table)
 ---@field refreshEvents string[]
----@field _logicalSize  sf.Vector2u
----@field _region       string | nil
+---@field _size         sf.Vector2u
 ---@field _showing      boolean
 local RegionTitleController = {}
 
@@ -29,8 +29,8 @@ function RegionTitleController:update(deltaTime) end
 ---@return boolean
 function RegionTitleController:getVisible() end
 
----@return Engine.PlainText
-function RegionTitleController:getText() end
+---@param onCovered fun()
+function RegionTitleController:showDeparture(onCovered) end
 
 function RegionTitleController:draw() end
 

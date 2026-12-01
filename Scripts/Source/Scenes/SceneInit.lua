@@ -11,8 +11,6 @@ local SceneManager = GlobalCore.SceneManager
 local ResourceFileConstants = Engine.ResourceFileConstants
 local SceneBase = GlobalCore.SceneBase
 
-local SPLASH_HOLD_SECONDS = 0.20
-
 ---@class Source.Scenes.SceneInit.SceneInit
 local Scene = {
     _DISPLAY_PROGRESS_COMPLETE_THRESHOLD = 0.999
@@ -24,11 +22,10 @@ function Scene:onEnter() end
 function Scene:onCreate()
     self._preflightStart = perfCounter()
     self.phaseKey = ""
-    self._displayPhaseKey = self.phaseKey
     local gameSize = Display.getGameSize()
     self._ui = SceneInitController.new(self, gameSize)
     self._ui:mount(self:getUIManager(), gameSize)
-    self._bg = self._ui:getBackground()
+    self._ui:setProgress(0)
     self.progressValue = 0.0
     self._displayProgress = 0.0
     self.progressTotal = 0
@@ -43,12 +40,6 @@ function Scene:onCreate()
     self._alternateAnimationCaches = {}
     self._phases = {}
     self._phaseIndex = 0
-    self._splashFadeOutAt = nil
-    self._ui:playAnimation("FadeIn", "Splash", function ()
-        if not self._loadCancelled then
-            self._splashFadeOutAt = perfCounter() + SPLASH_HOLD_SECONDS
-        end
-    end)
     self._loadTask = asyncio.create_required_task(function ()
         self:prepareAssets()
         while not self._loadCancelled do
@@ -68,27 +59,15 @@ function Scene:onLateTick(_)
     if self._loadCancelled then
         return
     end
-    if self._splashFadeOutAt ~= nil and #self._phases > 0 and perfCounter() >= self._splashFadeOutAt then
-        self._splashFadeOutAt = nil
-        self._ui:playAnimation("FadeOut", "Splash", function ()
-            self.phaseKey = self._phases[1]
-        end)
-    end
     local target = self.progressDone and 1.0 or self.progressValue
-    if target ~= self._displayProgress or self.phaseKey ~= self._displayPhaseKey then
+    if target ~= self._displayProgress then
         self._displayProgress = target
-        self._displayPhaseKey = self.phaseKey
-        SceneInitController.Publish({
-            progress = target,
-            phaseKey = self.phaseKey
-        })
+        self._ui:setProgress(target)
     end
 end
 
 function Scene:onQuit()
     self._loadCancelled = true
-    self._ui:stopAnimation("FadeIn", "Splash")
-    self._ui:stopAnimation("FadeOut", "Splash")
     if self._cacheRequest ~= nil then
         self._cacheRequest:cancel()
         self._cacheRequest = nil
@@ -197,9 +176,6 @@ function Scene:prepareAssets()
         "Init preflight finished in %.3fs (materials=%s, shaders=%s, animations=%d)",
         perfCounter() - self._preflightStart, tostring(materials), tostring(shaders), #self._pendingAnimations
     )
-    if not self:_awaitSplash() then
-        return
-    end
 
     if materials then
         self:_beginPhase()
@@ -227,14 +203,6 @@ end
 
 function Scene:onDestroy()
     self._ui:dispose()
-end
-
----@return boolean
-function Scene:_awaitSplash()
-    while not self._loadCancelled and self._displayPhaseKey == "" do
-        asyncio.sleep(0.0)
-    end
-    return not self._loadCancelled
 end
 
 function Scene:_beginPhase()

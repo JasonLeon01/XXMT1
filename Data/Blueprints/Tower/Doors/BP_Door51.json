@@ -1,0 +1,18 @@
+{
+  "type": "blueprint",
+  "parent": "Data.Blueprints.Doors.BP_Door_B",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/Tower/Door51.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "openInterval": 0.038461538461538464,
+    "gateSE": "/Game/Assets/Sounds/Flash/564.mp3",
+    "scriptMixin": true
+  }
+}

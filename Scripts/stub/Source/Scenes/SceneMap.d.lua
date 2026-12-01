@@ -9,6 +9,8 @@
 ---@field private _maps                             Source.Scenes.SceneMap.MapSession
 ---@field private _preparedEntry                    Source.SceneComponents.SceneMapBuilder.PreparedEntry | nil
 ---@field private _dialogue                         Source.Scenes.SceneMap.Dialogue
+---@field private _windowDefeat                     Source.Windows.WindowDefeat
+---@field _windowBattle                             Source.Windows.WindowBattle
 ---@field private _windows                          Source.Scenes.SceneMap.Windows
 ---@field private _environment                      Source.Scenes.SceneMap.Environment
 ---@field private _tutorials                        Source.SceneComponents.Tutorial
@@ -17,7 +19,28 @@
 ---@field private _localeChangedToken               integer | nil
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 ---@field private _mapInputBlockFrames              integer
+---@field _pickup Source.Windows.WindowPickup | nil
+---@field _towerVolume number | nil
 local Scene = {}
+
+---@param kind string
+---@return boolean
+function Scene:openTowerItem(kind) end
+
+---@return boolean
+function Scene:showRestart() end
+
+---@param targetMap string
+---@param onCovered fun()
+function Scene:showTowerDeparture(targetMap, onCovered) end
+
+---@return boolean
+function Scene:toggleTowerMusic() end
+
+---@param itemName string
+---@return Engine.AsyncOperation
+function Scene:showPickup(itemName) end
+
 
 ---@return Engine.AsyncOperation
 function Scene:openPlayerName() end
@@ -386,7 +409,7 @@ function Scene.FindRegionForMap(mapFile) end
 ---@return string
 function Scene.NormaliseRegionMapName(mapPath) end
 
----@param region string
+---@param region string | nil
 function Scene.ShowRegionTitle(region) end
 
 ---@return boolean

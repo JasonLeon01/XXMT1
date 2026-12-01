@@ -2,6 +2,7 @@ local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local GameMap = require("Global.GameMap")
 local GameplayConfig = require("Source.Configs.Gameplay")
+local Locale = require("Source.Locale.Core")
 local MainConfig = require("Source.Configs.Main")
 
 local Display = GlobalCore.Display
@@ -64,7 +65,9 @@ function System.Init()
     local systemData = Engine.loadData("./Data/Configs/System.json")
     assert(Class.isInstance(systemData, "table"), "System configuration must be an object")
     ---@cast systemData Source.System.ConfigData
-    systemState.title = systemData.title.value
+    local title = Locale.ApplyStringLocaleFormat(systemData.title.value)
+    ---@cast title string
+    systemState.title = title
     local size = systemData.gameSize.value
     local gameSize = sf.Vector2u.new(size[1], size[2])
     ---@cast gameSize sf.Vector2u
@@ -98,6 +101,7 @@ function System.Init()
     Engine.DefaultFont = systemState.fonts[1]
     Engine.DefaultFontSize = systemState.fontSize
     Engine.DefaultWindowskinName = systemState.windowskinName
+    GameMap.MapViewRect = sf.IntRect.new(192, 32, 352, 352)
     GameMap.DefaultCoverAlpha = coverOpaqueAlpha
     local audioData = Engine.loadData("./Data/Configs/Audio.json")
     systemState.audioConfigValues = extractConfigValues(audioData)

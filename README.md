@@ -1,0 +1,32 @@
+# 新新魔塔
+
+Ludork 源码项目。第一阶段包含主塔入口及地上 1–10 层。游戏使用原 SWF 的 570×410 逻辑画布、32 像素格和简体中文。地图、角色、蓝图、界面和战斗在 Ludork 中运行。
+
+## 运行
+
+用 Ludork 编辑器打开 `Main.proj`。修改资源后使用编辑器的保存和导出，再运行游戏。编辑本地化时需要启用官方 Locale Tools 插件。
+
+本机的 macOS 调试版本可在项目根目录运行：
+
+```sh
+./bin/Debug/Main
+```
+
+从源码重新构建时，可使用同级 Ludork 源码仓库的工具链：
+
+```sh
+../Ludork/.tools/Toolchain/ludork-build native-build . Debug --tools-directory ../Ludork/.tools
+./bin/Debug/Main
+```
+
+## 操作
+
+方向键和手柄方向键移动。开场剧情播放完后，可用 Enter、Space、手柄 A 或点按画面继续。窗口支持手柄 B 和左上角返回，战斗中也可按原作的 Q 撤退。地图上用 L 或 Esc 打开菜单，E 存档，A 读档。获得心镜后可按 D 查看怪物，获得黄金色羽根后可按 F 使用楼层传送。
+
+## 项目内容
+
+- `Data/Maps/Main_00.json` 至 `Main_10.json` 是本阶段地图。区域顺序见 `Scripts/Source/Configs/RegionDict.lua`。
+- `Data/UI` 保存声明式界面。相应的手写控制器位于 `Scripts/Source`。更改 UI 后应使用 Ludork 导出以更新视图和类型声明。
+- `Data/Locale/Locale.xlsx` 是游戏文本的编辑入口，仅有 `zh_CN` 一种语言。文本控件使用简体中文。原本画在图里的字保留原版字形和位置，包括图片上的繁体字和英文标识。
+- `Tools/Import` 包含从 FFDec 导出物重新提取素材和数据的脚本。原始比对文件为 `Reference/新新魔塔.swf`。运行游戏和构建现有项目均无需 Flash 播放器或 FFDec。脚本文本从 SWF 以 Big5 解码，静态文本的双字节字形编号按 CP950 转为 Unicode，再将原稿转为简体中文。
+- 源素材使用《新新魔塔》Flash 版本。引擎和引擎随附资产的许可见项目内的 `LICENSE.md`、`Licenses` 及各资产目录。

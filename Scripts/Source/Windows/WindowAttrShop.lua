@@ -11,7 +11,7 @@ local AudioManager = GlobalCore.AudioManager
 ---@type fun(value: string): string
 local LOC = LocaleCore.ApplyStringLocaleFormat
 
-local _ABILITY_ORDER = { "LEVEL", "ATK", "DEF", "MAXHP", "HP", "EXP", "GOLD" }
+local _ABILITY_ORDER = { "LEVEL", "HP", "ATK", "DEF", "EXP", "GOLD" }
 
 ---@class Source.Windows.WindowAttrShop.Controller
 local Controller = {
@@ -365,6 +365,11 @@ function Controller:purchaseAttribute(key)
     local abilitySystem = self._player:getAbilitySystemComponent()
     local changedAttributes = { [self._moneyName] = self._player:getAttr(self._moneyName, true) - price }
     changedAttributes[key] = (changedAttributes[key] or self._player:getAttr(key, true)) + self._abilities[key]
+    if key == "LEVEL" and self._moneyName == "EXP" then
+        changedAttributes.HP = self._player:getAttr("HP", true) + 250
+        changedAttributes.ATK = self._player:getAttr("ATK", true) + 3
+        changedAttributes.DEF = self._player:getAttr("DEF", true) + 3
+    end
     abilitySystem:setNumericAttributeBases(changedAttributes)
     self:_increasePrice(abilityIndex)
     return true

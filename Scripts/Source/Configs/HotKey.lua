@@ -1,75 +1,22 @@
 local SceneMap = require("Source.Scenes.SceneMap")
 
----@cast SceneMap Source.Scenes.SceneMap.SceneMap & Class.ClassType<Source.Scenes.SceneMap.SceneMap>
+local function binding(method)
+    return { Scene = SceneMap, Filter = { "casual" }, FunctionWhenPressed = method }
+end
 
----@class Source.Configs.HotKey.Binding
----@field Scene                Class.ClassType<Source.Scenes.SceneMap.SceneMap>
----@field Filter               string[] | nil
----@field FunctionWhenPressed  (fun(scene: Source.Scenes.SceneMap.SceneMap): boolean | nil) | nil
----@field FunctionWhenReleased (fun(scene: Source.Scenes.SceneMap.SceneMap): boolean | nil) | nil
-
----@type table<sf.Keyboard.Key, Source.Configs.HotKey.Binding>
-local HotKey = {
-    [sf.Keyboard.Key.Escape] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = SceneMap.openMenu,
-        FunctionWhenReleased = nil
-    },
-    [sf.Keyboard.Key.D] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = nil,
-        FunctionWhenReleased = SceneMap.showEnemyBook
-    },
-    [sf.Keyboard.Key.G] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = nil,
-        FunctionWhenReleased = SceneMap.showFloorTeleporter
-    },
-    [sf.Keyboard.Key.V] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = nil,
-        FunctionWhenReleased = SceneMap.showShopRecords
-    },
-    [sf.Keyboard.Key.S] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = SceneMap.openSaveUI,
-        FunctionWhenReleased = nil
-    },
-    [sf.Keyboard.Key.L] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = SceneMap.openLoadUI,
-        FunctionWhenReleased = nil
-    },
-    [sf.Keyboard.Key.I] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = SceneMap.openItemUI,
-        FunctionWhenReleased = nil
-    },
-    [sf.Keyboard.Key.E] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = SceneMap.openEquipUI,
-        FunctionWhenReleased = nil
-    },
-    [sf.Keyboard.Key.LBracket] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = SceneMap.quickSave,
-        FunctionWhenReleased = nil
-    },
-    [sf.Keyboard.Key.RBracket] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = SceneMap.quickLoad,
-        FunctionWhenReleased = nil
-    }
+return {
+    [sf.Keyboard.Key.L] = binding(SceneMap.openMenu),
+    [sf.Keyboard.Key.Escape] = binding(SceneMap.openMenu),
+    [sf.Keyboard.Key.D] = binding(SceneMap.showEnemyBook),
+    [sf.Keyboard.Key.F] = binding(SceneMap.showFloorTeleporter),
+    [sf.Keyboard.Key.S] = binding(SceneMap.toggleTowerMusic),
+    [sf.Keyboard.Key.R] = binding(SceneMap.showRestart),
+    [sf.Keyboard.Key.E] = binding(SceneMap.openSaveUI),
+    [sf.Keyboard.Key.A] = binding(SceneMap.openLoadUI),
+    [sf.Keyboard.Key.T] = binding(function (scene)
+        return scene:openTowerItem("Door")
+    end),
+    [sf.Keyboard.Key.W] = binding(function (scene)
+        return scene:openTowerItem("Sword")
+    end)
 }
-
-return HotKey

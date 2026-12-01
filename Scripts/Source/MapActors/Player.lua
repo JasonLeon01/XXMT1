@@ -6,6 +6,7 @@ local GlobalData = require("Global.Data")
 local Data = require("Source.Data")
 local Battler = require("Source.Battler")
 local Effects = require("Source.Gameplay.Effects")
+local GameplayScene = require("Source.Gameplay.GameplayScene")
 local GeneralDataGraphAbility = require("Source.Gameplay.GeneralDataGraphAbility")
 local LocaleCore = require("Source.Locale.Core")
 local EventKey = require("Enums.EventKey")
@@ -32,59 +33,8 @@ local function publishPlayerChanged(player, kind, name)
     })
 end
 
-local LEVEL_HP_GAIN = 400
-local LEVEL_ATK_GAIN = 2
-local LEVEL_DEF_GAIN = 2
-
----@param _old   integer | Class.MissingValue
----@param _new   integer | Class.MissingValue
----@param change { attribute: string, source: string, oldBase: number, newBase: number }
----@param player Source.MapActors.Player.Player
-local function onHPChange(_old, _new, change, player)
-    if player == nil then
-        return
-    end
-    if change.source ~= GlobalCore.GameplayAttributeChangeSource.BASE then
-        return
-    end
-    local base = player:getAttr("HP", true)
-    if base < 0 then
-        player:setAttr("HP", 0)
-    elseif base > player.attributes.MAXHP then
-        player:setAttr("HP", player.attributes.MAXHP)
-    end
-end
-
----@param _old   integer | Class.MissingValue
----@param _new   integer | Class.MissingValue
----@param change { attribute: string, source: string, oldBase: number, newBase: number }
----@param player Source.MapActors.Player.Player
-local function onMAXHPChange(_old, _new, change, player)
-    if player == nil then
-        return
-    end
-    if change.source ~= GlobalCore.GameplayAttributeChangeSource.BASE then
-        return
-    end
-    if player:getAttr("HP", true) > player.attributes.MAXHP then
-        player:setAttr("HP", player.attributes.MAXHP)
-    end
-    if not player:getLoading() then
-        local oldBase = change.oldBase == Class.MISSING and 0 or change.oldBase
-        local newBase = change.newBase
-        ---@cast oldBase integer
-        ---@cast newBase integer
-        local delta = newBase - oldBase
-        ---@cast delta integer
-        if delta > 0 then
-            player:addAttr("HP", delta)
-        end
-    end
-end
-
-local function constrainHP(value, abilitySystem, resolvedValues)
-    local maxHP = resolvedValues.MAXHP or abilitySystem:getNumericAttribute("MAXHP")
-    return math.max(0, math.min(value, maxHP))
+local function constrainHP(value)
+    return math.max(0, value)
 end
 
 ---@return GlobalCore.GameplayEventData
@@ -111,24 +61,7 @@ function Player:init(texture, tag)
     local attributes = Data.CreateGeneralAttributeSet(GeneralDataKey.Player, self.ID)
     Battler.init(self, attributes)
     local abilitySystem = self:getAbilitySystemComponent()
-    local listenerParams = setmetatable({ self }, { __mode = "v" })
     abilitySystem:setNumericAttributeConstraint("HP", constrainHP)
-    abilitySystem:addAttributeChangeListener("HP", onHPChange, listenerParams)
-    abilitySystem:addAttributeChangeListener("MAXHP", onMAXHPChange, listenerParams)
-    abilitySystem:addAttributeChangeListener("LEVEL", function (_old, _new, change)
-        if self._loading or change.source ~= GlobalCore.GameplayAttributeChangeSource.BASE then
-            return
-        end
-        local oldBase = change.oldBase == Class.MISSING and 0 or change.oldBase
-        local newBase = change.newBase
-        ---@cast oldBase integer
-        ---@cast newBase integer
-        local delta = newBase - oldBase
-        ---@cast delta integer
-        self:addAttr("HP", delta * LEVEL_HP_GAIN)
-        self:addAttr("ATK", delta * LEVEL_ATK_GAIN)
-        self:addAttr("DEF", delta * LEVEL_DEF_GAIN)
-    end)
     self._items = {}
     self._equips = {}
     self._equipInfo = {}
@@ -154,6 +87,23 @@ end
 function Player:_onArrivedAtMapCell()
     local position = self:getMapPosition()
     self._movementSpecialPath[#self._movementSpecialPath + 1] = position:copy()
+    if self:getAttr("STATUS") == 1 then
+        self:setAttr("HP", math.max(0, self:getAttr("HP", true) - 5))
+        if self:getAttr("HP") == 0 then
+            if self:getAttr("LIFE") > 0 then
+                self:addAttr("LIFE", -1)
+                self:setAttr("HP", 2000)
+            else
+                local map = self:getMap()
+                ---@cast map GameMap?
+                local scene = map ~= nil and map:getScene() or nil
+                if scene ~= nil and Class.isInstance(scene, GameplayScene) then
+                    ---@cast scene Source.Gameplay.GameplayScene
+                    scene:requestGameOver(self, 0)
+                end
+            end
+        end
+    end
 end
 
 function Player:consumeMovementSpecialPath()
@@ -273,6 +223,9 @@ function Player.InitPlayer(playerPath, applyInitialEquipment)
     assert(actor:hasGraph(), "Player blueprint graph is missing")
     if applyInitialEquipment ~= false then
         actor:applyInitialEquipment()
+        actor:addItem("KEY_Y", 1)
+        actor:addItem("KEY_B", 1)
+        actor:addItem("KEY_R", 1)
     end
     return actor
 end

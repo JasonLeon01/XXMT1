@@ -1,0 +1,279 @@
+{
+  "type": "animation",
+  "name": "BattleRebound2",
+  "frameRate": 26,
+  "assets": [
+    "/Game/Assets/Animations/Battle/Rebound2.png",
+    "/Game/Assets/Sounds/Flash/1045.mp3",
+    "/Game/Assets/Animations/Battle/Rebound3.png",
+    "/Game/Assets/Animations/Battle/Rebound4.png",
+    "/Game/Assets/Animations/Battle/Rebound5.png",
+    "/Game/Assets/Animations/Battle/Rebound6.png",
+    "/Game/Assets/Animations/Battle/Rebound7.png",
+    "/Game/Assets/Animations/Battle/Rebound8.png",
+    "/Game/Assets/Animations/Battle/Rebound9.png"
+  ],
+  "timeLines": [
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 0,
+          "startFrame": {
+            "time": 0.0,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.038461538461538464,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 2,
+          "startFrame": {
+            "time": 0.038461538461538464,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.07692307692307693,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 3,
+          "startFrame": {
+            "time": 0.07692307692307693,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.11538461538461539,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 4,
+          "startFrame": {
+            "time": 0.11538461538461539,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.15384615384615385,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 5,
+          "startFrame": {
+            "time": 0.15384615384615385,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.19230769230769232,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 6,
+          "startFrame": {
+            "time": 0.19230769230769232,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.23076923076923078,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 7,
+          "startFrame": {
+            "time": 0.23076923076923078,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.2692307692307692,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 8,
+          "startFrame": {
+            "time": 0.2692307692307692,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.3076923076923077,
+            "position": [
+              -2.0,
+              -1.0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 1,
+          "startFrame": {
+            "time": 0.0,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.038461538461538464,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "timeTags": []
+}

@@ -1,0 +1,155 @@
+{
+  "params": {
+    "name": {
+      "type": "string",
+      "comment": "The display name of this player preset.",
+      "defaultValue": ""
+    },
+    "desc": {
+      "type": "string",
+      "comment": "The display description of this player preset.",
+      "defaultValue": ""
+    },
+    "CLASS": {
+      "type": {
+        "enum": "Enums.GeneralData.Class",
+        "valueType": "string"
+      },
+      "comment": "The Class member ID that defines the player's equipment slots and initial equipment.",
+      "defaultValue": ""
+    },
+    "MAXHP": {
+      "type": "int",
+      "comment": "The player's starting maximum HP.",
+      "defaultValue": 1000
+    },
+    "HP": {
+      "type": "int",
+      "comment": "The player's starting current HP.",
+      "defaultValue": 1000
+    },
+    "ATK": {
+      "type": "int",
+      "comment": "The player's starting attack value.",
+      "defaultValue": 10
+    },
+    "DEF": {
+      "type": "int",
+      "comment": "The player's starting defence value.",
+      "defaultValue": 10
+    },
+    "EXP": {
+      "type": "int",
+      "comment": "The player's starting experience.",
+      "defaultValue": 0
+    },
+    "GOLD": {
+      "type": "int",
+      "comment": "The player's starting gold.",
+      "defaultValue": 0
+    },
+    "LEVEL": {
+      "type": "int",
+      "comment": "The player's starting level.",
+      "defaultValue": 1
+    },
+    "ANIMATION_KEY": {
+      "type": {
+        "enum": "Enums.Animation",
+        "valueType": "string"
+      },
+      "comment": "The animation played when the player attacks.",
+      "defaultValue": ""
+    },
+    "MISS": {
+      "type": "int",
+      "defaultValue": 2
+    },
+    "CRIT": {
+      "type": "int",
+      "defaultValue": 5
+    },
+    "HITS": {
+      "type": "int",
+      "defaultValue": 1
+    },
+    "STATUS": {
+      "type": "int",
+      "defaultValue": 0
+    },
+    "ATTACK_STYLE": {
+      "type": "int",
+      "defaultValue": 2
+    },
+    "NEAR_AT": {
+      "type": "int",
+      "defaultValue": 0
+    },
+    "NEAR_DF": {
+      "type": "int",
+      "defaultValue": 30
+    },
+    "BRAVE": {
+      "type": "float",
+      "defaultValue": 0
+    },
+    "KING": {
+      "type": "float",
+      "defaultValue": 0
+    },
+    "INTTER": {
+      "type": "float",
+      "defaultValue": 0
+    },
+    "BETTER_DF": {
+      "type": "int",
+      "defaultValue": 0
+    },
+    "LIFE": {
+      "type": "int",
+      "defaultValue": 0
+    },
+    "LOST_AT": {
+      "type": "int",
+      "defaultValue": 0
+    },
+    "LOST_DF": {
+      "type": "int",
+      "defaultValue": 0
+    },
+    "LOST_MISS": {
+      "type": "int",
+      "defaultValue": 0
+    }
+  },
+  "members": {
+    "Bravor": {
+      "name": "{BRAVOR}",
+      "desc": "{BRAVOR_DESC}",
+      "CLASS": "Warrior",
+      "MAXHP": 2000,
+      "HP": 1000,
+      "ATK": 10,
+      "DEF": 10,
+      "EXP": 0,
+      "GOLD": 0,
+      "LEVEL": 1,
+      "ANIMATION_KEY": "attack",
+      "MISS": 2,
+      "CRIT": 5,
+      "HITS": 1,
+      "STATUS": 0,
+      "ATTACK_STYLE": 2,
+      "NEAR_AT": 0,
+      "NEAR_DF": 30,
+      "BRAVE": 0,
+      "KING": 0,
+      "INTTER": 0,
+      "BETTER_DF": 0,
+      "LIFE": 0,
+      "LOST_AT": 0,
+      "LOST_DF": 0,
+      "LOST_MISS": 0
+    }
+  }
+}

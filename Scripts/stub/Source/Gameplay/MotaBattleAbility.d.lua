@@ -1,20 +1,9 @@
 ---@meta Source.Gameplay.MotaBattleAbility
 
 ---@class Source.Gameplay.MotaBattleData
----@field damage              integer
----@field attackDamage        integer
----@field counterDamage       integer
----@field counterRounds       integer | nil
----@field vampireHealing      integer
----@field firstStrikeDamage   integer
----@field fixedDamage         integer
----@field playerAttack        table<string, integer>
----@field enemyAttack         table<string, integer>
----@field enemy               Source.MapActors.Enemy
----@field player              Source.MapActors.Player.Player
----@field committed           boolean
----@field damageEffectSpec?   GlobalCore.GameplayEffectSpec
----@field gameOverEffectSpec? GlobalCore.GameplayEffectSpec
+---@field damage       number
+---@field playerAttack table<string, integer>
+---@field enemyAttack  table<string, integer>
 
 ---@class Source.Gameplay.MotaBattleResult: GlobalCore.GameplayAbilityResult
 ---@field code Enums.BattleResultCode
@@ -39,13 +28,10 @@ function MotaBattleAbility:calculate(abilitySystem, eventData) end
 ---@return Source.Gameplay.MotaBattleResult
 function MotaBattleAbility:activate(abilitySystem, eventData) end
 
----@param attacker Source.Battler.Battler
----@param defender Source.Battler.Battler
----@return integer, table<string, integer>
-function MotaBattleAbility.CalculateDamagePerRound(attacker, defender) end
-
----@param result Source.Gameplay.MotaBattleResult
-function MotaBattleAbility.CommitResult(result) end
+---@param enemy  Source.MapActors.Enemy
+---@param player Source.MapActors.Player.Player
+---@return number
+function MotaBattleAbility.CalculateDamagePerRound(enemy, player) end
 
 ---@param enemy  Source.MapActors.Enemy
 ---@param player Source.MapActors.Player.Player

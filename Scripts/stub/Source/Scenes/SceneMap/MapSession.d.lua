@@ -1,6 +1,7 @@
 ---@meta Source.Scenes.SceneMap.MapSession
 
 ---@class Source.Scenes.SceneMap.MapSession.PendingTeleporterTransfer
+---@field covered              boolean
 ---@field player               Source.MapActors.Player.Player
 ---@field targetMap            string
 ---@field targetPosition       sf.Vector2i
@@ -73,10 +74,10 @@ function MapSession:isTransferInProgress() end
 --- Cancel a queued transfer and restore the player captured when it was requested.
 function MapSession:cancelPendingTransfers() end
 
---- Capture the outgoing map and its overlays during this frame's composition.
-function MapSession:freezeTeleporterDepartureFrame() end
+---@return boolean
+function MapSession:isLeavingByStairs() end
 
---- Apply queued destinations after the outgoing frame has been frozen.
+--- Apply a stair destination once its map cover is opaque, or a queued world transfer after freezing.
 function MapSession:processPendingTransfers() end
 
 function MapSession:dispose() end

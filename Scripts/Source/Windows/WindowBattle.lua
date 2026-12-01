@@ -1,0 +1,404 @@
+local Engine = require("Engine")
+local GlobalCore = require("GlobalCore")
+local GlobalData = require("Global.Data")
+local TowerBattle = require("Source.Gameplay.TowerBattle")
+local Locale = require("Source.Locale.Core")
+local Ui = require("Internal.UIBase.Ui")
+local FlashUI = require("Source.Windows.FlashUI")
+local View = require("Internal.UI.WindowBattle")
+
+local Input = Engine.Input
+---@class Source.Windows.WindowBattle.Controller
+local Controller = {
+    windowOptions = { hidden = true, screen = true, focusable = true }
+}
+local FRAME = 1 / 26
+local commonLabels = {
+    "BATTLE_VS", "BATTLE_HERO", "BATTLE_HP_LEFT", "BATTLE_HP_RIGHT", "BATTLE_ATK_LEFT", "BATTLE_ATK_RIGHT",
+    "BATTLE_DEF_LEFT", "BATTLE_DEF_RIGHT", "BATTLE_MISS_LEFT", "BATTLE_MISS_RIGHT"
+}
+local rewardLabels = { "BATTLE_CONFIRM", "BATTLE_VICTORY", "BATTLE_EXP", "BATTLE_GOLD" }
+
+local function glyphKey(text)
+    local id = text:gsub(".", function (byte)
+        return string.format("%02x", string.byte(byte))
+    end)
+    return id
+end
+
+local function localizedArtPath(translated, prefix)
+    return "/Game/Assets/System/Battle/" .. (prefix or "") .. glyphKey(translated) .. ".png"
+end
+
+function Controller:init(scene)
+    self._scene = scene
+    self._state = nil
+    self._generation = 0
+end
+
+function Controller:bind()
+    self._captionArt = {}
+    for name, image in pairs(self.ui.controls) do
+        local key, hash = name:match("^(BATTLE_[%u_]+)_Art_(%x+)$")
+        if key ~= nil then
+            self._captionArt[key] = { image = image, hash = hash }
+        end
+    end
+    local function retreat()
+        self:onReturn()
+    end
+    local function act()
+        if self._state ~= nil and self._state.phase == "hit" then
+            self:onReturn()
+        else
+            self:confirm()
+        end
+    end
+    local function bindAction(button, action)
+        button:setCanReceiveFocus(false)
+        button:addClickCallback(action)
+    end
+    bindAction(self.ui.controls.Return, retreat)
+    bindAction(self.ui.controls.Action, act)
+    bindAction(self.ui.controls.TimingTouch, self:bindCallback(Controller.confirm))
+end
+
+function Controller:isRunning()
+    return self._state ~= nil
+end
+
+function Controller:setCaption(key, visible)
+    local translated = Locale.GetContent(key)
+    local art = assert(self._captionArt[key])
+    local authored = FlashUI.Digest(translated) == art.hash
+    art.image:setVisible(visible and authored)
+    self:setText(key, translated)
+    local fallback = assert(self.ui.controls[key])
+    ---@cast fallback Engine.PlainText
+    fallback:setVisible(visible and not authored)
+end
+
+function Controller:refreshLocale()
+    if self._state == nil then return end
+    for _, key in ipairs(commonLabels) do
+        self:setCaption(key, true)
+    end
+    self:setCaption("BATTLE_RETREAT", self._state.phase ~= "victory")
+    for _, key in ipairs(rewardLabels) do
+        self:setCaption(key, self._state.phase == "victory")
+    end
+    self:setText("MonsterName", Locale.ApplyStringLocaleFormat(assert(self._enemy).attributes.name))
+    self.view:reflow()
+end
+
+function Controller:refreshValues()
+    local s = assert(self._state)
+    local m = s.monster
+    for key, value in pairs({
+        MonsterHP = m.hp,
+        MonsterATK = m.attack,
+        MonsterDEF = m.defense,
+        MonsterMISS = m.miss,
+        HeroHP = s.hp,
+        HeroATK = s.attack,
+        HeroDEF = s.defense,
+        HeroMISS = s.miss
+    }) do
+        self:setText(key, tostring(value))
+    end
+    self.view:reflow()
+end
+
+function Controller:schedule(frames, action)
+    local generation = self._generation
+    self._scene:addTimer(frames * FRAME, function ()
+        ---@diagnostic disable-next-line: preferred-local-alias, compare the live generation when the timer fires
+        if self._generation == generation and self._state ~= nil then
+            action(self)
+        end
+    end)
+end
+
+function Controller:open(state, enemy, onFinished)
+    assert(self._state == nil)
+    self._generation = self._generation + 1
+    self._state, self._enemy, self._onFinished = state, enemy, onFinished
+    self._movement = state.player:getMoveEnabled()
+    state.player:setMoveEnabled(false)
+    self.host:setVisible(true)
+    self.host:setActive(true)
+    self.host:setZOrder(15)
+    self.host:requestKeyboardFocus()
+    local p = state.player.attributes
+    local form = p.BRAVE >= 1 and 2 or (p.INTTER >= 1 and 3 or (p.KING >= 1 and 1 or 0))
+    self.ui.controls.HeroPortrait:setTextureRect(Engine.ToIntRect(form * 32, 0, 32, 32))
+    local id = state.monster.id - 1
+    ---@cast id integer
+    self.ui.controls.MonsterPortrait:setTextureRect(Engine.ToIntRect(id % 8 * 32, math.floor(id / 8) * 32, 32, 32))
+    self.ui.controls.Rewards:setVisible(false)
+    self.ui.controls.RewardExp:setVisible(false)
+    self.ui.controls.RewardGold:setVisible(false)
+    self:setTimingVisible(false)
+    self:refreshLocale()
+    self:refreshValues()
+    self:schedule(2, Controller.strike)
+end
+
+function Controller:playEffect(kind, style, hero, dx, dy)
+    if kind == "Miss" then
+        local caption = Locale.GetContent("BATTLE_MISSED")
+        if not Engine.assetExists("/Game/Assets/Animations/Battle/Miss_" .. glyphKey(caption) .. "_2.png") then
+            local prompt = self.ui.controls.TimingPrompt
+            self:setText("TimingPrompt", caption)
+            prompt:setPosition(sf.Vector2f.new(hero and 470 or 181, 156))
+            prompt:setVisible(true)
+            self:schedule(7, function () prompt:setVisible(false) end)
+            GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/Flash/1041.mp3")
+            return
+        end
+    end
+    local name = "Battle" .. kind .. tostring(style)
+    local animation = GlobalCore.Animation.new(GlobalData.GetAnimation(name), false)
+    animation:setPosition(sf.Vector2f.new((hero and 511 or 223) + (dx or 0), 175 + (dy or 0)))
+    self.ui.controls.Effects:addAnim(animation)
+    for _, cue in ipairs(animation:getAllTimeTags()) do
+        local tag = cue.tag
+        self:schedule(math.floor(cue.time * 26 + 0.5), function (controller)
+            local m = assert(controller._state).monster
+            local division = { half = 2, quarter = 4, sage = 1.2, hero = 1.1 }
+            local divisor = division[tag]
+            if divisor then
+                m.hp = math.floor(m.hp / divisor + 0.5)
+            elseif tag == "zero" then
+                m.hp = 0
+            else
+                local delta = assert(tonumber(tag:match("^minus(%d+)$")))
+                if m.hp > delta then m.hp = m.hp - delta end
+            end
+            controller:refreshValues()
+        end)
+    end
+end
+
+function Controller:strike()
+    local s = assert(self._state)
+    local kind, style = TowerBattle.Strike(s)
+    if s.charge then self:playEffect("Finisher", 2, true, 0, -10) end
+    if s.pierce then self:playEffect("Rebound", 11, false) end
+    if kind == "timing" then
+        self:startTiming()
+        return
+    elseif kind == "finisher" then
+        self:startFinisher()
+        return
+    end
+    local kinds = { hit = "Hit", critical = "Critical", miss = "Miss", heal = "Heal", rebound = "Rebound" }
+    if kind and style then
+        self:playEffect(assert(kinds[kind]), style, not s.heroTurn and kind ~= "rebound")
+    end
+    self:refreshValues()
+    self:schedule(s.heroTurn and 8 or 9, Controller.afterStrike)
+end
+
+function Controller:afterStrike()
+    local s = assert(self._state)
+    local outcome = TowerBattle.AfterStrike(s)
+    self:refreshValues()
+    if outcome == "victory" then
+        -- Frame 29 starts the reward jingle. The acknowledgement button appears at 36.
+        s.phase = "rewardIntro"
+        GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/Flash/1350.mp3")
+        self:schedule(7, Controller.showReward)
+    elseif outcome == "dead" then
+        self:finish(outcome)
+    else
+        self:schedule(s.heroTurn and 2 or 1, Controller.strike)
+    end
+end
+
+function Controller:showReward()
+    assert(self._state).phase = "victory"
+    self.ui.controls.Rewards:setVisible(true)
+    self.ui.controls.RewardExp:setVisible(true)
+    self.ui.controls.RewardGold:setVisible(true)
+    self:setText("RewardExp", tostring(assert(self._enemy).attributes.EXP))
+    self:setText("RewardGold", tostring(assert(self._enemy).attributes.GOLD))
+    self:refreshLocale()
+end
+
+function Controller:setTimingVisible(visible)
+    for _, name in ipairs({ "TimingTarget", "TimingRing", "TimingPrompt", "TimingPromptIcon", "TimingTouch" }) do
+        self.ui.controls[name]:setVisible(visible)
+    end
+end
+
+function Controller:startTiming()
+    local s = assert(self._state)
+    s.phase = "timingIntro"
+    self._targetSize = 10 * (math.random(0, 6) + 3)
+    self._ringSize = 102
+    self:setTimingVisible(true)
+    self.ui.controls.TimingRing:setVisible(false)
+    local caption = Locale.GetContent("BATTLE_TIMING")
+    self:setText("TimingPrompt", caption)
+    local art = localizedArtPath(caption, "Timing_")
+    self._timingArt = Engine.assetExists(art)
+    self.ui.controls.TimingPromptIcon:setVisible(self._timingArt)
+    self.ui.controls.TimingPrompt:setVisible(not self._timingArt)
+    if self._timingArt then
+        self.ui.controls.TimingPromptIcon:setTexture(assert(GlobalCore.TextureManager.load(art, false)), false)
+        self.ui.controls.TimingPromptIcon:setTextureRect(Engine.ToIntRect(0, 0, 73, 73))
+    end
+    self:resizeRing("TimingTarget", self._targetSize * 91 / 72, 91)
+    self:introFrame(1)
+end
+
+function Controller:introFrame(frame)
+    if assert(self._state).phase ~= "timingIntro" then return end
+    self.ui.controls.TimingTarget:setTextureRect(Engine.ToIntRect((math.min(frame, 11) - 1) * 91, 0, 91, 91))
+    if frame >= 5 then
+        self.ui.controls.TimingRing:setVisible(true)
+        self.ui.controls.TimingRing:setTextureRect(Engine.ToIntRect((math.min(frame - 4, 14) - 1) * 102, 0, 102, 102))
+        self:resizeRing("TimingRing", 102, 102)
+    end
+    if frame == 19 then
+        assert(self._state).phase = "timing"
+        self:shrinkRing()
+    else
+        self:schedule(1, function (controller) controller:introFrame(frame + 1) end)
+    end
+end
+
+function Controller:resizeRing(name, size, nativeSize)
+    local control = assert(self.ui.controls[name])
+    ---@cast control Engine.Image
+    control:setScale(sf.Vector2f.new(size / nativeSize, size / nativeSize))
+    control:setPosition(sf.Vector2f.new(511 - size / 2, 175 - size / 2))
+end
+
+function Controller:shrinkRing()
+    if assert(self._state).phase ~= "timing" then return end
+    self._ringSize = self._ringSize - 5
+    self:resizeRing("TimingRing", self._ringSize, 102)
+    local match = math.abs(self._ringSize - self._targetSize) <= 5
+    self.ui.controls.TimingRing:setTextureRect(Engine.ToIntRect((match and 14 or 13) * 102, 0, 102, 102))
+    self.ui.controls.TimingPromptIcon:setTextureRect(Engine.ToIntRect(match and 73 or 0, 0, 73, 73))
+    if match then self:playEffect("TimingMatch", 2, true) end
+    if self._ringSize <= 5 then
+        self:resolveTiming(false)
+    else
+        self:schedule(2, Controller.shrinkRing)
+    end
+end
+
+function Controller:resolveTiming(success)
+    local s = assert(self._state)
+    s.phase = "timingResult"
+    self:setTimingVisible(false)
+    if success then
+        self:playEffect("Hit", 126, true)
+        self:schedule(6, function (controller)
+            controller:playEffect("TimingCounter", 1, true, -272.65, -0.65)
+        end)
+        self:schedule(16, function (controller)
+            s.monster.hp = s.monster.hp - 1
+            controller:refreshValues()
+        end)
+        self:schedule(34, Controller.afterTiming)
+    else
+        self:playEffect("Hit", 120, true)
+        s.hp = math.max(0, s.hp - (s.monster.id == 36 and 250 or 400))
+        self:refreshValues()
+        self:schedule(6, Controller.afterTiming)
+    end
+end
+
+function Controller:afterTiming()
+    assert(self._state).phase = "hit"
+    self:schedule(9, Controller.afterStrike)
+end
+
+function Controller:startFinisher()
+    local s = assert(self._state)
+    s.phase = "finisher"
+    self:playEffect("Finisher", 10, true, 0, -10)
+    self:schedule(12, function (controller)
+        local p = s.player.attributes
+        local kind, dx, dy, duration = "Combo", -285.5, 0.35, 68
+        if p.BRAVE >= 1 then
+            kind, dx, dy, duration = "HeroCombo", -284.95, 0, 86
+        elseif p.INTTER >= 1 then
+            kind, dx, dy, duration = "SageCombo", -286, 0, 117
+        elseif p.KING >= 1 then
+            kind, dx, dy, duration = "GuardCombo", 0, -9, 46
+        end
+        controller:playEffect(kind, 1, true, dx, dy)
+        controller:schedule(duration, function (window)
+            if kind == "Combo" then
+                window:playEffect("ComboEnd", 1, true, -264.95, -27)
+                window:schedule(45, Controller.endFinisher)
+            else
+                window:endFinisher()
+            end
+        end)
+    end)
+end
+
+function Controller:endFinisher()
+    assert(self._state).monster.hp = 0
+    assert(self._state).phase = "hit"
+    self:afterStrike()
+end
+
+function Controller:confirm()
+    if self._state == nil then return end
+    if self._state.phase == "victory" then
+        self:finish("victory")
+    elseif self._state.phase == "timing" then
+        self:resolveTiming(math.abs(self._ringSize - self._targetSize) <= 5)
+    end
+end
+
+function Controller:onReturn()
+    if self._state == nil or self._state.hp <= 0 then return end
+    if self._state.phase == "victory" then
+        self:confirm()
+    elseif self._state.phase ~= "rewardIntro" then
+        self:finish("retreat")
+    end
+end
+
+function Controller:onKeyDown()
+    if self._state == nil then return end
+    if Input.isActionTriggered(Input.getCancelKeys(), true) or Input.getKeyPressed(sf.Keyboard.Key.Q, true)
+        or Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getB(), true) then
+        self:onReturn()
+    elseif Input.isActionTriggered(Input.getConfirmKeys(), true) or Input.getKeyPressed(sf.Keyboard.Key.Space, true)
+        or Input.getKeyPressed(sf.Keyboard.Key.Enter, true)
+        or Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getA(), true) then
+        self:confirm()
+    end
+end
+
+function Controller:finish(outcome)
+    local player, callback = assert(self._state).player, assert(self._onFinished)
+    self._generation = self._generation + 1
+    self._state, self._onFinished, self._enemy = nil, nil, nil
+    self.ui.controls.Effects:clearAnims()
+    self:setTimingVisible(false)
+    self.host:setActive(false)
+    if outcome ~= "dead" then
+        self.host:setVisible(false)
+        player:setMoveEnabled(self._movement)
+    end
+    self._scene:blockMapInput(2)
+    callback(outcome)
+end
+
+function Controller:dispose()
+    self._generation = self._generation + 1
+    self._state = nil
+    super(Controller, self).dispose()
+end
+
+return Ui.DefineWindow(View, Controller)

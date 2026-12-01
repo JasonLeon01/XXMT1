@@ -1,47 +1,36 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
-local WindowTransitionProfile = require("Enums.WindowTransitionProfile")
-local GameSystem = require("Source.System")
-local CommandRowController = require("Internal.UIBase.CommandRow.Controller")
+local FlashUI = require("Source.Windows.FlashUI")
+local Item = require("Enums.GeneralData.Item")
 local Ui = require("Internal.UIBase.Ui")
-local UiLayout = require("Internal.UIBase.UiLayout")
 local View = require("Internal.UI.WindowMenu")
-local WindowSelectable = require("Internal.UIBase.WindowSelectable")
-
-local Input = Engine.Input
-local Direction = Engine.FocusDirection
-local AudioManager = GlobalCore.AudioManager
-
----@param window Internal.UIBase.Ui.Window | nil
----@return boolean
-local function isVisible(window)
-    return window ~= nil and window:getVisible()
-end
-
----@param window   Internal.UIBase.Ui.Window | nil
----@param position sf.Vector2f
----@return boolean
-local function containsPointer(window, position)
-    return window ~= nil and window:getVisible() and sf.FloatRect.contains(window:getAbsoluteBounds(), position)
-end
 
 ---@class Source.Windows.WindowMenu.Controller
-local Controller = {
-    _MENU_INDEX = { ITEM = 0, EQUIP = 1, SAVE = 2 },
-    _SUB_MENU = { ITEM = "item", EQUIP = "equip", SAVE = "save", CONFIG = "config" }
-}
+local Controller = {}
+Controller.windowOptions = { hidden = true, focusable = true }
 
-Controller.windowOptions = { hidden = true, returnButton = true, list = "MenuList", scroll = "MenuScrollBox" }
+local commands = { "Music", "Restart", "Save", "Load", "Fly", "Book", "Door", "Sword" }
+local optionalLabels = { Fly = 1670, Book = 1664, Door = 1666, Sword = 1668 }
 
-function Controller:init(player, windows, onExit)
-    self._player = player
-    self._windowItem = windows.item
-    self._windowEquip = windows.equip
-    self._windowSaveLoad = windows.saveLoad
-    self._configWindow = windows.config
-    self._onExit = onExit
-    self._commands = self:createCollection(self.ui.controls["MenuList"], CommandRowController)
-    self:attach(Controller.CreateCommands(self.host))
+function Controller:init(scene)
+    self._scene = scene
+    self._player = scene:getPlayer()
+    self._index = 1
+end
+
+function Controller:bind()
+    for _, name in ipairs(commands) do
+        FlashUI.Bind(self, name, function (owner)
+            owner:choose(name)
+        end)
+    end
+    FlashUI.Bind(self, "Return", self.onReturn)
+    FlashUI.Bind(self, "RestartYes", function (owner)
+        owner:_restart(true)
+    end)
+    FlashUI.Bind(self, "RestartNo", function (owner)
+        owner:_restart(false)
+    end)
 end
 
 function Controller:setPlayer(player)
@@ -52,295 +41,140 @@ function Controller:setMoveRestoreGuard(guard)
     self._moveRestoreGuard = guard
 end
 
-function Controller:onMouseButtonDown(kwargs)
-    if self:handleMouseButtonDown(kwargs) then
-        return true
-    end
-    return WindowSelectable.onMouseButtonDown(self.host, kwargs)
-end
-
-function Controller:onTick(deltaTime)
-    WindowSelectable.onTick(self.host, deltaTime)
-    self:tick()
-end
-
-function Controller:onDirectionalKey(direction)
-    if self:handleDirectionalKey(direction) then
-        return true
-    end
-    return WindowSelectable.onDirectionalKey(self.host, direction)
+function Controller:isBlocking()
+    return self.host:getVisible()
 end
 
 function Controller:open()
-    AudioManager.playSound(GameSystem.GetDecisionSE())
-    self:getPlayer():setMoveEnabled(false)
-    self.host:resetSelection()
-    self:_syncReturnButtonSuppression()
-    self.host:showWithAnimation("FadeIn", function ()
-        self.host:setActive(true)
-        self.host:requestKeyboardFocus()
-    end)
+    self._restartPage = false
+    self._index = 1
+    self._selecting = false
+    self._armed = false
+    self._player:setMoveEnabled(false)
+    self:refreshRows()
+    FlashUI.Show(self.host, true)
 end
 
 function Controller:close(onHidden)
-    local player = self:getPlayer()
-    self:_closeSubMenus()
-    self.host:setActive(false)
-    self:_syncReturnButtonSuppression()
-    self.host:hideWithAnimation("FadeOut", function ()
-        if player == self:getPlayer() and not player:isDestroyed() and self._moveRestoreGuard() then
-            player:setMoveEnabled(true)
-        end
-        if onHidden ~= nil then
-            onHidden()
-        end
-    end)
-end
-
-function Controller:isBlocking()
-    return self.host:getVisible() or isVisible(self._windowItem:peek()) or isVisible(self._windowEquip:peek())
-        or isVisible(self._windowSaveLoad:peek()) or isVisible(self._configWindow:peek())
+    FlashUI.Show(self.host, false)
+    if self._moveRestoreGuard() and not self._player:isDestroyed() then
+        self._player:setMoveEnabled(true)
+    end
+    self._scene:blockMapInput(2)
+    if onHidden ~= nil then
+        onHidden()
+    end
 end
 
 function Controller:onReturn()
-    self:handleCancel()
+    if self._restartPage then
+        self._restartPage = false
+        self:refreshRows()
+    else
+        self:close()
+    end
 end
 
-function Controller:openInventory()
-    AudioManager.playSound(GameSystem.GetDecisionSE())
-    self:_closeSubMenus(Controller._SUB_MENU.ITEM)
-    self._windowItem:get():open(WindowTransitionProfile.MENU, UiLayout.GetMenuDockPosition(self.host))
-    self:_syncReturnButtonSuppression()
+function Controller:_restart(yes)
+    self:close()
+    if yes then
+        local SceneTitle = require("Source.Scenes.SceneTitle")
+
+        local title = SceneTitle.new()
+        title.showStoryOnCreate = true
+        GlobalCore.SceneManager.setScene(title)
+    end
 end
 
-function Controller:openEquipment()
-    AudioManager.playSound(GameSystem.GetDecisionSE())
-    self:_closeSubMenus(Controller._SUB_MENU.EQUIP)
-    self._windowEquip:get():open(WindowTransitionProfile.MENU, UiLayout.GetMenuDockPosition(self.host))
-    self:_syncReturnButtonSuppression()
-end
-
-function Controller:openSaveLoad()
-    AudioManager.playSound(GameSystem.GetDecisionSE())
-    self:_closeSubMenus(Controller._SUB_MENU.SAVE)
-    self._windowSaveLoad:get():open(WindowTransitionProfile.MENU, nil, UiLayout.GetMenuDockPosition(self.host))
-    self:_syncReturnButtonSuppression()
-end
-
-function Controller:openConfig()
-    AudioManager.playSound(GameSystem.GetDecisionSE())
-    self:_closeSubMenus(Controller._SUB_MENU.CONFIG)
-    self.host:setActive(false)
-    self._configWindow:get():open()
-    self:_syncReturnButtonSuppression()
-end
-
-function Controller:exitGame()
-    self:onMenuExit()
-end
-
-function Controller:onSaveLoadClose()
-    if not self.host:isTransitionOpen() then
+function Controller:choose(name)
+    if name == "Restart" then
+        self._restartPage = true
+        self._index = 1
+        self:refreshRows()
         return
     end
-    self:_syncReturnButtonSuppression()
-    self.host:requestKeyboardFocus()
-end
-
-function Controller:onSubMenuClose()
-    self:_syncReturnButtonSuppression()
-    if self.host:isTransitionOpen() then
-        self.host:requestKeyboardFocus()
+    self:close()
+    if name == "Music" then
+        self._scene:toggleTowerMusic()
+    elseif name == "Load" then
+        self._scene:openLoadUI()
+    elseif name == "Save" then
+        self._scene:openSaveUI()
+    elseif name == "Fly" then
+        self._scene:showFloorTeleporter()
+    elseif name == "Book" then
+        self._scene:showEnemyBook()
+    elseif name == "Door" or name == "Sword" then
+        self._scene:openTowerItem(name)
     end
-end
-
-function Controller:onConfigClose()
-    if not self.host:isTransitionOpen() then
-        return
-    end
-    self.host:setActive(true)
-    self:_syncReturnButtonSuppression()
-    self.host:requestKeyboardFocus()
-end
-
-function Controller:getPlayer()
-    return self._player
 end
 
 function Controller:refreshRows()
-    for _, row in ipairs(self._commands.items) do
-        row:prepare()
-    end
-end
-
-function Controller.CreateCommands(owner)
-    return {
-        {
-            localeKey = "MENU_ITEM",
-            callback = function ()
-                owner:openInventory()
-            end
-        },
-        {
-            localeKey = "MENU_EQUIP",
-            callback = function ()
-                owner:openEquipment()
-            end
-        },
-        {
-            localeKey = "MENU_SAVE_FILE",
-            callback = function ()
-                owner:openSaveLoad()
-            end
-        },
-        {
-            localeKey = "MENU_CONFIG",
-            callback = function ()
-                owner:openConfig()
-            end
-        },
-        {
-            localeKey = "MENU_EXIT",
-            callback = function ()
-                owner:exitGame()
-            end
-        }
+    FlashUI.RefreshText(self)
+    local instance = self._scene:getGameInstance()
+    local optional = {
+        Fly = self._player:hasItem(Item.Teleport),
+        Book = self._player:hasItem(Item.EnemyBook),
+        Door = (instance:getVariable("towerDoorCharges") or -1) >= 0,
+        Sword = (instance:getVariable("towerSwordCharges") or -1) >= 0
     }
-end
-
-function Controller:bind()
-    self._moveRestoreGuard = function ()
-        return true
-    end
-end
-
-function Controller:handleMouseButtonDown(kwargs)
-    if kwargs.button == sf.Mouse.Button.Left
-        and not self:_isPointerInsideMenuGroup(Engine.ToVector2f(Input.getMousePosition())) then
-        self:_closeByCancel()
-        return true
-    end
-    return false
-end
-
-function Controller:tick()
-    if Input.isTouchBlocked() or not self.host:getActive() then
-        return
-    end
-    local tapPosition = Input.getTouchTapPosition()
-    if tapPosition == nil or self:_isPointerInsideMenuGroup(Engine.ToVector2f(tapPosition)) then
-        return
-    end
-    self:_closeByCancel()
-    Input.isTouchTap(true)
-    Input.isTouchTriggered(true)
-end
-
-function Controller:handleDirectionalKey(direction)
-    if direction ~= Direction.RIGHT then
-        return false
-    end
-    local target = self:_getCurrentSubMenuFocusTarget()
-    if target == nil then
-        return false
-    end
-    target:requestKeyboardFocusAtCursor()
-    return true
-end
-
-function Controller:_closeByCancel()
-    AudioManager.playSound(GameSystem.GetCancelSE())
-    self:close()
-end
-
-function Controller:handleCancel()
-    if self:_returnEquipSelectToSlot() then
-        return
-    end
-    if self:_closeSubMenus() then
-        AudioManager.playSound(GameSystem.GetCancelSE())
-        return
-    end
-    self:_closeByCancel()
-end
-
-function Controller:onMenuExit()
-    self:close(self._onExit)
-end
-
-function Controller:_getCurrentSubMenuFocusTarget()
-    if self.host.index == Controller._MENU_INDEX.ITEM then
-        local window = self._windowItem:peek()
-        if window ~= nil and window:getVisible() then
-            return window
+    self._available = {}
+    for _, name in ipairs(commands) do
+        if optional[name] ~= false then
+            self._available[#self._available + 1] = name
         end
-    elseif self.host.index == Controller._MENU_INDEX.EQUIP then
-        local window = self._windowEquip:peek()
-        if window ~= nil and window:getVisible() then
-            return window:getSlotFocusTarget()
-        end
-    elseif self.host.index == Controller._MENU_INDEX.SAVE then
-        local window = self._windowSaveLoad:peek()
-        if window ~= nil and window:getVisible() then
-            return window:getSlotWindow()
+        self.ui.controls[name]:setVisible(optional[name] ~= false)
+        self.ui.controls[name]:setActive(optional[name] ~= false)
+        if optional[name] == false then
+            local prefix = "MenuText" .. optionalLabels[name]
+            for key, control in pairs(self.ui.controls) do
+                if key:sub(1, #prefix) == prefix then
+                    control:setVisible(false)
+                end
+            end
         end
     end
-    return nil
+    self.ui.controls.CommandPanel:setVisible(not self._restartPage)
+    self.ui.controls.CommandPanel:setActive(not self._restartPage)
+    self.ui.controls.RestartPanel:setVisible(self._restartPage)
+    self.ui.controls.RestartPanel:setActive(self._restartPage)
+    self:_moveCursor()
 end
 
-function Controller:_isPointerInsideMenuGroup(position)
-    return containsPointer(self.host, position) or containsPointer(self._windowItem:peek(), position)
-        or containsPointer(self._windowEquip:peek(), position) or containsPointer(self._windowSaveLoad:peek(), position)
-        or containsPointer(self._configWindow:peek(), position)
-end
-
-function Controller:_closeSubMenus(exceptName)
-    exceptName = exceptName or ""
-    local closed = false
-    local item = self._windowItem:peek()
-    local equip = self._windowEquip:peek()
-    local saveLoad = self._windowSaveLoad:peek()
-    local config = self._configWindow:peek()
-    if exceptName ~= Controller._SUB_MENU.ITEM and item ~= nil and item:getVisible() then
-        item:close()
-        closed = true
+function Controller:_moveCursor()
+    self.ui.controls.Cursor:setVisible(self._selecting and not self._restartPage)
+    if self._restartPage then
+        self.ui.controls.RestartArrow:setPosition(sf.Vector2f.new(87, (self._index == 1) and 58 or 90))
+    elseif self._selecting then
+        local target = self.ui.controls[self._available[self._index]]:getPosition()
+        self.ui.controls.Cursor:setPosition(sf.Vector2f.new(target.x + 178, target.y + 38))
     end
-    if exceptName ~= Controller._SUB_MENU.EQUIP and equip ~= nil and equip:getVisible() then
-        equip:close()
-        closed = true
-    end
-    if exceptName ~= Controller._SUB_MENU.SAVE and saveLoad ~= nil and saveLoad:getVisible() then
-        saveLoad:close()
-        closed = true
-    end
-    if exceptName ~= Controller._SUB_MENU.CONFIG and config ~= nil and config:isOpen() then
-        config:close()
-        closed = true
-    end
-    self:_syncReturnButtonSuppression()
-    return closed
 end
 
-function Controller:_syncReturnButtonSuppression()
-    local config = self._configWindow:peek()
-    local suppressed = isVisible(self._windowItem:peek()) or isVisible(self._windowEquip:peek())
-        or isVisible(self._windowSaveLoad:peek()) or (config ~= nil and config:isOpen())
-    self.host:setReturnButtonSuppressed(suppressed)
-end
-
-function Controller:_returnEquipSelectToSlot()
-    local window = self._windowEquip:peek()
-    return window ~= nil and window:returnSelectToSlot()
-end
-
-function Controller:attach(commands)
-    local itemSize = self.ui.controls["MenuList"]:getDefaultItemSize()
-    local rowSize = sf.Vector2u.new(math.floor(itemSize.x), math.floor(itemSize.y))
-    ---@cast rowSize sf.Vector2u
-    for _, model in ipairs(commands) do
-        self._commands:add(model, rowSize)
+function Controller:onTick(_)
+    if not self.host:getVisible() or not self.host:getActive() then
+        return
     end
-    self._commands:layout()
+    if not self._armed then
+        self._armed = true
+        return
+    end
+    if FlashUI.Cancel() or Engine.Input.getKeyPressed(sf.Keyboard.Key.L, true) then
+        self:onReturn()
+        return
+    end
+    local step = FlashUI.Step()
+    if step ~= 0 then
+        self._selecting = true
+        self._index = (self._index - 1 + step) % (self._restartPage and 2 or #self._available) + 1
+        self:_moveCursor()
+    elseif FlashUI.Confirm() then
+        if self._restartPage then
+            self:_restart(self._index == 1)
+        else
+            self:choose(assert(self._available[self._index]))
+        end
+    end
 end
 
-return Ui.DefineWindow(View, Controller, WindowSelectable)
+return Ui.DefineWindow(View, Controller)

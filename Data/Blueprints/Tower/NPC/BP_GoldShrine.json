@@ -1,0 +1,114 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/Tower/NPC129.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "animatable": true,
+    "switchInterval": 0.15384615384615385,
+    "collisionEnabled": true
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Scene.OpenAttrShop",
+            "params": [
+              null,
+              "{TOWER_TEXT_1414}",
+              "{TOWER_TEXT_1415}",
+              {
+                "HP": 500,
+                "ATK": 3,
+                "DEF": 3
+              },
+              0,
+              1,
+              "GOLD"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Utils.SELF",
+            "params": [],
+            "pos": [
+              -640,
+              280
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Utils.GetGameVariableRef",
+            "params": [
+              "TowerGoldShopPrice",
+              20
+            ],
+            "pos": [
+              -640,
+              540
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 1,
+            "right": 0,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Params"
+          },
+          {
+            "left": 2,
+            "right": 0,
+            "leftOutPin": 0,
+            "rightInPin": 4,
+            "linkType": "Params"
+          }
+        ]
+      },
+      "onCreate": {
+        "nodes": [],
+        "links": []
+      },
+      "onDestroy": {
+        "nodes": [],
+        "links": []
+      },
+      "onFixedTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onLateTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onOverlap": {
+        "nodes": [],
+        "links": []
+      },
+      "onTick": {
+        "nodes": [],
+        "links": []
+      }
+    },
+    "startNodes": {
+      "onCollision": 0,
+      "onCreate": null,
+      "onDestroy": null,
+      "onFixedTick": null,
+      "onLateTick": null,
+      "onOverlap": null,
+      "onTick": null
+    }
+  }
+}

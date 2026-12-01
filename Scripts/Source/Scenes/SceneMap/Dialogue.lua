@@ -153,7 +153,8 @@ function Dialogue:showMessage(name, message, refActor, localeArgs, localVars)
         self._operation = nil
         release(self)
         operation:complete(true)
-    end)
+    end, message
+    )
     return operation
 end
 
@@ -200,7 +201,8 @@ function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs
         self._operation = nil
         release(self)
         operation:complete(result)
-    end)
+    end, name
+    )
     return operation
 end
 

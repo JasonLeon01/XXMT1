@@ -1,5 +1,6 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
+local TowerFlight = require("Source.Configs.TowerFlight")
 local RegionDict = require("Source.Configs.RegionDict")
 local LocaleCore = require("Source.Locale.Core")
 local MapPath = require("Global.Utils.MapPath")
@@ -77,6 +78,11 @@ end
 function Controller:open(inst)
     if inst ~= nil then
         self._inst = inst
+    end
+    local current = MapPath.BasenameWithoutExtension(assert(self:getGameInstance():getCurrentMapPath()))
+    if not TowerFlight.CanDepart(current) then
+        AudioManager.playSound(GameSystem.GetBuzzerSE())
+        return false
     end
     local entries = self:getVisitedRegionEntries()
     if not bool(entries) then
@@ -288,7 +294,12 @@ function Controller:getVisitedRegionEntries()
 end
 
 function Controller:getTelepointsForMap(mapKey)
-    return self:getGameInstance():getTelepointsForMap(mapKey)
+    local current = MapPath.BasenameWithoutExtension(assert(self:getGameInstance():getCurrentMapPath()))
+    local position = TowerFlight.Arrival(current, MapPath.BasenameWithoutExtension(mapKey))
+    if position == nil then
+        return {}
+    end
+    return { { position = position, tag = self:getMapDisplayName(mapKey) } }
 end
 
 function Controller:getTelepointEntries(mapKey, telepoints)

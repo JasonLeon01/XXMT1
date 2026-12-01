@@ -2,9 +2,9 @@
 ---@class Source.Scenes.SceneTitle: GlobalCore.SceneBase
 ---@field new                   fun(): Source.Scenes.SceneTitle
 ---@field _ui                   Source.Scenes.SceneTitle.Controller
----@field _windowCommand        Source.Windows.WindowCommand
+---@field showStoryOnCreate     boolean | nil
+---@field _inputSuspended       boolean | nil
 ---@field _windowSaveLoad       Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
----@field _configWindow         Internal.UIBase.LazyWindow<Source.Windows.ConfigWindow>
 ---@field private _mapEntryTask AsyncioTask | nil
 ---@field private _mapEntryCue  sf.Sound | nil
 local Scene = {}

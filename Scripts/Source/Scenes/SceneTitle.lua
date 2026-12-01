@@ -30,7 +30,7 @@ end
 
 ---@diagnostic disable-next-line: unused
 function Scene:onEnter()
-    Transition.setTransition(ManagerFunctions.loadTransition("Flat.png"))
+    Transition.setTransition(nil, 0.0)
 end
 
 function Scene:onCreate()
@@ -39,7 +39,11 @@ function Scene:onCreate()
     uiManager:setFocusNavigationEnabled(true)
     self._ui = SceneTitleController.new(self)
     self._ui:mount(self:getUIManager(), Display.getGameSize())
-    self._windowCommand = self._ui:getCommandWindow()
+    if self.showStoryOnCreate then
+        self._ui:startStory()
+    else
+        self._ui:beginOpening()
+    end
     self._windowSaveLoad = LazyWindow.new(function ()
         local constructionClock = sf.Clock.new()
         local WindowSaveLoad = require("Source.Windows.WindowSaveLoad")
@@ -56,20 +60,6 @@ function Scene:onCreate()
         window:mount(assert(self:getUIManager()))
         Logging.info("Save window construction: %.2f ms", constructionClock:getElapsedTime():asMicroseconds() / 1000)
         return window
-    end)
-    self._configWindow = LazyWindow.new(function ()
-        local ConfigWindow = require("Source.Windows.ConfigWindow")
-
-        local window = ConfigWindow.new(function ()
-            self:_onConfigClose()
-        end)
-        window:mount(assert(self:getUIManager()))
-        return window
-    end)
-    self._windowCommand:setActive(false)
-    self._ui:playAnimation("FadeIn", "CommandPanel", function ()
-        self._windowCommand:setActive(true)
-        self._windowCommand:requestKeyboardFocus()
     end)
     self._titleBGM = nil
     local titleBGMFile = SourceSystem.GetTitleBGM()
@@ -90,7 +80,6 @@ function Scene:onDestroy()
     self:_cancelMapEntry()
     self:_stopTitleMusic()
     self._windowSaveLoad:dispose()
-    self._configWindow:dispose()
     self._ui:dispose()
 end
 
@@ -101,7 +90,7 @@ end
 
 function Scene:openLoad()
     AudioManager.playSound(SourceSystem.GetDecisionSE())
-    self._windowCommand:setActive(false)
+    self._inputSuspended = true
     self._windowSaveLoad:get():open()
 end
 
@@ -110,8 +99,7 @@ function Scene:_onSaveLoadClose(reason)
     if reason == SaveLoadCloseReason.LOADED then
         return
     end
-    self._windowCommand:setActive(true)
-    self._windowCommand:requestKeyboardFocus()
+    self._inputSuspended = false
 end
 
 ---@param inst Source.GameInstance.GameInstance
@@ -141,7 +129,7 @@ function Scene:_startMapEntry(inst)
         return
     end
     self._mapEntryCue = cue
-    self._windowCommand:setActive(false)
+    self._inputSuspended = true
     ---@async
     local function prepareEntry()
         asyncio.sleep(0.0)
@@ -165,20 +153,14 @@ function Scene:_cancelMapEntry()
     end
 end
 
-function Scene:toggleConfig()
-    AudioManager.playSound(SourceSystem.GetDecisionSE())
-    local window = self._configWindow:peek()
-    if window ~= nil and window:isOpen() then
-        window:close()
-    else
-        self._configWindow:get():open()
-        self._windowCommand:setActive(false)
-    end
+function Scene:onTick(deltaTime)
+    self._ui:updatePointer(deltaTime)
 end
 
-function Scene:_onConfigClose()
-    self._windowCommand:setActive(true)
-    self._windowCommand:requestKeyboardFocus()
+function Scene:onInput()
+    if not self._inputSuspended then
+        self._ui:handleInput()
+    end
 end
 
 ---@diagnostic disable-next-line: unused

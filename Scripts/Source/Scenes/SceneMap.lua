@@ -13,7 +13,10 @@ local Dialogue = require("Source.Scenes.SceneMap.Dialogue")
 local Windows = require("Source.Scenes.SceneMap.Windows")
 local Environment = require("Source.Scenes.SceneMap.Environment")
 local RegionTitleController = require("Source.Scenes.SceneMap.RegionTitle.Controller")
+local MapDisplayName = require("Source.Utils.MapDisplayName")
 local PlayerAttrHUD = require("Source.Windows.HUDPlayerAttr")
+local WindowDefeat = require("Source.Windows.WindowDefeat")
+local WindowBattle = require("Source.Windows.WindowBattle")
 local TutorialController = require("Source.SceneComponents.Tutorial")
 
 local Display = GlobalCore.Display
@@ -63,6 +66,10 @@ function Scene:onCreate()
     self._preparedEntry = nil
     self._dialogue = Dialogue.new(self)
     self._windows = Windows.new(self)
+    self._windowBattle = WindowBattle.new(self)
+    self._windowBattle:mount(uiManager)
+    self._windowDefeat = WindowDefeat.new(self)
+    self._windowDefeat:mount(uiManager)
     self._tutorials = TutorialController.new(self)
     ---@type Source.Scenes.SceneMap.SceneMap[]
     local sceneRef = setmetatable({ self }, { __mode = "v" })
@@ -118,6 +125,10 @@ function Scene:onQuit()
     self:_cancelInteractions()
     ManagerFunctions.stopVoice()
     self._environment:quit()
+    if self._towerVolume ~= nil then
+        GlobalCore.AudioManager.setMusicVolume(self._towerVolume)
+        self._towerVolume = nil
+    end
 end
 
 function Scene:onDestroy()
@@ -133,8 +144,13 @@ function Scene:onDestroy()
     self._tutorials:dispose()
     self._maps:dispose()
     self._dialogue:dispose()
+    self._windowDefeat:dispose()
+    self._windowBattle:dispose()
     self._windows:dispose()
     self._environment:dispose()
+    if self._pickup ~= nil then
+        self._pickup:dispose()
+    end
     self._playerHUD:dispose()
     self._regionTitleUI:dispose()
 end
@@ -182,6 +198,7 @@ function Scene:onTick(deltaTime)
     self._tutorials:update()
     self._environment:updateAudio(deltaTime)
     self._dialogue:update()
+    self._regionTitleUI:update(deltaTime)
     if self._maps:isTransferInProgress() then
         return super(Scene, self).onTick(deltaTime)
     end
@@ -190,7 +207,6 @@ function Scene:onTick(deltaTime)
     gameMap:onTick(deltaTime)
     gameMap:updateAutoTileAnimation(deltaTime)
     self._environment:updateWorld(self:getGameMap(), self.player, deltaTime)
-    self._regionTitleUI:update(deltaTime)
     if self._windows:canOpenMenu() and Scene.IsMenuOpenTriggered() then
         self:openMenu()
     end
@@ -220,9 +236,7 @@ function Scene:loadMap(mapPath, initialPosition)
     local mapFile, mapData = self._maps:replaceMap(mapPath, initialPosition)
     self._environment:applyMap(self:getGameMap(), mapData)
     local region = self._maps:updateRegion()
-    if region ~= nil then
-        Scene.ShowRegionTitle(region)
-    end
+    Scene.ShowRegionTitle(region)
     Engine.publish(EventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
     Logging.info("Loaded map %s in %.3fs", mapFile, perfCounter() - startTime)
     return mapFile
@@ -256,7 +270,6 @@ end
 function Scene:_renderHandle(deltaTime)
     self._tutorials:updateUI(deltaTime)
     self:getGameMap():show()
-    self._maps:freezeTeleporterDepartureFrame()
     super(Scene, self)._renderHandle(deltaTime)
     self._maps:processPendingTransfers()
     self._windows:afterRender()
@@ -273,8 +286,13 @@ function Scene.ConsumeMapClickMoveInput()
     Input.isTouchTriggered(true)
 end
 
+function Scene:isInputBlocked()
+    return (self._maps ~= nil and self._maps:isLeavingByStairs()) or (self._windowBattle ~= nil and self._windowBattle:isRunning())
+        or (self._windowDefeat ~= nil and self._windowDefeat:isBlocking()) or super(Scene, self).isInputBlocked()
+end
+
 function Scene:_isMapClickMoveBlocked()
-    return self:isTutorialBlocking() or self:isDialogueBlocking()
+    return self:isInputBlocked() or self:isTutorialBlocking() or self:isDialogueBlocking()
         or self._windows:isBlocking() or self._mapInputBlockFrames > 0
 end
 
@@ -282,12 +300,33 @@ function Scene:blockMapInput(frames)
     self._mapInputBlockFrames = math.max(self._mapInputBlockFrames, frames or 1)
 end
 
+function Scene:showPickup(itemName)
+    if self._pickup == nil then
+        local WindowPickup = require("Source.Windows.WindowPickup")
+
+        self._pickup = WindowPickup.new()
+        self._pickup:mount(assert(self:getUIManager()))
+    end
+    local player = self:getPlayer()
+    local enabled = player:getMoveEnabled()
+    player:setMoveEnabled(false)
+    local operation = Engine.AsyncOperation.new()
+    self._pickup:open(itemName, function ()
+        if not player:isDestroyed() then
+            player:setMoveEnabled(enabled)
+        end
+        self:blockMapInput(2)
+        operation:complete(true)
+    end)
+    return operation
+end
+
 function Scene:isTutorialBlocking()
     return self._tutorials:isBlocking()
 end
 
 function Scene:isDialogueBlocking()
-    return self._dialogue:isBlocking()
+    return self._dialogue:isBlocking() or (self._pickup ~= nil and self._pickup:getVisible())
 end
 
 function Scene:isGameplayRequestActive()
@@ -339,11 +378,9 @@ function Scene:requestGameOver(player, delay)
             or request.player:isDestroyed() or request.player:getMap() ~= request.gameMap then
             return
         end
-        local SceneGameOver = require("Source.Scenes.SceneGameOver")
-
         self._gameplayRequestsActive = false
         self._gameOverRequest = nil
-        SceneManager.setScene(SceneGameOver.new())
+        self._windowDefeat:open(self._windowBattle:getVisible())
     end
     if delay == 0 then
         finishGameOver()
@@ -470,8 +507,37 @@ function Scene:openLoadUI()
     return self._windows:openLoadUI()
 end
 
+function Scene:openTowerItem(kind)
+    local TowerTools = require("Source.Gameplay.TowerTools")
+
+    if TowerTools.Target(self, kind) == nil then
+        return false
+    end
+    return self._windows:openItemUI(kind)
+end
+
 function Scene:openItemUI()
-    return self._windows:openItemUI()
+    return self:openTowerItem("Door")
+end
+
+function Scene:toggleTowerMusic()
+    if not self._windows:canOpenMenu() then
+        return false
+    end
+    local audio = GlobalCore.AudioManager
+    local volume = audio.getMusicVolume()
+    if self._towerVolume == nil then
+        self._towerVolume = volume
+        audio.setMusicVolume(0)
+    else
+        audio.setMusicVolume(self._towerVolume)
+        self._towerVolume = nil
+    end
+    return true
+end
+
+function Scene:showRestart()
+    return self._windows:openMenu(true)
 end
 
 function Scene:openEquipUI()
@@ -520,6 +586,15 @@ end
 
 function Scene.NormaliseRegionMapName(mapPath)
     return MapSession.NormaliseRegionMapName(mapPath)
+end
+
+function Scene:showTowerDeparture(targetMap, onCovered)
+    self._regionTitleUI:showDeparture(onCovered)
+    self:addTimer(1 / 26, function ()
+        if self._maps:isLeavingByStairs() then
+            self._playerHUD:setFloorName(MapDisplayName.Resolve(targetMap, self.inst:getCurrentMapPath()))
+        end
+    end, false)
 end
 
 function Scene.ShowRegionTitle(region)

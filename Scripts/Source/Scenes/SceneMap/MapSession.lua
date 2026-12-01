@@ -160,20 +160,14 @@ function MapSession:cancelPendingTransfers()
     self._mapTransferInProgress = false
 end
 
-function MapSession:freezeTeleporterDepartureFrame()
-    if self._pendingTeleporterTransfer ~= nil then
-        Transition.freezeTransitionBackground()
-    end
+function MapSession:isLeavingByStairs()
+    return self._pendingTeleporterTransfer ~= nil
 end
 
 function MapSession:processPendingTransfers()
-    if not Transition.isTransitionBackgroundFrozen() then
-        return
-    end
-    if self._pendingTeleporterTransfer ~= nil then
+    if self._pendingTeleporterTransfer ~= nil and self._pendingTeleporterTransfer.covered then
         self:_processTeleporterTransfer(self._pendingTeleporterTransfer)
-    end
-    if self._pendingWorldTransfer ~= nil and Transition.isTransitionBackgroundFrozen() then
+    elseif self._pendingWorldTransfer ~= nil and Transition.isTransitionBackgroundFrozen() then
         self:_processWorldTransfer(self._pendingWorldTransfer)
     end
 end
@@ -310,8 +304,13 @@ function MapSession:requestTeleporterTransfer(
         moveEnabled = moveEnabled,
         findNearest = findNearest,
         record = record,
-        targetStairDirection = targetStairDirection
+        targetStairDirection = targetStairDirection,
+        covered = false
     }
+    local pending = self._pendingTeleporterTransfer
+    self._scene:showTowerDeparture(targetMap, function ()
+        pending.covered = true
+    end)
     return true
 end
 
@@ -343,7 +342,7 @@ function MapSession:_processTeleporterTransfer(transferData)
         targetPos = targetTeleporter:getTeleportPosition()
         targetTag = targetTeleporter:getMapTag()
     end
-    self:gotoMapAndPos(targetMap, targetPos)
+    self:gotoMapAndPos(targetMap, targetPos, true)
     if transferData.record and self._mapFile ~= nil then
         local savedTelepoint = sf.Vector2u.new(targetPos.x, targetPos.y)
         ---@cast savedTelepoint sf.Vector2u

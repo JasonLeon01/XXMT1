@@ -40,7 +40,7 @@ function Save.LoadGame(filePath)
 end
 
 function Save.GetSavePath(slot)
-    slot = slot == nil and 1 or slot
+    slot = assert(math.tointeger(slot or 1), "Save slot must be an integer")
     return Engine.getSavePath() .. "/Save_" .. tostring(slot) .. SAVE_FILE_EXTENSION
 end
 

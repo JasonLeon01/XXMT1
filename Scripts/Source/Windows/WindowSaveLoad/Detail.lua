@@ -6,6 +6,9 @@ local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.Parts.WindowSaveLoad.WindowSaveDetail")
 local WindowBase = require("Internal.UIBase.WindowBase")
 
+---@type fun(key: string): string
+local getText = LocaleCore.GetContent
+
 ---@class Source.Windows.WindowSaveDetail.Controller
 local Controller = {
     _PREVIEW_REFRESH_INTERVAL = 1
@@ -125,13 +128,12 @@ function Controller:_displayPreview()
 end
 
 function Controller:_showStatus(state)
-    local chinese = LocaleCore.GetLanguage() == "zh_CN"
     if state == Engine.SavePreviewState.LOADING then
-        self:setTimestamp(chinese and "正在读取存档…" or "Loading save…")
+        self:setTimestamp(getText("TOWER_SAVE_LOADING"))
     elseif state == Engine.SavePreviewState.EMPTY then
-        self:setTimestamp(chinese and "空存档槽" or "Empty slot")
+        self:setTimestamp(getText("TOWER_SAVE_EMPTY"))
     else
-        self:setTimestamp(chinese and "存档读取失败" or "Unable to read save")
+        self:setTimestamp(getText("TOWER_SAVE_UNREADABLE"))
     end
 end
 

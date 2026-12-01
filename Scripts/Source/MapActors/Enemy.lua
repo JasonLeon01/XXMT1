@@ -2,9 +2,6 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local GlobalFunctions = require("GlobalFunctions")
-local BattleResultCode = require("Enums.BattleResultCode")
-local Special = require("Enums.GeneralData.Special")
-local State = require("Enums.GeneralData.State")
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local Data = require("Source.Data")
 local ChildActorComponent = require("Source.Components.ChildActorComponent")
@@ -13,6 +10,7 @@ local DefeatSpawns = require("Source.Utils.Enemy.DefeatSpawns")
 local Effects = require("Source.Gameplay.Effects")
 local GeneralDataGraphAbility = require("Source.Gameplay.GeneralDataGraphAbility")
 local GameplayScene = require("Source.Gameplay.GameplayScene")
+local TowerBattle = require("Source.Gameplay.TowerBattle")
 local Player = require("Source.MapActors.Player")
 local MotaBattleAbility = require("Source.Gameplay.MotaBattleAbility")
 local SpecialAbilities = require("Source.Gameplay.SpecialAbilities")
@@ -41,16 +39,11 @@ local operationExpressions = {
     ["**"] = "current ^ value"
 }
 
----@return GlobalCore.GameplayEventData
-local function createCombatEvent(player, enemy, eventTag, payload)
-    return GameplayEventData.new(player, enemy, eventTag, payload or {})
-end
-
 ---@class Source.MapActors.Enemy
 local Enemy = {}
 
 Enemy.ID = "FILL_IT_BY_YOURSELF"
-Enemy.DefeatShatterEffectEnabled = true
+Enemy.DefeatShatterEffectEnabled = false
 Enemy._componentTypes = componentTypes
 Enemy.childActorComp = ChildActorComponent.new({
     className = "Source.MapActors.EnemyDamageText",
@@ -66,7 +59,6 @@ function Enemy:init(texture, rect, tag)
     self:_normaliseChildActorComp()
     local attributes = Data.CreateGeneralAttributeSet(GeneralDataKey.Enemy, self.ID)
     Battler.init(self, attributes)
-    self._battleCondition = nil
     self._defeatFinalising = false
     self._defeatFinalised = false
     local abilitySystem = self:getAbilitySystemComponent()
@@ -127,18 +119,6 @@ function Enemy:_preparePostBattle(player, scene)
             "Combat.Reward.Exp", "EXP", GlobalCore.GameplayModifier.OPERATION_ADD, self.attributes.EXP, eventData
         )
     }
-    local stateSpecials = { { Special.Poisoning, State.Poisoned }, { Special.Weaken, State.Weak } }
-    for _, stateSpecial in ipairs(stateSpecials) do
-        local specialID = stateSpecial[1]
-        local stateID = stateSpecial[2]
-        local magnitude = SpecialAbilities.GetMagnitude(self:getAbilitySystemComponent(), specialID)
-        if magnitude ~= nil then
-            assert(math.type(magnitude) == "integer", specialID .. " special magnitude must be an integer")
-            if magnitude > 0 then
-                effectSpecs[#effectSpecs + 1] = Effects.CreateStateSpec(stateID, magnitude, eventData)
-            end
-        end
-    end
     local playerAbilitySystem = player:getAbilitySystemComponent()
     for _, effectSpec in ipairs(effectSpecs) do
         playerAbilitySystem:validateGameplayEffectSpec(effectSpec)
@@ -191,53 +171,33 @@ function Enemy:onCollision(other)
     local gameMap = self:getMap()
     ---@cast gameMap GameMap | nil
     local player = Player.MeetPlayer(other, gameMap ~= nil and gameMap:getPlayer() or nil)
-    if player == nil or self._defeatFinalising
-        or (self._battleCondition ~= nil and self._battleCondition:getStatus() == Engine.AsyncOperation.PENDING) then
+    if player == nil or self._defeatFinalising then
         return
     end
     assert(gameMap ~= nil, "Enemy combat requires an owning map")
     local scene = gameMap:getScene()
     assert(Class.isInstance(scene, GameplayScene), "Enemy combat requires a GameplayScene on its owning map")
-    ---@cast scene Source.Gameplay.GameplayScene
-    self._battleCondition = nil
-    local battleEvent = createCombatEvent(player, self, GameplayConstants.COMBAT_BATTLE_EVENT, { commit = false })
-    battleEvent.target = player
-    local result = assert(self:getAbilitySystemComponent():tryActivateAbility(MotaBattleAbility.id, battleEvent))
-    local won = result.code == BattleResultCode.WIN
-    local prepared = won and self:_preparePostBattle(player, scene) or nil
-    MotaBattleAbility.CommitResult(result)
-    local playerAnimation = player:playAttackAnimationAt(scene, self:getPosition())
-    local enemyAnimation = self:playAttackAnimationAt(scene, player:getPosition())
-    if result.data.damage > 0 then
-        ---@type number | nil
-        local damageTime = nil
-        if enemyAnimation ~= nil then
-            for _, timeTag in ipairs(enemyAnimation:getAllTimeTags()) do
-                if timeTag.tag == "dmg" then
-                    damageTime = timeTag.time
-                    break
-                end
-            end
-        end
-        damageTime = damageTime or 0
-        scene:addTimer(damageTime, function ()
-            scene:getGameMap():addDamageText(tostring(result.data.damage), player:getPosition(), player)
-        end)
+    ---@cast scene Source.Scenes.SceneMap.SceneMap
+    local window = scene._windowBattle
+    if window:isRunning() then
+        return
     end
-    local animationLength = math.max(
-        playerAnimation ~= nil and playerAnimation:getVisualDuration() or 0.0,
-        enemyAnimation ~= nil and enemyAnimation:getVisualDuration() or 0.0
-    )
-    self._battleCondition = scene:addTimer(animationLength, function ()
-        self._battleCondition = nil
-        if won then
+    local state = TowerBattle.New(self, player)
+    window:open(state, self, function (outcome)
+        TowerBattle.Settle(state, outcome)
+        if outcome == "dead" then
+            scene:requestGameOver(player, 0)
+        elseif outcome == "victory" then
+            local prepared = self:_preparePostBattle(player, scene)
             self._defeatFinalising = true
             Actor.BlueprintEvent(self, Actor, "onDefeat", {}, function ()
                 self:_finaliseDefeat(scene, prepared)
+                if state.energy > 0 then
+                    local Locale = require("Source.Locale.Core")
+                    local message = tostring(Locale.GetContent("BATTLE_ENERGY")):gsub("{value}", tostring(state.energy))
+                    scene:showPickup(message)
+                end
             end)
-        else
-            player:getAbilitySystemComponent():applyGameplayEffectSpec(result.data.gameOverEffectSpec)
-            scene:requestGameOver(player, 0)
         end
     end)
 end

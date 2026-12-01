@@ -1,0 +1,58 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerPickup",
+  "attrs": {
+    "texturePath": "/Game/Assets/Tilesets/Tower.png",
+    "defaultRect": [
+      [
+        416,
+        96,
+        32,
+        32
+      ]
+    ],
+    "animatable": false,
+    "tileCode": 61
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [],
+        "links": []
+      },
+      "onCreate": {
+        "nodes": [],
+        "links": []
+      },
+      "onDestroy": {
+        "nodes": [],
+        "links": []
+      },
+      "onFixedTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onLateTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onOverlap": {
+        "nodes": [],
+        "links": []
+      },
+      "onTick": {
+        "nodes": [],
+        "links": []
+      }
+    },
+    "startNodes": {
+      "onCollision": null,
+      "onCreate": null,
+      "onDestroy": null,
+      "onFixedTick": null,
+      "onLateTick": null,
+      "onOverlap": null,
+      "onTick": null
+    }
+  }
+}

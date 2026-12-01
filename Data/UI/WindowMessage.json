@@ -1,0 +1,911 @@
+{
+  "type": "uiAsset",
+  "designSize": {
+    "width": 259,
+    "height": 259
+  },
+  "palette": {
+    "exposed": true,
+    "displayName": "WindowMessage",
+    "category": "Windows"
+  },
+  "root": {
+    "name": "Root",
+    "controlId": "Engine.Canvas",
+    "properties": {
+      "size": [
+        259,
+        259
+      ]
+    },
+    "editor": {},
+    "children": [
+      {
+        "name": "DialoguePanel",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/DialoguePanel.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "DialogueText250Ink_ee3acd89",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/DialogueText250.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 192,
+            "top": 104,
+            "right": 55,
+            "bottom": 14
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "DialogueText250Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 16,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 192,
+            "top": 104,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "Speaker",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 19,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 119,
+            "top": 7,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "Message",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 57,
+            "top": 31,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "Options",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 57,
+            "top": 61,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "Advance",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 133
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "Return",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/ReturnButton.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 21,
+            "bottom": 21
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "Page1458Y65M15a4d1d4Nd744f7adO811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1458.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1461Y65M32c241dbNd744f7adO811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1461.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1463Y65Mdf69e1dbNd744f7adO811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1463.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1467Y63M3beb6aacN13286468Of508cf08",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1467.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 18,
+            "top": 0,
+            "right": 227,
+            "bottom": 259
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1472Y65M9901022fN9d3cec08O811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1472.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1489Y223M9c4181b1Ne0e25c2dO811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1489.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1491Y65M44c62567Na8a18f2bO811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1491.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1492Y65M04307be3N9d3cec08O811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1492.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1494Y65M7ba6a112N6a989ec4O811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1494.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1497Y63M087d94c9Nd744f7adOf508cf08",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1497.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 18,
+            "top": 0,
+            "right": 227,
+            "bottom": 259
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1502Y65Mbba316b6N7a9079b8O811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1502.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1551Y63M8a59f691Na8a18f2bOb157dae5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1551.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 18,
+            "top": 0,
+            "right": 227,
+            "bottom": 259
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "Page1563Y65M5742e7e3N6a989ec4O811c9dc5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Npc1563.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "OptionCursor",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ChoiceArrow.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 82,
+            "top": 130,
+            "right": 14,
+            "bottom": 14
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 8
+        }
+      },
+      {
+        "name": "Option1",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 125,
+            "right": 259,
+            "bottom": 31
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "Option2",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 156,
+            "right": 259,
+            "bottom": 31
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "Option3",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 187,
+            "right": 259,
+            "bottom": 31
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "Option4",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 218,
+            "right": 259,
+            "bottom": 31
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      }
+    ]
+  }
+}

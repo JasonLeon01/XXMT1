@@ -63,10 +63,8 @@ function Scene.GotoMap(mapPath, blockTransition, position)
 end
 
 function Scene.GameOver()
-    ---@type { new: fun(): GlobalCore.SceneBase }
-    local GameOverScene = require("Source.Scenes.SceneGameOver")
-
-    loadGlobalCore().SceneManager.setScene(GameOverScene.new())
+    local mapScene = loadContext().RequireSceneMap()
+    mapScene:requestGameOver(mapScene:getPlayer(), 0)
 end
 
 function Scene.AddTimer(interval, blocking)

@@ -31,7 +31,7 @@ local EnemyDamageText = {
     _HIGH_DAMAGE_HP_DENOMINATOR = 4
 }
 
-EnemyDamageText.EnemyDamageHintLevel = DamageHintLevel.BATTLE
+EnemyDamageText.EnemyDamageHintLevel = DamageHintLevel.MAP
 EnemyDamageText.tickable = true
 EnemyDamageText.collisionEnabled = false
 EnemyDamageText.requiredItemID = Item.EnemyBook
@@ -115,7 +115,7 @@ function EnemyDamageText:onTick(_deltaTime)
     local battleResult = MotaBattleAbility
         .new()
         :calculate(parent:getAbilitySystemComponent(), GameplayEventData.new(nil, player))
-    ---@type integer | nil
+    ---@type number | nil
     local damage = nil
     if battleResult.code ~= BattleResultCode.CANNOT_DAMAGE then
         damage = battleResult.data.damage
@@ -310,7 +310,7 @@ function getPlayer()
     return player
 end
 
----@param damage   integer | nil
+---@param damage   number | nil
 ---@param playerHP integer
 ---@return sf.Color
 function EnemyDamageText.GetDamageColor(damage, playerHP)

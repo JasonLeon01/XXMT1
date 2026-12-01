@@ -1,0 +1,1492 @@
+{
+  "type": "uiAsset",
+  "designSize": {
+    "width": 570,
+    "height": 410
+  },
+  "palette": {
+    "exposed": true,
+    "displayName": "PlayerAttrHUD",
+    "category": "Windows"
+  },
+  "root": {
+    "name": "Root",
+    "controlId": "Engine.Canvas",
+    "properties": {
+      "size": [
+        570,
+        410
+      ]
+    },
+    "editor": {},
+    "children": [
+      {
+        "name": "TowerFrame",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/TowerFrame.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 410
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "ClassPortrait1",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ClassPortrait1.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 37,
+            "top": 34,
+            "right": 35,
+            "bottom": 38
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "ClassPortrait2",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ClassPortrait2.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 37,
+            "top": 34,
+            "right": 35,
+            "bottom": 38
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "ClassPortrait3",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ClassPortrait3.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 37,
+            "top": 34,
+            "right": 35,
+            "bottom": 38
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "ClassPortrait4",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ClassPortrait4.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 37,
+            "top": 34,
+            "right": 35,
+            "bottom": 38
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "HudText135Ink_4148bced",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/HudText135.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 68,
+            "top": 260,
+            "right": 22,
+            "bottom": 119
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "HudText135Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 30,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 68,
+            "top": 260,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "HudText154Ink_6280b7da",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/HudText154.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 81,
+            "right": 34,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "HudText154Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 81,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "HudText155Ink_35d0dc11",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/HudText155.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 105,
+            "right": 33,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "HudText155Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 105,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "HudText156Ink_cdddcfff",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/HudText156.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 128,
+            "right": 48,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "HudText156Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 128,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "HudText157Ink_bd455202",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/HudText157.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 153,
+            "right": 48,
+            "bottom": 14
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "HudText157Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 153,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "HudText158Ink_8207acd5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/HudText158.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 41,
+            "top": 178,
+            "right": 33,
+            "bottom": 14
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "HudText158Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 41,
+            "top": 178,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "HudText159Ink_3e5b570a",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/HudText159.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 201,
+            "right": 48,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "HudText159Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 201,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "HudText160Ink_548a739b",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/HudText160.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 79,
+            "top": 35,
+            "right": 33,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "HudText160Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 79,
+            "top": 35,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "stats",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 116.5,
+            "top": 56.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "lv",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": true
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 123.0,
+            "top": 81.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "hp",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": true
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 123.0,
+            "top": 105.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "at",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": true
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 123.0,
+            "top": 128.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "df",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": true
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 123.0,
+            "top": 152.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "miss",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": true
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 123.0,
+            "top": 177.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "exp",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": true
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 123.0,
+            "top": 201.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "yellowkey",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 25,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 126.5,
+            "top": 257.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "bluekey",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 25,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 126.5,
+            "top": 290.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "redkey",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 25,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 126.5,
+            "top": 321.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "gold",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 25,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 126.5,
+            "top": 352.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "currentfloor",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 375.0,
+            "top": 4.6,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "nameofstage",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "bold": true,
+          "italic": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 327.0,
+            "top": 5.0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "HudText1691Ink_4aca3d64",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/HudText1691.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 452,
+            "top": 386,
+            "right": 90,
+            "bottom": 16
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "HudText1691Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 18,
+          "colour": [
+            46,
+            0,
+            0,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 452,
+            "top": 386,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "Menu",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 33,
+            "top": 32,
+            "right": 40,
+            "bottom": 44
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "KeyList",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 447,
+            "top": 385,
+            "right": 119,
+            "bottom": 25
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "RemoteShop",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 34,
+            "top": 351,
+            "right": 60,
+            "bottom": 33
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      }
+    ]
+  }
+}

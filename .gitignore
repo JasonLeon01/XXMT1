@@ -1,4 +1,6 @@
-/build*/
+/build/
+/build-web/
+/cmake-build-*/
 /bin/
 /dist/
 /Intermediate/

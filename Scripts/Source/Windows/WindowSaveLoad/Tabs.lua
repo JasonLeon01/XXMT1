@@ -9,7 +9,7 @@ local WindowBase = require("Internal.UIBase.WindowBase")
 ---@class Source.Windows.WindowSaveTabs.Controller
 local Controller = {}
 
-Controller.windowOptions = { focusable = false, hidden = true }
+Controller.windowOptions = { focusable = false, hidden = true, returnButton = true }
 
 Controller.refreshEvents = { EventKey.LocaleChanged }
 
@@ -19,6 +19,10 @@ end
 
 function Controller:onSelectedIndexChanged(index)
     self._owner:onTabSelected(index)
+end
+
+function Controller:onReturn()
+    self._owner:closeByCancel()
 end
 
 function Controller:handleNavigationInput()

@@ -1,0 +1,147 @@
+{
+  "cursorSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/33.mp3"
+  },
+  "decisionSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/34.mp3"
+  },
+  "cancelSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/1620.mp3"
+  },
+  "buzzerSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/1621.mp3"
+  },
+  "shopSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/1619.mp3"
+  },
+  "saveSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/1615.mp3"
+  },
+  "loadSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/1615.mp3"
+  },
+  "gateSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/564.mp3"
+  },
+  "stairSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/1617.mp3"
+  },
+  "getSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/1615.mp3"
+  },
+  "equipSE": {
+    "type": "file",
+    "base": "Sounds",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": "/Game/Assets/Sounds/Flash/1615.mp3"
+  },
+  "titleBGM": {
+    "type": "file",
+    "base": "Musics",
+    "ext": [
+      ".ogg",
+      ".wav",
+      ".mp3",
+      ".aac",
+      ".flac"
+    ],
+    "value": ""
+  },
+  "type": "system"
+}

@@ -53,7 +53,7 @@ function EnemyDamageText:init(texture, rect, tag) end
 function EnemyDamageText:onTick(deltaTime) end
 
 ---@brief Resolve the shared colour used for an expected damage value.
----@param damage   integer | nil
+---@param damage   number | nil
 ---@param playerHP integer
 ---@return sf.Color
 function EnemyDamageText.GetDamageColor(damage, playerHP) end

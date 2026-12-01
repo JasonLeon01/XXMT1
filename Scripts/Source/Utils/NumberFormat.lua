@@ -1,3 +1,5 @@
+local Locale = require("Source.Locale.Core")
+
 local SHORT_NUMBER_UNITS = { { 1000000000, 1000000000, "b" }, { 1000000, 1000000, "m" }, { 10000, 1000, "k" } }
 
 local NumberFormat = {}
@@ -22,6 +24,10 @@ local function getShortNumberValue(value)
 end
 
 function NumberFormat.ToShortNumber(value)
+    -- ActionScript prints these when a charm-adjusted handbook entry divides by zero.
+    if Class.isInstance(value, "number") and not math.isFinite(value) then
+        return Locale.GetContent(value == value and "BATTLE_INFINITY" or "BATTLE_NAN")
+    end
     value = value == nil and 0 or value
     local numericValue = getShortNumberValue(value)
     if numericValue == nil then

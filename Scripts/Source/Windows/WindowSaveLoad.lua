@@ -37,6 +37,7 @@ function Controller:init(loadOnly, getSaveSource, onClose, onLoaded)
     end
     self._slotWindow = self:createChild("SlotAsset", WindowSaveSlot, self.host)
     self._detailWindow = self:createChild("DetailAsset", WindowSaveDetail)
+    self._slotWindow:setReturnButtonSuppressed(not self._loadOnly)
     if self._loadOnly then
         local tabHeight = self.ui.assets["TabsAsset"].root:getSize().y
         local size = self.ui.root:getSize()
