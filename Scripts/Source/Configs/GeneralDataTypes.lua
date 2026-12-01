@@ -25,7 +25,7 @@ ClassAttributeSet = class(ClassAttributeSet, AttributeSet)
 
 local EnemyAttributeSet = {}
 EnemyAttributeSet.ATTRIBUTE_NAMES = {
-    "name", "desc", "MAXHP", "ATK", "DEF", "EXP", "GOLD", "drops", "special", "ANIMATION_KEY", "MISS", "CRIT", "HITS", "POISON", "WEAKEN", "ATTACK_STYLE"
+    "name", "desc", "MAXHP", "ATK", "DEF", "EXP", "GOLD", "drops", "special", "ANIMATION_KEY", "MISS", "CRIT", "ATTACK_STYLE", "TIMING_HITS"
 }
 EnemyAttributeSet.SCHEMA = {
     name = { type = "string", default = "" },
@@ -40,10 +40,8 @@ EnemyAttributeSet.SCHEMA = {
     ANIMATION_KEY = { type = {enum = "Enums.Animation", valueType = "string"}, default = "" },
     MISS = { type = "int", default = 0 },
     CRIT = { type = "int", default = 0 },
-    HITS = { type = "int", default = 0 },
-    POISON = { type = "int", default = 0 },
-    WEAKEN = { type = "int", default = 0 },
-    ATTACK_STYLE = { type = "int", default = 0 }
+    ATTACK_STYLE = { type = "int", default = 0 },
+    TIMING_HITS = { type = "int", default = 1 }
 }
 EnemyAttributeSet.init = initAttributeSet
 EnemyAttributeSet = class(EnemyAttributeSet, AttributeSet)

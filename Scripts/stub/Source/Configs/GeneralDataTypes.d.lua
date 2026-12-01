@@ -27,10 +27,8 @@ local ClassAttributeSet = {}
 ---@field ANIMATION_KEY   Enums.Animation
 ---@field MISS            integer
 ---@field CRIT            integer
----@field HITS            integer
----@field POISON          integer
----@field WEAKEN          integer
 ---@field ATTACK_STYLE    integer
+---@field TIMING_HITS     integer
 ---@type Source.Configs.GeneralDataTypes.EnemyAttributeSet & Class.ClassType<Source.Configs.GeneralDataTypes.EnemyAttributeSet>
 local EnemyAttributeSet = {}
 

@@ -40,7 +40,8 @@ function Controller:bind()
     self._captionArt = {}
     for name, image in pairs(self.ui.controls) do
         local key, hash = name:match("^(BATTLE_[%u_]+)_Art_(%x+)$")
-        if key ~= nil then
+        if key ~= nil and hash ~= nil then
+            ---@cast image Engine.Image
             self._captionArt[key] = { image = image, hash = hash }
         end
     end
@@ -69,7 +70,7 @@ end
 
 function Controller:setCaption(key, visible)
     local translated = Locale.GetContent(key)
-    local art = assert(self._captionArt[key])
+    local art = self._captionArt[key]
     local authored = FlashUI.Digest(translated) == art.hash
     art.image:setVisible(visible and authored)
     self:setText(key, translated)
@@ -307,7 +308,7 @@ function Controller:resolveTiming(success)
         self:schedule(34, Controller.afterTiming)
     else
         self:playEffect("Hit", 120, true)
-        s.hp = math.max(0, s.hp - (s.monster.id == 36 and 250 or 400))
+        s.hp = math.max(0, s.hp - assert(s.monster.timingDamage))
         self:refreshValues()
         self:schedule(6, Controller.afterTiming)
     end

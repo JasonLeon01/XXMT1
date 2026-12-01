@@ -17,7 +17,7 @@ end
 
 ---@diagnostic disable-next-line: unused, Gameplay Ability override intentionally ignores its receiver
 function HardAbility:activate(_abilitySystem, eventData)
-    eventData.payload.value = math.max(eventData.payload.value, eventData.payload.attackerATK - 1)
+    eventData.payload.value = math.max(eventData.payload.value, eventData.payload.attackerATK)
     return assert(GameplayAbilityResult.Success(CombatResolutionCode.DEFENSE, eventData.payload))
 end
 

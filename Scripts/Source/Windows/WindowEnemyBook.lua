@@ -114,6 +114,11 @@ function Controller:buildEntry(enemy, visual)
         :calculate(abilitySystem, GameplayEventData.new(nil, self:getPlayer()))
     local battleData = battleResult.data
     local special = enemy.attributes.special
+    if special[Special.KillingSword] ~= nil then
+        -- The handbook reports the same critical threshold used by the battle roll.
+        special = copy(special)
+        special[Special.KillingSword] = enemy.attributes.CRIT
+    end
     local textureRect = assert(visual.rect or visual.textureRect):copy()
     local scale = visual.scale:copy()
     local nameSource = tostring(enemy.attributes.name or enemy.attributes.ID)

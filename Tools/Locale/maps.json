@@ -37,11 +37,12 @@
   "TOWER_BUY": "買!",
   "TOWER_DECLINE": "不買",
   "TOWER_SHAPE_1502": "咦!這不就是我的鋤頭嗎!\n謝謝你替我找回來!\n讓我替你打開\n通往地下的通道吧!",
-  "TOWER_SHAPE_1551": "是勇者之証呢\n我有它的增幅器,\n這樣吧,$500賣給你,\n好嗎?",
+  "TOWER_SHAPE_1551": "是勇者之証呢~\n我有它的增幅器,\n這樣吧~$500賣給你,\n好嗎?",
   "TOWER_SHAPE_1563": "你是來救公主的吧?\n這個無條件送給你啦!\n但你一定要將公主給救出來!",
   "TOWER_TWO_GEMS": "兩顆紅寶石,攻擊力+4",
   "TOWER_MIRROR": "心鏡,按'D'鍵可知道怪物的能力",
   "TOWER_FEATHER": "黃金色羽根,按'F'鍵可啟動飛行功能",
   "TOWER_BRAVE_UPGRADE": "增幅器,勇者之証Lv1→Lv2",
-  "TOWER_CROWN_UPGRADE": "增幅器,霸者之証Lv1→Lv2"
+  "TOWER_CROWN_UPGRADE": "增幅器,霸者之証Lv1→Lv2",
+  "TOWER_GEM_MERCHANT": "寶石商人"
 }

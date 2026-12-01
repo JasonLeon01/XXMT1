@@ -68,21 +68,14 @@
       "type": "int",
       "defaultValue": 0
     },
-    "HITS": {
-      "type": "int",
-      "defaultValue": 0
-    },
-    "POISON": {
-      "type": "int",
-      "defaultValue": 0
-    },
-    "WEAKEN": {
-      "type": "int",
-      "defaultValue": 0
-    },
     "ATTACK_STYLE": {
       "type": "int",
       "defaultValue": 0
+    },
+    "TIMING_HITS": {
+      "type": "int",
+      "defaultValue": 1,
+      "comment": "Hit count in the original handbook's timing-battle estimate."
     }
   },
   "members": {
@@ -94,12 +87,10 @@
       "DEF": 668,
       "MISS": 5,
       "CRIT": 8,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 400,
       "EXP": 41,
       "ATTACK_STYLE": 8,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -112,14 +103,13 @@
       "DEF": 930,
       "MISS": 7,
       "CRIT": 15,
-      "HITS": 1,
-      "POISON": 20,
-      "WEAKEN": -1,
       "GOLD": 600,
       "EXP": 61,
       "ATTACK_STYLE": 8,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
+        "CounterImmune": "",
         "Poisoning": 20
       },
       "ANIMATION_KEY": ""
@@ -132,12 +122,10 @@
       "DEF": 120,
       "MISS": 5,
       "CRIT": 7,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": 7,
       "GOLD": 170,
       "EXP": 18,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "Weaken": 7
@@ -152,14 +140,13 @@
       "DEF": 5,
       "MISS": 0,
       "CRIT": 2,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 4,
       "EXP": 1,
       "ATTACK_STYLE": 40,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
+        "CharmWeakness": "",
         "Magic": ""
       },
       "ANIMATION_KEY": ""
@@ -172,14 +159,13 @@
       "DEF": 20,
       "MISS": 0,
       "CRIT": 2,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 8,
       "EXP": 1,
       "ATTACK_STYLE": 34,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
+        "CharmWeakness": "",
         "Magic": ""
       },
       "ANIMATION_KEY": ""
@@ -192,14 +178,13 @@
       "DEF": 90,
       "MISS": 0,
       "CRIT": 2,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 27,
       "EXP": 3,
       "ATTACK_STYLE": 67,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
+        "CharmWeakness": "",
         "Magic": ""
       },
       "ANIMATION_KEY": ""
@@ -212,14 +197,13 @@
       "DEF": 302,
       "MISS": 1,
       "CRIT": 2,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 77,
       "EXP": 8,
       "ATTACK_STYLE": 27,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
+        "CharmWeakness": "",
         "Magic": ""
       },
       "ANIMATION_KEY": ""
@@ -232,14 +216,13 @@
       "DEF": 513,
       "MISS": 1,
       "CRIT": 2,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 101,
       "EXP": 11,
       "ATTACK_STYLE": 50,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
+        "CharmWeakness": "",
         "Magic": ""
       },
       "ANIMATION_KEY": ""
@@ -252,12 +235,10 @@
       "DEF": 110,
       "MISS": 4,
       "CRIT": 7,
-      "HITS": 2,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 34,
       "EXP": 4,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "MultiHit": 2
@@ -272,12 +253,10 @@
       "DEF": 770,
       "MISS": 6,
       "CRIT": 10,
-      "HITS": 4,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 145,
       "EXP": 15,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "MultiHit": 4
@@ -292,12 +271,10 @@
       "DEF": 55,
       "MISS": 3,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 6,
       "EXP": 1,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -310,12 +287,10 @@
       "DEF": 310,
       "MISS": 3,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 63,
       "EXP": 7,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -328,12 +303,10 @@
       "DEF": 860,
       "MISS": 4,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 110,
       "EXP": 12,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -346,12 +319,10 @@
       "DEF": 24,
       "MISS": 30,
       "CRIT": 4,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 10,
       "EXP": 2,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -364,12 +335,10 @@
       "DEF": 753,
       "MISS": 50,
       "CRIT": 4,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 140,
       "EXP": 15,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -382,12 +351,10 @@
       "DEF": 33,
       "MISS": 2,
       "CRIT": 4,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 15,
       "EXP": 2,
       "ATTACK_STYLE": 8,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -400,12 +367,10 @@
       "DEF": 230,
       "MISS": 1,
       "CRIT": 4,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 50,
       "EXP": 6,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -418,12 +383,10 @@
       "DEF": 951,
       "MISS": 2,
       "CRIT": 4,
-      "HITS": 1,
-      "POISON": 14,
-      "WEAKEN": -1,
       "GOLD": 152,
       "EXP": 16,
       "ATTACK_STYLE": 8,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "Poisoning": 14
@@ -438,12 +401,10 @@
       "DEF": 70,
       "MISS": 0,
       "CRIT": 2,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 7,
       "EXP": 1,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -456,14 +417,14 @@
       "DEF": 990,
       "MISS": 0,
       "CRIT": 2,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 132,
       "EXP": 14,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "Hard": ""
+      },
       "ANIMATION_KEY": ""
     },
     "Monster21": {
@@ -474,12 +435,10 @@
       "DEF": 282,
       "MISS": 3,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 70,
       "EXP": 8,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -492,12 +451,10 @@
       "DEF": 560,
       "MISS": 4,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 30,
       "EXP": 4,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "Reborn": "Data.Blueprints.Tower.Monsters.BP_Monster21"
@@ -512,12 +469,10 @@
       "DEF": 1030,
       "MISS": 5,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 100,
       "EXP": 11,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "Reborn": "Data.Blueprints.Tower.Monsters.BP_Monster22"
@@ -532,12 +487,10 @@
       "DEF": 920,
       "MISS": 6,
       "CRIT": 8,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 500,
       "EXP": 51,
       "ATTACK_STYLE": 56,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "Magic": ""
@@ -552,12 +505,10 @@
       "DEF": 0,
       "MISS": 3,
       "CRIT": 4,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 5,
       "EXP": 1,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -570,12 +521,10 @@
       "DEF": 5,
       "MISS": 3,
       "CRIT": 4,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 13,
       "EXP": 2,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -588,12 +537,10 @@
       "DEF": 23,
       "MISS": 3,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 21,
       "EXP": 3,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -606,12 +553,10 @@
       "DEF": 600,
       "MISS": 3,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": 13,
       "GOLD": 145,
       "EXP": 15,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "Weaken": 13
@@ -626,14 +571,14 @@
       "DEF": 43,
       "MISS": 4,
       "CRIT": 30,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 17,
       "EXP": 2,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "KillingSword": ""
+      },
       "ANIMATION_KEY": ""
     },
     "Monster30": {
@@ -644,14 +589,14 @@
       "DEF": 258,
       "MISS": 4,
       "CRIT": 40,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 54,
       "EXP": 6,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "KillingSword": ""
+      },
       "ANIMATION_KEY": ""
     },
     "Monster31": {
@@ -662,14 +607,15 @@
       "DEF": 677,
       "MISS": 4,
       "CRIT": 50,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 124,
       "EXP": 13,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "KillingSword": "",
+        "Compete": ""
+      },
       "ANIMATION_KEY": ""
     },
     "Monster32": {
@@ -680,12 +626,10 @@
       "DEF": 1,
       "MISS": 0,
       "CRIT": 0,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 1,
       "EXP": 1,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -698,12 +642,10 @@
       "DEF": 4,
       "MISS": 0,
       "CRIT": 1,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 2,
       "EXP": 1,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -716,12 +658,10 @@
       "DEF": 9,
       "MISS": 0,
       "CRIT": 4,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 5,
       "EXP": 1,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -734,12 +674,10 @@
       "DEF": 60,
       "MISS": 2,
       "CRIT": 6,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 19,
       "EXP": 2,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -752,15 +690,13 @@
       "DEF": 8000,
       "MISS": 9,
       "CRIT": 15,
-      "HITS": 2,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 0,
       "EXP": 0,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 2,
       "drops": {},
       "special": {
-        "MultiHit": 2
+        "TimingBattle": 250
       },
       "ANIMATION_KEY": ""
     },
@@ -772,15 +708,14 @@
       "DEF": 9999,
       "MISS": 30,
       "CRIT": 20,
-      "HITS": 3,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 0,
       "EXP": 0,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 3,
       "drops": {},
       "special": {
-        "MultiHit": 3
+        "TimingBattle": 400,
+        "ArmorBreakImmune": ""
       },
       "ANIMATION_KEY": ""
     },
@@ -792,14 +727,13 @@
       "DEF": 150,
       "MISS": 5,
       "CRIT": 10,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 43,
       "EXP": 5,
       "ATTACK_STYLE": 62,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
+        "CharmWeakness": "",
         "Magic": ""
       },
       "ANIMATION_KEY": ""
@@ -812,16 +746,14 @@
       "DEF": 280,
       "MISS": 5,
       "CRIT": 12,
-      "HITS": 1,
-      "POISON": 10,
-      "WEAKEN": -1,
       "GOLD": 59,
       "EXP": 6,
       "ATTACK_STYLE": 45,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
-        "Magic": "",
-        "Poisoning": 10
+        "CharmWeakness": "",
+        "Magic": ""
       },
       "ANIMATION_KEY": ""
     },
@@ -833,12 +765,10 @@
       "DEF": 500,
       "MISS": 6,
       "CRIT": 14,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 88,
       "EXP": 9,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -851,34 +781,33 @@
       "DEF": 980,
       "MISS": 7,
       "CRIT": 16,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": 10,
       "GOLD": 400,
       "EXP": 41,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
+        "CounterImmune": "",
         "Weaken": 10
       },
       "ANIMATION_KEY": ""
     },
     "Monster42": {
       "name": "{TOWER_MONSTER_42}",
-      "desc": "{TOWER_DESC_NONE}",
+      "desc": "",
       "MAXHP": 5000,
       "ATK": 1500,
       "DEF": 1200,
       "MISS": 20,
       "CRIT": 50,
-      "HITS": 2,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 0,
       "EXP": 0,
       "ATTACK_STYLE": 72,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
+        "CounterImmune": "",
+        "ArmorBreakImmune": "",
         "MultiHit": 2
       },
       "ANIMATION_KEY": ""
@@ -891,12 +820,10 @@
       "DEF": 2,
       "MISS": 4,
       "CRIT": 4,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 3,
       "EXP": 1,
       "ATTACK_STYLE": 8,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -909,12 +836,10 @@
       "DEF": 12,
       "MISS": 4,
       "CRIT": 5,
-      "HITS": 2,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 6,
       "EXP": 1,
       "ATTACK_STYLE": 8,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "MultiHit": 2
@@ -929,12 +854,10 @@
       "DEF": 70,
       "MISS": 4,
       "CRIT": 5,
-      "HITS": 3,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 24,
       "EXP": 3,
       "ATTACK_STYLE": 8,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "MultiHit": 3
@@ -949,12 +872,10 @@
       "DEF": 950,
       "MISS": 5,
       "CRIT": 8,
-      "HITS": 2,
-      "POISON": 12,
-      "WEAKEN": -1,
       "GOLD": 150,
       "EXP": 16,
       "ATTACK_STYLE": 8,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {
         "MultiHit": 2,
@@ -970,12 +891,10 @@
       "DEF": 160,
       "MISS": 5,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 120,
       "EXP": 13,
       "ATTACK_STYLE": 2,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""
@@ -988,12 +907,10 @@
       "DEF": 160,
       "MISS": 5,
       "CRIT": 5,
-      "HITS": 1,
-      "POISON": -1,
-      "WEAKEN": -1,
       "GOLD": 300,
       "EXP": 31,
       "ATTACK_STYLE": 20,
+      "TIMING_HITS": 1,
       "drops": {},
       "special": {},
       "ANIMATION_KEY": ""

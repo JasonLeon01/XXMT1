@@ -30,8 +30,41 @@ def source_frame(scripts, sprite, frame):
     return (scripts / f"DefineSprite_{sprite}" / f"frame_{frame}" / "DoAction.as").read_text()
 
 
+def import_specials(locale):
+    path = ROOT / "Data/General/Special.json"
+    catalog = json.loads(path.read_text())
+    members = catalog["members"]
+
+    # The original has one poison/weakness state and an armour rule specific to the iron monster.
+    # Keep Ludork's short names and icons, with descriptions matching these rules.
+    descriptions = {
+        "Poisoning": "物理攻击未被闪避时，若勇者状态正常，掷数（1～99）不超过 {value} 即会中毒。中毒后每走一格失去 5 点体力。",
+        "Weaken": "物理攻击未被闪避时，若勇者状态正常，掷数（1～99）不超过 {value} 即会衰弱。胜利后攻击、防御和敏捷减半，半点进位。",
+        "Hard": "实战防御不低于勇者攻击，手册所列防御不低于勇者防御。勇者之证的额外伤害对它无效。",
+    }
+    for member, description in descriptions.items():
+        key = "TOWER_SPECIAL_" + member.upper() + "_DESC"
+        members[member]["desc"] = "{" + key + "}"
+        locale[key] = description
+
+    additions = {
+        "KillingSword": ("必杀剑", "普通攻击命中后，在 0～99 中抽取整数，不高于 {value} 时本次伤害翻倍。"),
+        "TimingBattle": ("特殊战斗", "攻击栏显示勇者攻击加 {value}。两框重合时确认可反击，使敌人体力减 1。错过时机损失 {value} 点体力。"),
+        "CharmWeakness": ("惧护符", "持有魔法护符时，敌人防御减少勇者防御的三分之一，四舍五入，最低为 0。"),
+        "CounterImmune": ("免反", "最高级霸者之证触发反击时，双方体力均不变。"),
+        "ArmorBreakImmune": ("抗破甲", "最高级霸者之证攻击时触发的削防效果对它无效。"),
+    }
+    for member, (name, description) in additions.items():
+        key = "TOWER_SPECIAL_" + member.upper()
+        locale[key] = name
+        locale[key + "_DESC"] = description
+        members[member] = {"name": "{" + key + "}", "desc": "{" + key + "_DESC}", "icon": ""}
+    write_json(path, catalog)
+
+
 def import_data(scripts):
     locale = {}
+    import_specials(locale)
     src = source_frame(scripts, 1408, 1)
     names = dict((int(i), name) for i, name in re.findall(r'monstername\[(\d+)\] = "([^"]+)";', src))
     values = {(field, int(i)): int(v) for field, i, v in re.findall(r'monster(\w+)\[(\d+)\] = (-?\d+);', src)}
@@ -40,8 +73,14 @@ def import_data(scripts):
     enemies = json.loads(path.read_text())
     enemies["params"]["name"]["defaultValue"] = ""
     enemies["params"]["desc"]["defaultValue"] = ""
-    for key in ["MISS", "CRIT", "HITS", "POISON", "WEAKEN", "ATTACK_STYLE"]:
+    for key in ("HITS", "POISON", "WEAKEN"):
+        enemies["params"].pop(key, None)
+    for key in ["MISS", "CRIT", "ATTACK_STYLE"]:
         enemies["params"][key] = {"type": "int", "defaultValue": 0}
+    enemies["params"]["TIMING_HITS"] = {
+        "type": "int", "defaultValue": 1,
+        "comment": "Hit count in the original handbook's timing-battle estimate."
+    }
     members = {}
     magic = {4, 5, 6, 7, 8, 24, 38, 39}
     for i, name in sorted(names.items()):
@@ -50,11 +89,25 @@ def import_data(scripts):
         locale[label] = name
         a = {key: values[field, i] for field, key in FIELDS.items()}
         specials = {}
-        if a["HITS"] > 1:
+        if 29 <= i <= 31:
+            specials["KillingSword"] = ""
+        if i == 31:
+            specials["Compete"] = ""
+        if i == 20:
+            specials["Hard"] = ""
+        if i in (36, 37):
+            specials["TimingBattle"] = 250 if i == 36 else 400
+        if i in (2, 41, 42):
+            specials["CounterImmune"] = ""
+        if i in (37, 42):
+            specials["ArmorBreakImmune"] = ""
+        if i in magic and i != 24:
+            specials["CharmWeakness"] = ""
+        if a["HITS"] > 1 and i not in (36, 37):
             specials["MultiHit"] = a["HITS"]
         if i in magic:
             specials["Magic"] = ""
-        if a["POISON"] > 0:
+        if a["POISON"] > 0 and i not in magic:
             specials["Poisoning"] = a["POISON"]
         if a["WEAKEN"] > 0:
             specials["Weaken"] = a["WEAKEN"]
@@ -69,7 +122,11 @@ def import_data(scripts):
         ]:
             if match:
                 desc = key_name
-        members[key] = dict(name="{" + label + "}", desc="{TOWER_DESC_" + desc + "}",
+        a["TIMING_HITS"] = a["HITS"] if i in (36, 37) else 1
+        for field in ("HITS", "POISON", "WEAKEN"):
+            del a[field]
+        summary = "" if desc == "NONE" and specials else "{TOWER_DESC_" + desc + "}"
+        members[key] = dict(name="{" + label + "}", desc=summary,
                             **a, drops={}, special=specials, ANIMATION_KEY="")
     enemies["members"] = members
     write_json(path, enemies)

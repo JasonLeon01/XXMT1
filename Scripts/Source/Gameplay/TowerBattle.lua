@@ -1,5 +1,7 @@
 -- DefineSprite_1408 uses random(n) in [0,n), inclusive comparisons, and separate
 -- strike and recovery frames. Keep the handbook calculation independent of live rolls.
+local Special = require("Enums.GeneralData.Special")
+
 local TowerBattle = {}
 
 local function round(value)
@@ -17,23 +19,22 @@ local function physical(attack, defense, threshold)
     return math.max(1, attack - defense)
 end
 
-local function isMage(id)
-    return (id >= 4 and id <= 8) or id == 38 or id == 39
-end
-
 function TowerBattle.Stats(enemy, player, handbook)
     local id = assert(math.tointeger(tonumber(enemy.ID:match("%d+$"))))
     local m = enemy.attributes
     local p = player.attributes
     local attack, defense = m.ATK, m.DEF
-    if id == 31 then
+    local specials = m.special
+    local timingDamage = specials[Special.TimingBattle]
+    local hard = specials[Special.Hard] ~= nil
+    if specials[Special.Compete] ~= nil then
         attack = math.max(attack, p.ATK)
-    elseif id == 36 or id == 37 then
-        attack = p.ATK + (id == 36 and 250 or 400)
+    elseif timingDamage ~= nil then
+        attack = p.ATK + timingDamage
     end
-    if id == 20 then
+    if hard then
         defense = math.max(defense, handbook and p.DEF or p.ATK)
-    elseif isMage(id) and p.BETTER_DF == 1 then
+    elseif specials[Special.CharmWeakness] ~= nil and p.BETTER_DF == 1 then
         defense = math.max(0, defense - round(p.DEF / 3))
     end
     return {
@@ -43,11 +44,15 @@ function TowerBattle.Stats(enemy, player, handbook)
         defense = defense,
         miss = m.MISS,
         crit = m.CRIT,
-        hits = m.HITS,
+        hits = timingDamage ~= nil and m.TIMING_HITS or specials[Special.MultiHit] or 1,
         style = m.ATTACK_STYLE,
-        poison = m.POISON,
-        weak = m.WEAKEN,
-        magic = isMage(id) or id == 24
+        poison = specials[Special.Poisoning] or -1,
+        weak = specials[Special.Weaken] or -1,
+        magic = specials[Special.Magic] ~= nil,
+        hard = hard,
+        timingDamage = timingDamage,
+        counterImmune = specials[Special.CounterImmune] ~= nil,
+        armorBreakImmune = specials[Special.ArmorBreakImmune] ~= nil
     }
 end
 
@@ -129,7 +134,7 @@ local function heroHit(s, roll)
         return "miss", 2
     end
     local defense = m.defense
-    if p.KING / 3 >= roll(100) and p.KING == 30 and m.id ~= 37 and m.id ~= 42 then
+    if p.KING / 3 >= roll(100) and p.KING == 30 and not m.armorBreakImmune then
         s.pierce = true
         defense = defense - round(defense / 1.3)
     end
@@ -137,7 +142,7 @@ local function heroHit(s, roll)
     if amount == 0 then
         return "hit", 14
     end
-    if p.BRAVE * 5 >= roll(100) and p.BRAVE == 3 and s.defense < m.attack and m.id ~= 20 then
+    if p.BRAVE * 5 >= roll(100) and p.BRAVE == 3 and s.defense < m.attack and not m.hard then
         s.charge = true
         amount = amount + round(s.defense / 4)
     end
@@ -154,7 +159,7 @@ local function retaliate(s, strength)
         counter, cost = round(amount / 2), amount
     elseif strength == 20 then
         counter, cost = amount, round(amount / 2)
-    elseif strength == 30 and m.id ~= 41 and m.id ~= 42 and m.id ~= 2 then
+    elseif strength == 30 and not m.counterImmune then
         counter, cost, threshold = round(m.attack / 3), round(amount / 3), round(m.attack / 2)
     else
         return
@@ -217,7 +222,7 @@ end
 
 local function enemyHit(s, roll)
     local m, p = s.monster, s.player.attributes
-    if m.id == 36 or m.id == 37 then
+    if m.timingDamage ~= nil then
         -- The timing challenge repeats until a successful counter removes the monster's last HP.
         s.remaining = s.remaining + 1
         return "timing", 97

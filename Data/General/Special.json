@@ -20,17 +20,17 @@
   "members": {
     "Poisoning": {
       "name": "{S_POISONING}",
-      "desc": "{S_POISONING_DESC}",
+      "desc": "{TOWER_SPECIAL_POISONING_DESC}",
       "icon": "/Game/Assets/Icons/Specials/Poisoning.png"
     },
     "Weaken": {
       "name": "{S_WEAKEN}",
-      "desc": "{S_WEAKEN_DESC}",
+      "desc": "{TOWER_SPECIAL_WEAKEN_DESC}",
       "icon": "/Game/Assets/Icons/Specials/Weaken.png"
     },
     "Hard": {
       "name": "{S_HARD}",
-      "desc": "{S_HARD_DESC}",
+      "desc": "{TOWER_SPECIAL_HARD_DESC}",
       "icon": "/Game/Assets/Icons/Specials/Hard.png"
     },
     "Magic": {
@@ -82,6 +82,31 @@
       "name": "{S_FIXDMG}",
       "desc": "{S_FIXDMG_DESC}",
       "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
+    },
+    "KillingSword": {
+      "name": "{TOWER_SPECIAL_KILLINGSWORD}",
+      "desc": "{TOWER_SPECIAL_KILLINGSWORD_DESC}",
+      "icon": ""
+    },
+    "TimingBattle": {
+      "name": "{TOWER_SPECIAL_TIMINGBATTLE}",
+      "desc": "{TOWER_SPECIAL_TIMINGBATTLE_DESC}",
+      "icon": ""
+    },
+    "CharmWeakness": {
+      "name": "{TOWER_SPECIAL_CHARMWEAKNESS}",
+      "desc": "{TOWER_SPECIAL_CHARMWEAKNESS_DESC}",
+      "icon": ""
+    },
+    "CounterImmune": {
+      "name": "{TOWER_SPECIAL_COUNTERIMMUNE}",
+      "desc": "{TOWER_SPECIAL_COUNTERIMMUNE_DESC}",
+      "icon": ""
+    },
+    "ArmorBreakImmune": {
+      "name": "{TOWER_SPECIAL_ARMORBREAKIMMUNE}",
+      "desc": "{TOWER_SPECIAL_ARMORBREAKIMMUNE_DESC}",
+      "icon": ""
     }
   }
 }

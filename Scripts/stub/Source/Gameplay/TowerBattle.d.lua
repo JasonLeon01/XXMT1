@@ -1,17 +1,21 @@
 ---@meta Source.Gameplay.TowerBattle
 
 ---@class Source.Gameplay.TowerBattle.Monster
----@field id      integer
----@field hp      number
----@field attack  number
----@field defense number
----@field miss    number
----@field hits    integer
----@field crit    number
----@field style   integer
----@field poison  number
----@field weak    number
----@field magic   boolean
+---@field id               integer
+---@field hp               number
+---@field attack           number
+---@field defense          number
+---@field miss             number
+---@field hits             integer
+---@field crit             number
+---@field style            integer
+---@field poison           number
+---@field weak             number
+---@field magic            boolean
+---@field hard             boolean
+---@field timingDamage     integer?
+---@field armorBreakImmune boolean
+---@field counterImmune    boolean
 
 ---@class Source.Gameplay.TowerBattle.State
 ---@field player    Source.MapActors.Player.Player

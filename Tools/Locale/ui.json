@@ -5,6 +5,5 @@
   "TOWER_STATUS_WEAKENING": "衰弱中",
   "TOWER_SAVE_LOADING": "正在讀取存檔…",
   "TOWER_SAVE_EMPTY": "空存檔槽",
-  "TOWER_SAVE_UNREADABLE": "存檔讀取失敗",
-  "TOWER_GEM_SELLER": "寶石商人"
+  "TOWER_SAVE_UNREADABLE": "存檔讀取失敗"
 }
