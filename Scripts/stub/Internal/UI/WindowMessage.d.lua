@@ -2,26 +2,35 @@
 ---@meta Internal.UI.WindowMessage
 
 ---@class Internal.UIBase.GeneratedControls.WindowMessage
----@field ConfirmLayer  Engine.FunctionalImage
----@field Content       Engine.Canvas
----@field DialogBounds  Engine.Canvas
----@field MessageBody   Engine.Canvas
----@field MessageList   Engine.ListView
----@field MessageText   Engine.RichText
----@field NameArea      Engine.Canvas
----@field NameText      Engine.PlainText
----@field Panel         Engine.Canvas
----@field Root          Engine.Canvas
----@field SelectionList Engine.ListView
----@field WindowFrame   Engine.Window
+---@field Advance                                 Engine.Button
+---@field DialoguePanel                           Engine.Image
+---@field DialogueText250Ink_ee3acd89             Engine.Image
+---@field DialogueText250Text                     Engine.PlainText
+---@field Message                                 Engine.PlainText
+---@field Option1                                 Engine.Button
+---@field Option2                                 Engine.Button
+---@field Option3                                 Engine.Button
+---@field Option4                                 Engine.Button
+---@field OptionCursor                            Engine.Image
+---@field Options                                 Engine.PlainText
+---@field Page1458Y65M15a4d1d4Nd744f7adO811c9dc5  Engine.Image
+---@field Page1461Y65M32c241dbNd744f7adO811c9dc5  Engine.Image
+---@field Page1463Y65Mdf69e1dbNd744f7adO811c9dc5  Engine.Image
+---@field Page1467Y63M3beb6aacN13286468Of508cf08  Engine.Image
+---@field Page1472Y65M9901022fN9d3cec08O811c9dc5  Engine.Image
+---@field Page1489Y223M9c4181b1Ne0e25c2dO811c9dc5 Engine.Image
+---@field Page1491Y65M44c62567Na8a18f2bO811c9dc5  Engine.Image
+---@field Page1492Y65M04307be3N9d3cec08O811c9dc5  Engine.Image
+---@field Page1494Y65M7ba6a112N6a989ec4O811c9dc5  Engine.Image
+---@field Page1497Y63M087d94c9Nd744f7adOf508cf08  Engine.Image
+---@field Page1502Y65Mbba316b6N7a9079b8O811c9dc5  Engine.Image
+---@field Page1551Y63M8a59f691Na8a18f2bOb157dae5  Engine.Image
+---@field Page1563Y65M5742e7e3N6a989ec4O811c9dc5  Engine.Image
+---@field Return                                  Engine.Button
+---@field Root                                    Engine.Canvas
+---@field Speaker                                 Engine.PlainText
 
 ---@class Internal.UIBase.GeneratedAssets.WindowMessage
----@field SelectionItem1  Internal.UI.Parts.Shared.SelectableTextRow
----@field SelectionItem2  Internal.UI.Parts.Shared.SelectableTextRow
----@field SelectionItem3  Internal.UI.Parts.Shared.SelectableTextRow
----@field SelectionItem4  Internal.UI.Parts.Shared.SelectableTextRow
----@field WindowChrome    Internal.UI.Parts.Shared.WindowChrome
----@field WindowPauseMark Internal.UI.Parts.Shared.WindowPauseMark
 
 ---@class Internal.UI.WindowMessage: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

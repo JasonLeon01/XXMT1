@@ -2,9 +2,18 @@
 ---@meta Internal.UI.GameOver
 
 ---@class Internal.UIBase.GeneratedControls.GameOver
----@field Background Engine.SolidRect
----@field Message    Engine.PlainText
----@field Root       Engine.Canvas
+---@field DefeatCursor               Engine.Image
+---@field DefeatPanel                Engine.Image
+---@field DefeatText1377Ink_31d5296f Engine.Image
+---@field DefeatText1377Text         Engine.PlainText
+---@field DefeatText1606Ink_5cb29d7d Engine.Image
+---@field DefeatText1606Text         Engine.PlainText
+---@field Load                       Engine.Button
+---@field Moving                     Engine.Canvas
+---@field Prompt                     Engine.Canvas
+---@field Quit                       Engine.Button
+---@field Return                     Engine.Button
+---@field Root                       Engine.Canvas
 
 ---@class Internal.UIBase.GeneratedAssets.GameOver
 

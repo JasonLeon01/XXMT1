@@ -5,13 +5,22 @@ local UiView = require("Internal.UIBase.UiView")
 local View = {}
 
 View.assetKey = "GameOver"
-View.designSize = sf.Vector2f.new(640, 480)
+View.designSize = sf.Vector2f.new(570, 410)
 
 function View:init(instance)
     UiView.init(self, instance)
     local controls = {
-        Background = assert(self.instance:requireControl("Background")),
-        Message = assert(self.instance:requireControl("Message")),
+        DefeatCursor = assert(self.instance:requireControl("DefeatCursor")),
+        DefeatPanel = assert(self.instance:requireControl("DefeatPanel")),
+        DefeatText1377Ink_31d5296f = assert(self.instance:requireControl("DefeatText1377Ink_31d5296f")),
+        DefeatText1377Text = assert(self.instance:requireControl("DefeatText1377Text")),
+        DefeatText1606Ink_5cb29d7d = assert(self.instance:requireControl("DefeatText1606Ink_5cb29d7d")),
+        DefeatText1606Text = assert(self.instance:requireControl("DefeatText1606Text")),
+        Load = assert(self.instance:requireControl("Load")),
+        Moving = assert(self.instance:requireControl("Moving")),
+        Prompt = assert(self.instance:requireControl("Prompt")),
+        Quit = assert(self.instance:requireControl("Quit")),
+        Return = assert(self.instance:requireControl("Return")),
         Root = assert(self.instance:requireControl("Root"))
     }
     ---@cast controls Internal.UIBase.GeneratedControls.GameOver

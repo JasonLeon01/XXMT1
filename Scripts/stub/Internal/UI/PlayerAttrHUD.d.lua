@@ -2,33 +2,48 @@
 ---@meta Internal.UI.PlayerAttrHUD
 
 ---@class Internal.UIBase.GeneratedControls.PlayerAttrHUD
----@field AtkDebuff  Engine.PlainText
----@field AtkLabel   Engine.PlainText
----@field AtkValue   Engine.PlainText
----@field Avatar     Engine.Button
----@field DefDebuff  Engine.PlainText
----@field DefLabel   Engine.PlainText
----@field DefValue   Engine.PlainText
----@field ExpLabel   Engine.PlainText
----@field ExpValue   Engine.PlainText
----@field GoldLabel  Engine.PlainText
----@field GoldValue  Engine.PlainText
----@field HUDContent Engine.Canvas
----@field HpBar      Engine.ProgressBar
----@field HpLabel    Engine.PlainText
----@field HpPoison   Engine.PlainText
----@field HpValue    Engine.RichText
----@field ItemCounts Engine.RichText
----@field KeyIcon    Engine.Image
----@field Level      Engine.PlainText
----@field MapName    Engine.PlainText
----@field PlayerName Engine.PlainText
----@field Root       Engine.Canvas
----@field Shortcuts  Engine.WrapBox
----@field StateHost  Engine.Canvas
+---@field ClassPortrait1          Engine.Image
+---@field ClassPortrait2          Engine.Image
+---@field ClassPortrait3          Engine.Image
+---@field ClassPortrait4          Engine.Image
+---@field HudText135Ink_4148bced  Engine.Image
+---@field HudText135Text          Engine.PlainText
+---@field HudText154Ink_6280b7da  Engine.Image
+---@field HudText154Text          Engine.PlainText
+---@field HudText155Ink_35d0dc11  Engine.Image
+---@field HudText155Text          Engine.PlainText
+---@field HudText156Ink_cdddcfff  Engine.Image
+---@field HudText156Text          Engine.PlainText
+---@field HudText157Ink_bd455202  Engine.Image
+---@field HudText157Text          Engine.PlainText
+---@field HudText158Ink_8207acd5  Engine.Image
+---@field HudText158Text          Engine.PlainText
+---@field HudText159Ink_3e5b570a  Engine.Image
+---@field HudText159Text          Engine.PlainText
+---@field HudText160Ink_548a739b  Engine.Image
+---@field HudText160Text          Engine.PlainText
+---@field HudText1691Ink_4aca3d64 Engine.Image
+---@field HudText1691Text         Engine.PlainText
+---@field KeyList                 Engine.Button
+---@field Menu                    Engine.Button
+---@field RemoteShop              Engine.Button
+---@field Root                    Engine.Canvas
+---@field TowerFrame              Engine.Image
+---@field at                      Engine.PlainText
+---@field bluekey                 Engine.PlainText
+---@field currentfloor            Engine.PlainText
+---@field df                      Engine.PlainText
+---@field exp                     Engine.PlainText
+---@field gold                    Engine.PlainText
+---@field hp                      Engine.PlainText
+---@field lv                      Engine.PlainText
+---@field miss                    Engine.PlainText
+---@field nameofstage             Engine.PlainText
+---@field redkey                  Engine.PlainText
+---@field stats                   Engine.PlainText
+---@field yellowkey               Engine.PlainText
 
 ---@class Internal.UIBase.GeneratedAssets.PlayerAttrHUD
----@field StateItem1 Internal.UI.Parts.PlayerAttrHUD.PlayerStateRow
 
 ---@class Internal.UI.PlayerAttrHUD: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

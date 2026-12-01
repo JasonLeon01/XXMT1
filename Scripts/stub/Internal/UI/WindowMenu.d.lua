@@ -2,20 +2,44 @@
 ---@meta Internal.UI.WindowMenu
 
 ---@class Internal.UIBase.GeneratedControls.WindowMenu
----@field Content       Engine.Canvas
----@field MenuList      Engine.ListView
----@field MenuScrollBox Engine.ScrollBox
----@field Root          Engine.Canvas
----@field WindowFrame   Engine.Window
+---@field Book                        Engine.Button
+---@field CommandBackdrop             Engine.Image
+---@field CommandPanel                Engine.Canvas
+---@field Cursor                      Engine.Image
+---@field Door                        Engine.Button
+---@field Fly                         Engine.Button
+---@field Load                        Engine.Button
+---@field MenuText1661Ink_ac100bbb    Engine.Image
+---@field MenuText1661Text            Engine.PlainText
+---@field MenuText1662Ink_e449c1ea    Engine.Image
+---@field MenuText1662Text            Engine.PlainText
+---@field MenuText1663Ink_d428cc7f    Engine.Image
+---@field MenuText1663Text            Engine.PlainText
+---@field MenuText1664Ink_8134d1d9    Engine.Image
+---@field MenuText1664Text            Engine.PlainText
+---@field MenuText1666Ink_d6a28ae6    Engine.Image
+---@field MenuText1666Text            Engine.PlainText
+---@field MenuText1668Ink_78c9bb65    Engine.Image
+---@field MenuText1668Text            Engine.PlainText
+---@field MenuText1670Ink_30597a4e    Engine.Image
+---@field MenuText1670Text            Engine.PlainText
+---@field MenuText21Ink_285bbedd      Engine.Image
+---@field MenuText21Text              Engine.PlainText
+---@field Music                       Engine.Button
+---@field Restart                     Engine.Button
+---@field RestartArrow                Engine.Image
+---@field RestartBackdrop             Engine.Image
+---@field RestartNo                   Engine.Button
+---@field RestartPanel                Engine.Canvas
+---@field RestartText1591Ink_7afe02fe Engine.Image
+---@field RestartText1591Text         Engine.PlainText
+---@field RestartYes                  Engine.Button
+---@field Return                      Engine.Button
+---@field Root                        Engine.Canvas
+---@field Save                        Engine.Button
+---@field Sword                       Engine.Button
 
 ---@class Internal.UIBase.GeneratedAssets.WindowMenu
----@field MenuItem1       Internal.UI.Parts.Shared.CommandRow
----@field MenuItem2       Internal.UI.Parts.Shared.CommandRow
----@field MenuItem3       Internal.UI.Parts.Shared.CommandRow
----@field MenuItem4       Internal.UI.Parts.Shared.CommandRow
----@field MenuItem5       Internal.UI.Parts.Shared.CommandRow
----@field WindowChrome    Internal.UI.Parts.Shared.WindowChrome
----@field WindowPauseMark Internal.UI.Parts.Shared.WindowPauseMark
 
 ---@class Internal.UI.WindowMenu: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

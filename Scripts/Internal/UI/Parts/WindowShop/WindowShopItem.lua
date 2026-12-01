@@ -8,7 +8,7 @@ local ChildView3 = require("Internal.UI.Parts.WindowShop.WindowShopCell")
 local View = {}
 
 View.assetKey = "Parts/WindowShop/WindowShopItem"
-View.designSize = sf.Vector2f.new(352, 256)
+View.designSize = sf.Vector2f.new(352, 240)
 
 function View:init(instance)
     UiView.init(self, instance)

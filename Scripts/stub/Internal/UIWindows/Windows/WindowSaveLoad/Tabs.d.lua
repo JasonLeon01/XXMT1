@@ -22,6 +22,8 @@ function Window:dispose() end
 ---@return boolean
 function Window:handleNavigationInput() end
 
+function Window:onReturn() end
+
 ---@param index integer
 function Window:onSelectedIndexChanged(index) end
 

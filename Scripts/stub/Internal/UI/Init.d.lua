@@ -2,13 +2,34 @@
 ---@meta Internal.UI.Init
 
 ---@class Internal.UIBase.GeneratedControls.Init
----@field Background       Engine.Image
----@field OperationText    Engine.PlainText
----@field ProgressBar      Engine.ProgressBar
----@field Root             Engine.Canvas
----@field Splash           Engine.Canvas
----@field SplashBackground Engine.SolidRect
----@field SplashImage      Engine.Image
+---@field Loaded1                  Engine.Image
+---@field Loaded2                  Engine.Image
+---@field Loaded3                  Engine.Image
+---@field Loaded4                  Engine.Image
+---@field Loaded5                  Engine.Image
+---@field Loaded6                  Engine.Image
+---@field Loaded7                  Engine.Image
+---@field LoadedText7Ink_37ac52a4  Engine.Image
+---@field LoadedText7Text          Engine.PlainText
+---@field LoadingFill              Engine.Image
+---@field LoadingTrack             Engine.Image
+---@field Percent1                 Engine.Image
+---@field Percent2                 Engine.Image
+---@field Percent3                 Engine.Image
+---@field PercentText5Ink_200c87a0 Engine.Image
+---@field PercentText5Text         Engine.PlainText
+---@field PrefixText6Ink_d5a359c7  Engine.Image
+---@field PrefixText6Text          Engine.PlainText
+---@field Root                     Engine.Canvas
+---@field Total1                   Engine.Image
+---@field Total2                   Engine.Image
+---@field Total3                   Engine.Image
+---@field Total4                   Engine.Image
+---@field Total5                   Engine.Image
+---@field Total6                   Engine.Image
+---@field Total7                   Engine.Image
+---@field TotalText7Ink_37ac52a4   Engine.Image
+---@field TotalText7Text           Engine.PlainText
 
 ---@class Internal.UIBase.GeneratedAssets.Init
 

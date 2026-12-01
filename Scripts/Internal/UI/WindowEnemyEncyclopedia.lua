@@ -9,7 +9,7 @@ local ChildView4 = require("Internal.UI.Parts.WindowEnemyEncyclopedia.EnemyEncyc
 local View = {}
 
 View.assetKey = "WindowEnemyEncyclopedia"
-View.designSize = sf.Vector2f.new(640, 480)
+View.designSize = sf.Vector2f.new(570, 410)
 
 function View:init(instance)
     UiView.init(self, instance)

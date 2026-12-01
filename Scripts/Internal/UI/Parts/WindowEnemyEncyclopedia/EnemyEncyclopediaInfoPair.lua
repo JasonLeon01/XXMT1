@@ -5,7 +5,7 @@ local UiView = require("Internal.UIBase.UiView")
 local View = {}
 
 View.assetKey = "Parts/WindowEnemyEncyclopedia/EnemyEncyclopediaInfoPair"
-View.designSize = sf.Vector2f.new(200, 32)
+View.designSize = sf.Vector2f.new(178, 32)
 
 function View:init(instance)
     UiView.init(self, instance)

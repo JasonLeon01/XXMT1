@@ -5,18 +5,39 @@ local UiView = require("Internal.UIBase.UiView")
 local View = {}
 
 View.assetKey = "Init"
-View.designSize = sf.Vector2f.new(640, 480)
+View.designSize = sf.Vector2f.new(570, 410)
 
 function View:init(instance)
     UiView.init(self, instance)
     local controls = {
-        Background = assert(self.instance:requireControl("Background")),
-        OperationText = assert(self.instance:requireControl("OperationText")),
-        ProgressBar = assert(self.instance:requireControl("ProgressBar")),
+        Loaded1 = assert(self.instance:requireControl("Loaded1")),
+        Loaded2 = assert(self.instance:requireControl("Loaded2")),
+        Loaded3 = assert(self.instance:requireControl("Loaded3")),
+        Loaded4 = assert(self.instance:requireControl("Loaded4")),
+        Loaded5 = assert(self.instance:requireControl("Loaded5")),
+        Loaded6 = assert(self.instance:requireControl("Loaded6")),
+        Loaded7 = assert(self.instance:requireControl("Loaded7")),
+        LoadedText7Ink_37ac52a4 = assert(self.instance:requireControl("LoadedText7Ink_37ac52a4")),
+        LoadedText7Text = assert(self.instance:requireControl("LoadedText7Text")),
+        LoadingFill = assert(self.instance:requireControl("LoadingFill")),
+        LoadingTrack = assert(self.instance:requireControl("LoadingTrack")),
+        Percent1 = assert(self.instance:requireControl("Percent1")),
+        Percent2 = assert(self.instance:requireControl("Percent2")),
+        Percent3 = assert(self.instance:requireControl("Percent3")),
+        PercentText5Ink_200c87a0 = assert(self.instance:requireControl("PercentText5Ink_200c87a0")),
+        PercentText5Text = assert(self.instance:requireControl("PercentText5Text")),
+        PrefixText6Ink_d5a359c7 = assert(self.instance:requireControl("PrefixText6Ink_d5a359c7")),
+        PrefixText6Text = assert(self.instance:requireControl("PrefixText6Text")),
         Root = assert(self.instance:requireControl("Root")),
-        Splash = assert(self.instance:requireControl("Splash")),
-        SplashBackground = assert(self.instance:requireControl("SplashBackground")),
-        SplashImage = assert(self.instance:requireControl("SplashImage"))
+        Total1 = assert(self.instance:requireControl("Total1")),
+        Total2 = assert(self.instance:requireControl("Total2")),
+        Total3 = assert(self.instance:requireControl("Total3")),
+        Total4 = assert(self.instance:requireControl("Total4")),
+        Total5 = assert(self.instance:requireControl("Total5")),
+        Total6 = assert(self.instance:requireControl("Total6")),
+        Total7 = assert(self.instance:requireControl("Total7")),
+        TotalText7Ink_37ac52a4 = assert(self.instance:requireControl("TotalText7Ink_37ac52a4")),
+        TotalText7Text = assert(self.instance:requireControl("TotalText7Text"))
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Init
     self.controls = controls

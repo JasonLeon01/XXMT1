@@ -2,48 +2,36 @@
 ---@meta Internal.UI.WindowItem
 
 ---@class Internal.UIBase.GeneratedControls.WindowItem
----@field Content         Engine.Canvas
----@field Description     Engine.PlainText
----@field DescriptionArea Engine.Canvas
----@field ItemList        Engine.ListView
----@field ItemName        Engine.PlainText
----@field ItemScrollBox   Engine.ScrollBox
----@field Root            Engine.Canvas
----@field WindowFrame     Engine.Window
+---@field Door                      Engine.Canvas
+---@field DoorBackground            Engine.Image
+---@field DoorCount                 Engine.PlainText
+---@field DoorQuit                  Engine.Button
+---@field DoorText1639Ink_510e1550  Engine.Image
+---@field DoorText1639Text          Engine.PlainText
+---@field DoorText1641Ink_e667c1e4  Engine.Image
+---@field DoorText1641Text          Engine.PlainText
+---@field DoorText1642Ink_871559d1  Engine.Image
+---@field DoorText1642Text          Engine.PlainText
+---@field DoorText250Ink_ee3acd89   Engine.Image
+---@field DoorText250Text           Engine.PlainText
+---@field DoorUse                   Engine.Button
+---@field Return                    Engine.Button
+---@field Root                      Engine.Canvas
+---@field Sword                     Engine.Canvas
+---@field SwordBackground           Engine.Image
+---@field SwordCount                Engine.PlainText
+---@field SwordQuit                 Engine.Button
+---@field SwordText1641Ink_e667c1e4 Engine.Image
+---@field SwordText1641Text         Engine.PlainText
+---@field SwordText1650Ink_6b346f52 Engine.Image
+---@field SwordText1650Text         Engine.PlainText
+---@field SwordText1653Ink_8f1327d2 Engine.Image
+---@field SwordText1653Text         Engine.PlainText
+---@field SwordText250Ink_ee3acd89  Engine.Image
+---@field SwordText250Text          Engine.PlainText
+---@field SwordUse                  Engine.Button
 
 ---@class Internal.UIBase.GeneratedAssets.WindowItem
----@field ItemPlaceholder1  Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder10 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder11 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder12 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder13 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder14 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder15 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder16 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder17 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder18 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder19 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder2  Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder20 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder21 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder22 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder23 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder24 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder25 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder26 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder27 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder28 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder29 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder3  Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder30 Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder4  Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder5  Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder6  Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder7  Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder8  Internal.UI.Parts.WindowItem.ItemRow
----@field ItemPlaceholder9  Internal.UI.Parts.WindowItem.ItemRow
----@field WindowChrome      Internal.UI.Parts.Shared.WindowChrome
----@field WindowPauseMark   Internal.UI.Parts.Shared.WindowPauseMark
 
 ---@class Internal.UI.WindowItem: Internal.UIBase.UiView
 ---@field root     Engine.Canvas
