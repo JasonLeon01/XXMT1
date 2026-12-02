@@ -15,6 +15,19 @@ function TowerTools.Count(scene, kind)
     return scene:getGameInstance():getVariable(chargeKeys[kind]) or -1
 end
 
+---@param map    GameMap
+---@param target sf.Vector2i
+---@return Engine.Actor | nil
+local function cellOccupant(map, target)
+    -- The map's cell index returns only live, visible actors.
+    for _, actor in ipairs(map:getActorsByPosition(target)) do
+        if map:getActorLayer(actor) == "default" then
+            return actor
+        end
+    end
+    return nil
+end
+
 function TowerTools.Target(scene, kind)
     local player = scene:getPlayer()
     local offset = offsets[player.direction]
@@ -27,17 +40,17 @@ function TowerTools.Target(scene, kind)
         return nil
     end
     local map = scene:getGameMap()
-    local actor = map:getActorByLayerAndPosition("default", target)
+    local actor = cellOccupant(map, target)
     if kind == "Door" then
         local tile = map:getTerrainTile("floor", target)
         if actor == nil and (tile == 123 or tile == 126 or tile == 136 or tile == 137) then
             return target
         end
     elseif actor ~= nil and Class.isInstance(actor, Enemy) then
+        ---@cast actor Source.MapActors.Enemy
         local id = tonumber(actor.ID:match("^Monster(%d+)$"))
         if id ~= nil
-            and (id >= 4 and id <= 23 or id >= 25 and id <= 35
-                or id >= 38 and id <= 40 or id >= 43 and id <= 46) then
+            and (id >= 4 and id <= 23 or id >= 25 and id <= 35 or id >= 38 and id <= 40 or id >= 43 and id <= 46) then
             return target, actor
         end
     end
