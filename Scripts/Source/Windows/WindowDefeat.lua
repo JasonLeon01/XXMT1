@@ -20,8 +20,12 @@ function Controller:init(scene)
     ---@cast timeline { map: Source.Windows.WindowDefeat.Pose[], battle: Source.Windows.WindowDefeat.Pose[] }
     self._timeline = timeline
     FlashUI.Bind(self, "Return", Controller.goBack)
-    FlashUI.Bind(self, "Load", Controller.openLoad)
-    FlashUI.Bind(self, "Quit", Controller.quit)
+    for index, name in ipairs({ "Load", "Quit" }) do
+        FlashUI.BindChoice(self, name, function (owner)
+            return owner:_select(index)
+        end, self._confirmSelected
+        )
+    end
 end
 
 function Controller:open(inBattle)
@@ -30,6 +34,7 @@ function Controller:open(inBattle)
     self._elapsed = 0
     self._frame = 0
     self._choice = 1
+    self.ui.controls.Prompt:setActive(false)
     self.ui.controls.Prompt:setVisible(false)
     self.ui.controls.Moving:setVisible(true)
     FlashUI.RefreshText(self)
@@ -66,8 +71,24 @@ function Controller:showPrompt()
     self._scene._windowBattle:setVisible(false)
     self.ui.controls.Moving:setVisible(false)
     self.ui.controls.Prompt:setVisible(true)
-    self.ui.controls.DefeatCursor:setPosition(sf.Vector2f.new(87, self._choice == 1 and 60 or 94))
+    self.ui.controls.Prompt:setActive(true)
+    self:_select(self._choice)
     FlashUI.Show(self.host, true)
+end
+
+function Controller:_select(index)
+    local changed = self._choice ~= index
+    self._choice = index
+    self.ui.controls.DefeatCursor:setPosition(sf.Vector2f.new(87, index == 1 and 60 or 94))
+    return changed
+end
+
+function Controller:_confirmSelected()
+    if self._choice == 1 then
+        self:openLoad()
+    else
+        self:quit()
+    end
 end
 
 function Controller:goBack()
@@ -127,17 +148,12 @@ function Controller:onTick(deltaTime)
         end
         local step = FlashUI.Step()
         if step ~= 0 then
-            self._choice = step > 0 and 2 or 1
-            self.ui.controls.DefeatCursor:setPosition(sf.Vector2f.new(87, self._choice == 1 and 60 or 94))
+            self:_select(step > 0 and 2 or 1)
         end
         if FlashUI.Cancel() then
             self:quit()
         elseif FlashUI.Confirm() then
-            if self._choice == 1 then
-                self:openLoad()
-            else
-                self:quit()
-            end
+            self:_confirmSelected()
         end
     end
 end

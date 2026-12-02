@@ -25,11 +25,17 @@ function Controller:bind()
     FlashUI.Bind(self, "Advance", self.confirmMessage)
     FlashUI.Bind(self, "AdvanceChoice", self.confirmMessage)
     for index = 1, 4 do
-        FlashUI.Bind(self, "Choose" .. index, function (owner)
-            if owner:_choosing() and owner._options[index] ~= nil then
-                owner:_finish(index - 1)
+        FlashUI.BindChoice(
+            self, "Choose" .. index,
+            function (owner)
+                return owner:_selectChoice(index)
+            end,
+            function (owner)
+                if owner:_choosing() and owner._options[index] ~= nil then
+                    owner:_finish(index - 1)
+                end
             end
-        end)
+        )
     end
 end
 
@@ -193,6 +199,15 @@ function Controller:_moveCursor()
     self.ui.controls.ChoiceCursor:setPosition(sf.Vector2f.new(self._presentation.cursorX, 130 + (self._index - 1) * 31))
 end
 
+function Controller:_selectChoice(index)
+    if not self._inDialogue or not self:_choosing() or self._options[index] == nil or index == self._index then
+        return false
+    end
+    self._index = index
+    self:_moveCursor()
+    return true
+end
+
 function Controller:onTick(deltaTime)
     WindowBase.onTick(self.host, deltaTime)
     if not self._inDialogue then
@@ -213,8 +228,7 @@ function Controller:onTick(deltaTime)
     elseif self:_choosing() then
         local step = FlashUI.Step()
         if step ~= 0 then
-            self._index = math.max(1, math.min(#self._options, self._index + step))
-            self:_moveCursor()
+            self:_selectChoice(math.max(1, math.min(#self._options, self._index + step)))
         end
     end
 end

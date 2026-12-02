@@ -12,6 +12,7 @@
 ---@field DoorIconFrameRight        Engine.SolidRect
 ---@field DoorIconFrameTop          Engine.SolidRect
 ---@field DoorQuit                  Engine.Button
+---@field DoorQuitCursor            Engine.Image
 ---@field DoorText1639Ink_510e1550  Engine.Image
 ---@field DoorText1639Text          Engine.PlainText
 ---@field DoorText1641Ink_e667c1e4  Engine.Image
@@ -33,6 +34,7 @@
 ---@field SwordIconFrameRight       Engine.SolidRect
 ---@field SwordIconFrameTop         Engine.SolidRect
 ---@field SwordQuit                 Engine.Button
+---@field SwordQuitCursor           Engine.Image
 ---@field SwordText1641Ink_e667c1e4 Engine.Image
 ---@field SwordText1641Text         Engine.PlainText
 ---@field SwordText1650Ink_6b346f52 Engine.Image

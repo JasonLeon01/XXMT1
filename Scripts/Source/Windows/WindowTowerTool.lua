@@ -17,8 +17,12 @@ end
 function Controller:bind()
     FlashUI.Bind(self, "Return", self.close)
     for _, kind in ipairs({ "Door", "Sword" }) do
-        FlashUI.Bind(self, kind .. "Quit", self.close)
-        FlashUI.Bind(self, kind .. "Use", self.useSelectedItem)
+        for index, name in ipairs({ "Use", "Quit" }) do
+            FlashUI.BindChoice(self, kind .. name, function (owner)
+                return owner:_select(index)
+            end, self._confirmSelected
+            )
+        end
     end
 end
 
@@ -27,6 +31,7 @@ function Controller:open(kind)
     self._movementEnabled = self._player:getMoveEnabled()
     self._player:setMoveEnabled(false)
     self._kind = kind
+    self._index = 1
     self._armed = false
     for _, name in ipairs({ "Door", "Sword" }) do
         self.ui.controls[name]:setVisible(name == kind)
@@ -40,6 +45,23 @@ function Controller:refreshLocale()
     FlashUI.RefreshText(self)
     if self._kind ~= nil then
         self:setText(self._kind .. "Count", tostring(TowerTools.Count(self._scene, self._kind)))
+        self:_select(self._index)
+    end
+end
+
+function Controller:_select(index)
+    local changed = self._index ~= index
+    self._index = index
+    self.ui.controls[self._kind .. "Cursor"]:setVisible(index == 1)
+    self.ui.controls[self._kind .. "QuitCursor"]:setVisible(index == 2)
+    return changed
+end
+
+function Controller:_confirmSelected()
+    if self._index == 1 then
+        self:useSelectedItem()
+    else
+        self:close()
     end
 end
 
@@ -67,8 +89,13 @@ function Controller:onTick(_)
         if FlashUI.Cancel()
             or Engine.Input.getKeyPressed(self._kind == "Door" and sf.Keyboard.Key.T or sf.Keyboard.Key.W, true) then
             self:close()
-        elseif FlashUI.Confirm() then
-            self:useSelectedItem()
+        else
+            local step = FlashUI.Step()
+            if step ~= 0 then
+                self:_select(step > 0 and 2 or 1)
+            elseif FlashUI.Confirm() then
+                self:_confirmSelected()
+            end
         end
     end
     self._armed = true

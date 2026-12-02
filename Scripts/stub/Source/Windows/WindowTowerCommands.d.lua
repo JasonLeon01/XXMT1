@@ -8,9 +8,9 @@
 ---@field _restartPage     boolean
 ---@field _index           integer
 ---@field _available       string[]
----@field _selecting       boolean
 ---@field _armed           boolean
 ---@field _movementEnabled boolean
+---@field _previousIndex   integer
 local Controller = {}
 
 ---@param scene Source.Scenes.SceneMap.SceneMap
@@ -31,3 +31,9 @@ function Controller:refreshRows() end
 function Controller:_restart(yes) end
 
 function Controller:_moveCursor() end
+
+---@param index integer
+---@return boolean
+function Controller:_select(index) end
+
+function Controller:_confirmSelected() end

@@ -340,6 +340,40 @@
             }
           },
           {
+            "name": "DoorQuitCursor",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/ChoiceArrow.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 46,
+                "top": 75,
+                "right": 13,
+                "bottom": 14
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 2
+            }
+          },
+          {
             "name": "DoorText1639Ink_510e1550",
             "controlId": "Engine.Image",
             "properties": {
@@ -1071,6 +1105,40 @@
               "offsets": {
                 "left": 70,
                 "top": 43,
+                "right": 13,
+                "bottom": 14
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 2
+            }
+          },
+          {
+            "name": "SwordQuitCursor",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/ChoiceArrow.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 46,
+                "top": 75,
                 "right": 13,
                 "bottom": 14
               },

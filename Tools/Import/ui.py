@@ -711,6 +711,9 @@ def build_item():
                                            'textureRect':icon_rect},slot(22,34,32,32,1)),
                outline_rect(prefix+'IconFrame',20,32,35,35,z=2),
                picture(prefix+'Cursor','ChoiceArrow.png',70,43,13,14,2)]
+        quit_cursor=picture(prefix+'QuitCursor','ChoiceArrow.png',46,75,13,14,2)
+        quit_cursor['properties']['visible']=False
+        parts.append(quit_cursor)
         for n,box,sz,ink in walk_text(timeline(definitions[sprite_id].find('subTags'),2).values(),(30,30,1,1)):
             box=clamp_box(box,fg.size)
             if box[0]<box[2] and box[1]<box[3]:parts.extend(text_layer(prefix,n,box,fg,bg,sz,ink))

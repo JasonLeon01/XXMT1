@@ -8,6 +8,7 @@
 ---@field _kind            string | nil
 ---@field _armed           boolean
 ---@field _movementEnabled boolean
+---@field _index           integer
 local Controller = {}
 
 ---@param scene Source.Scenes.SceneMap.SceneMap
@@ -23,3 +24,9 @@ function Controller:refreshLocale() end
 function Controller:close() end
 
 function Controller:useSelectedItem() end
+
+---@param index integer
+---@return boolean
+function Controller:_select(index) end
+
+function Controller:_confirmSelected() end

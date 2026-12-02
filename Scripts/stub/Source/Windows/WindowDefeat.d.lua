@@ -37,3 +37,9 @@ function Controller:openLoad() end
 function Controller:onTick(deltaTime) end
 
 function Controller:dispose() end
+
+---@param index integer
+---@return boolean
+function Controller:_select(index) end
+
+function Controller:_confirmSelected() end

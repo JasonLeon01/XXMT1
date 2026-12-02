@@ -34,6 +34,36 @@ function FlashUI.Bind(controller, name, action)
     control:addClickCallback(controller:bindCallback(action))
 end
 
+local function isMouseChoiceInput()
+    return Input.isMouseInputMode() and Input.getInputHintDevice() == Engine.InputHintDevice.KeyboardMouse
+        and not Input.isTouchActive() and not Input.isTouchEnded()
+end
+
+-- selectRow returns true when it moves the shared keyboard/gamepad cursor.
+-- A native touch tap has a position but no mouse button.
+function FlashUI.BindChoice(controller, name, selectRow, confirmRow)
+    local control = controller:requireControl(name)
+    ---@cast control Engine.Button
+    control:setCanReceiveFocus(false)
+    local hover = controller:bindCallback(function (owner)
+        if isMouseChoiceInput() then
+            selectRow(owner)
+        end
+    end)
+    control:addHoverCallback(hover)
+    control:addMouseMovedCallback(hover)
+    control:addClickCallback(controller:bindCallback(function (owner, _, event)
+            if event.button == nil then
+                if not selectRow(owner) then
+                    confirmRow(owner)
+                end
+            elseif event.button == sf.Mouse.Button.Left and isMouseChoiceInput() then
+                selectRow(owner)
+                confirmRow(owner)
+            end
+        end))
+end
+
 function FlashUI.Confirm()
     return Input.getKeyPressed(sf.Keyboard.Key.Enter, true) or Input.getKeyPressed(sf.Keyboard.Key.Space, true)
         or Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getA(), true)

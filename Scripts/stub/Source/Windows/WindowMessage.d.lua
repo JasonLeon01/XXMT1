@@ -69,3 +69,6 @@ function Controller:_choosing() end
 function Controller:_moreText() end
 function Controller:_showPage() end
 function Controller:_moveCursor() end
+---@param index integer
+---@return boolean
+function Controller:_selectChoice(index) end

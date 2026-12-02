@@ -18,24 +18,39 @@ function Controller:init(scene)
 end
 
 function Controller:bind()
-    for _, name in ipairs(commands) do
-        FlashUI.Bind(self, name, function (owner)
-            owner:choose(name)
-        end)
-    end
     FlashUI.Bind(self, "Return", self.onReturn)
-    FlashUI.Bind(self, "RestartYes", function (owner)
-        owner:_restart(true)
-    end)
-    FlashUI.Bind(self, "RestartNo", function (owner)
-        owner:_restart(false)
-    end)
+    for _, name in ipairs(commands) do
+        FlashUI.BindChoice(self, name, function (owner)
+            return owner:_select(assert(table.index(owner._available, name)))
+        end, self._confirmSelected
+        )
+    end
+    for index, name in ipairs({ "RestartYes", "RestartNo" }) do
+        FlashUI.BindChoice(self, name, function (owner)
+            return owner:_select(index)
+        end, self._confirmSelected
+        )
+    end
+end
+
+function Controller:_select(index)
+    local changed = self._index ~= index
+    self._index = index
+    self:_moveCursor()
+    return changed
+end
+
+function Controller:_confirmSelected()
+    if self._restartPage then
+        self:_restart(self._index == 1)
+    else
+        self:choose(assert(self._available[self._index]))
+    end
 end
 
 function Controller:open()
     self._restartPage = false
     self._index = 1
-    self._selecting = false
     self._armed = false
     self._player = self._scene:getPlayer()
     self._movementEnabled = self._player:getMoveEnabled()
@@ -55,6 +70,8 @@ end
 function Controller:onReturn()
     if self._restartPage then
         self._restartPage = false
+        self._index = self._previousIndex
+        self._armed = false
         self:refreshRows()
     else
         self:close()
@@ -74,8 +91,10 @@ end
 
 function Controller:choose(name)
     if name == "Restart" then
+        self._previousIndex = self._index
         self._restartPage = true
         self._index = 1
+        self._armed = false
         self:refreshRows()
         return
     end
@@ -120,6 +139,9 @@ function Controller:refreshRows()
             end
         end
     end
+    if not self._restartPage then
+        self._index = math.min(self._index, #self._available)
+    end
     self.ui.controls.CommandPanel:setVisible(not self._restartPage)
     self.ui.controls.CommandPanel:setActive(not self._restartPage)
     self.ui.controls.RestartPanel:setVisible(self._restartPage)
@@ -128,10 +150,10 @@ function Controller:refreshRows()
 end
 
 function Controller:_moveCursor()
-    self.ui.controls.Cursor:setVisible(self._selecting and not self._restartPage)
+    self.ui.controls.Cursor:setVisible(not self._restartPage)
     if self._restartPage then
         self.ui.controls.RestartArrow:setPosition(sf.Vector2f.new(87, (self._index == 1) and 58 or 90))
-    elseif self._selecting then
+    else
         local target = self.ui.controls[self._available[self._index]]:getPosition()
         self.ui.controls.Cursor:setPosition(sf.Vector2f.new(target.x + 178, target.y + 38))
     end
@@ -151,15 +173,10 @@ function Controller:onTick(_)
     end
     local step = FlashUI.Step()
     if step ~= 0 then
-        self._selecting = true
-        self._index = (self._index - 1 + step) % (self._restartPage and 2 or #self._available) + 1
-        self:_moveCursor()
+        local count = self._restartPage and 2 or #self._available
+        self:_select((self._index - 1 + step) % count + 1)
     elseif FlashUI.Confirm() then
-        if self._restartPage then
-            self:_restart(self._index == 1)
-        else
-            self:choose(assert(self._available[self._index]))
-        end
+        self:_confirmSelected()
     end
 end
 
