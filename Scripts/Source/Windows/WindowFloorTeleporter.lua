@@ -22,7 +22,7 @@ local LOC = LocaleCore.ApplyStringLocaleFormat
 local function formatTelepointName(tag, index)
     local isDefaultTag = bool(
         tag:match("^.+_default_%-?%d+_%-?%d+$") or tag:match("^.+_default_%-?%d+_%-?%d+_%d+$")
-            or tag:match("^.+%.runtime_default_%d+$")
+            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^.+_%d+_%d+_BP_Stair12[45]$")
     )
     if bool(tag) and not isDefaultTag then
         return LOC(tag)
@@ -294,12 +294,7 @@ function Controller:getVisitedRegionEntries()
 end
 
 function Controller:getTelepointsForMap(mapKey)
-    local current = MapPath.BasenameWithoutExtension(assert(self:getGameInstance():getCurrentMapPath()))
-    local position = TowerFlight.Arrival(current, MapPath.BasenameWithoutExtension(mapKey))
-    if position == nil then
-        return {}
-    end
-    return { { position = position, tag = self:getMapDisplayName(mapKey) } }
+    return self:getGameInstance():getTelepointsForMap(mapKey)
 end
 
 function Controller:getTelepointEntries(mapKey, telepoints)
