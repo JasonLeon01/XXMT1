@@ -297,8 +297,10 @@ end
 function TowerBattle.Settle(s, outcome)
     local p = s.player
     p:setAttr("STATUS", s.status)
+    -- Hits, healing, absorbed energy and revival HP belong to this encounter.
+    -- Non-HP results (including statuses and a spent cross) retain their SWF rules.
     if outcome == "retreat" then
-        p:setAttr("HP", math.min(s.hp, p:getAttr("HP")))
+        return
     elseif outcome == "dead" then
         p:setAttr("HP", 0)
     else
