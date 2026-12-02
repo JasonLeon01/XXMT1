@@ -578,7 +578,7 @@ def build_hud():
     }
     for obj in timeline(tags,181).values():
         n=obj.get('id')
-        if n not in [174,176,177,178,179,180,181,183,184,185,186,187,188]:
+        if n not in [174,176,177,178,179,180,181,183,184,185,186]:
             continue
         t=definitions[n];m=obj['m'];r=t.find('bounds'); center=t.get('align')=='2'
         x=m[0]/20+int(r.get('Xmin'))/20
@@ -593,6 +593,9 @@ def build_hud():
         field['properties']['bold']=font.get('fontFlagsBold')=='true'
         field['properties']['italic']=font.get('fontFlagsItalic')=='true'
         parts.append(field)
+    map_name = text_node('MapName', 368, 5, 15, align=0.5)
+    map_name['properties']['bold'] = True
+    parts.append(map_name)
     hint=Image.open(args.export/'frames/220.png')
     parts+=text_layer('Hud',1691,(445,385,568,410),hint,bg,18,(46,0,0))
     parts += [button('Menu',33,32,40,44),button('KeyList',447,385,119,25),button('RemoteShop',34,351,60,33)]

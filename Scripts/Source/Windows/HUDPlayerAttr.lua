@@ -68,9 +68,7 @@ function Controller:refresh()
 end
 
 function Controller:setFloorName(name)
-    local region, suffix = name:match("^(%S+)%s+(.+)$")
-    self:setText("nameofstage", region or name)
-    self:setText("currentfloor", suffix or "")
+    self:setText("MapName", name)
     self.view:reflow()
 end
 
