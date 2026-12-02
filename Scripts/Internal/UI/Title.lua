@@ -95,7 +95,6 @@ function View:init(instance)
         StoryBackground = assert(self.instance:requireControl("StoryBackground")),
         StoryBody = assert(self.instance:requireControl("StoryBody")),
         StoryPrompt = assert(self.instance:requireControl("StoryPrompt")),
-        StoryReturn = assert(self.instance:requireControl("StoryReturn")),
         StoryText135Ink_4148bced = assert(self.instance:requireControl("StoryText135Ink_4148bced")),
         StoryText135Text = assert(self.instance:requireControl("StoryText135Text")),
         StoryText154Ink_6280b7da = assert(self.instance:requireControl("StoryText154Ink_6280b7da")),

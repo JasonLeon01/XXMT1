@@ -11,13 +11,7 @@ local PAGE_LINES = 4
 
 ---@class Source.Windows.WindowMessage.Controller
 local Controller = {}
-Controller.windowOptions = {
-    hidden = true,
-    focusable = true,
-    frame = "SpeechFrame",
-    content = "Content",
-    returnButton = false
-}
+Controller.windowOptions = { hidden = true, focusable = true, content = "Content", returnButton = false }
 
 function Controller:init()
     self._inDialogue = false

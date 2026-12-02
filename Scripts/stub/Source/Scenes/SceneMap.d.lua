@@ -192,6 +192,9 @@ function Scene:showShopRecords() end
 ---@return boolean
 function Scene:openMenu() end
 
+---@return boolean
+function Scene:openTowerCommands() end
+
 ---@brief Open the save/load UI on the Save tab without the menu.
 ---@return boolean
 function Scene:openSaveUI() end

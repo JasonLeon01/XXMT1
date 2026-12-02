@@ -21,6 +21,44 @@
     "editor": {},
     "children": [
       {
+        "name": "WindowFrame",
+        "controlId": "Engine.Window",
+        "properties": {
+          "size": [
+            259,
+            259
+          ],
+          "windowSkin": "",
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 259,
+            "bottom": 259
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
         "name": "Content",
         "controlId": "Engine.Canvas",
         "properties": {
@@ -43,15 +81,17 @@
             "editor": {},
             "children": [
               {
-                "name": "SpeechFrame",
-                "controlId": "Engine.Window",
+                "name": "SpeechFloor",
+                "controlId": "Engine.Image",
                 "properties": {
-                  "size": [
-                    259,
-                    131
+                  "texture": "/Game/Assets/Tilesets/Tower.png",
+                  "textureRect": [
+                    448,
+                    224,
+                    32,
+                    32
                   ],
-                  "windowSkin": "/Game/Assets/System/Flash/DialogueStone.png",
-                  "repeated": true
+                  "drawAs": "Tile"
                 },
                 "editor": {},
                 "children": [],
@@ -500,15 +540,17 @@
             "editor": {},
             "children": [
               {
-                "name": "ChoiceFrame",
-                "controlId": "Engine.Window",
+                "name": "ChoiceFloor",
+                "controlId": "Engine.Image",
                 "properties": {
-                  "size": [
-                    227,
-                    259
+                  "texture": "/Game/Assets/Tilesets/Tower.png",
+                  "textureRect": [
+                    448,
+                    224,
+                    32,
+                    32
                   ],
-                  "windowSkin": "/Game/Assets/System/Flash/DialogueStone.png",
-                  "repeated": true
+                  "drawAs": "Tile"
                 },
                 "editor": {},
                 "children": [],

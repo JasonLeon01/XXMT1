@@ -21,10 +21,17 @@
     "editor": {},
     "children": [
       {
-        "name": "PickupPanel",
+        "name": "PickupFloor",
         "controlId": "Engine.Image",
         "properties": {
-          "texture": "/Game/Assets/System/Flash/PickupPanel.png"
+          "texture": "/Game/Assets/Tilesets/Tower.png",
+          "textureRect": [
+            448,
+            224,
+            32,
+            32
+          ],
+          "drawAs": "Tile"
         },
         "editor": {},
         "children": [],
@@ -54,10 +61,10 @@
         }
       },
       {
-        "name": "PickedText1611Ink_c09af6a3",
+        "name": "PickupOutline",
         "controlId": "Engine.Image",
         "properties": {
-          "texture": "/Game/Assets/System/Flash/PickedText1611.png"
+          "texture": "/Game/Assets/System/Flash/PickupOutline.png"
         },
         "editor": {},
         "children": [],
@@ -73,25 +80,25 @@
             ]
           },
           "offsets": {
-            "left": 13,
-            "top": 9,
-            "right": 39,
-            "bottom": 19
+            "left": 0,
+            "top": 0,
+            "right": 419,
+            "bottom": 35
           },
           "alignment": [
             0,
             0
           ],
           "autoSize": false,
-          "zOrder": 3
+          "zOrder": 1
         }
       },
       {
-        "name": "PickedText1611Text",
+        "name": "Obtained",
         "controlId": "Engine.PlainText",
         "properties": {
           "text": "",
-          "characterSize": 20,
+          "characterSize": 18,
           "colour": [
             255,
             255,
@@ -114,7 +121,7 @@
           },
           "offsets": {
             "left": 13,
-            "top": 9,
+            "top": 10,
             "right": 0,
             "bottom": 0
           },
@@ -154,7 +161,7 @@
           },
           "offsets": {
             "left": 61,
-            "top": 6,
+            "top": 10,
             "right": 0,
             "bottom": 0
           },
@@ -190,39 +197,6 @@
             "top": 0,
             "right": 419,
             "bottom": 35
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 10
-        }
-      },
-      {
-        "name": "Return",
-        "controlId": "Engine.Button",
-        "properties": {
-          "texture": "/Game/Assets/System/ReturnButton.png"
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 20,
-            "bottom": 20
           },
           "alignment": [
             0,

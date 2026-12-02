@@ -3542,39 +3542,6 @@
               "autoSize": false,
               "zOrder": 10
             }
-          },
-          {
-            "name": "StoryReturn",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/ReturnButton.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 2,
-                "top": 2,
-                "right": 26,
-                "bottom": 26
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
           }
         ],
         "slot": {

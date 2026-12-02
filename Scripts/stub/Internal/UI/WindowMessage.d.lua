@@ -7,7 +7,7 @@
 ---@field Choice              Engine.Canvas
 ---@field ChoiceContinue      Engine.PlainText
 ---@field ChoiceCursor        Engine.Image
----@field ChoiceFrame         Engine.Window
+---@field ChoiceFloor         Engine.Image
 ---@field ChoiceLine1         Engine.PlainText
 ---@field ChoiceLine2         Engine.PlainText
 ---@field ChoiceLine3         Engine.PlainText
@@ -28,7 +28,7 @@
 ---@field ContinueText        Engine.PlainText
 ---@field Root                Engine.Canvas
 ---@field Speech              Engine.Canvas
----@field SpeechFrame         Engine.Window
+---@field SpeechFloor         Engine.Image
 ---@field SpeechLine1         Engine.PlainText
 ---@field SpeechLine2         Engine.PlainText
 ---@field SpeechLine3         Engine.PlainText
@@ -37,6 +37,7 @@
 ---@field SpeechOutline       Engine.Image
 ---@field SpeechPortrait      Engine.CharacterView
 ---@field SpeechPortraitMount Engine.Image
+---@field WindowFrame         Engine.Window
 
 ---@class Internal.UIBase.GeneratedAssets.WindowMessage
 ---@field WindowChrome    Internal.UI.Parts.Shared.WindowChrome

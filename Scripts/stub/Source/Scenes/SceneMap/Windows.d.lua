@@ -8,7 +8,7 @@
 ---@field operation Engine.AsyncOperation
 
 ---@alias Source.Scenes.SceneMap.Windows.AsyncWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowPlayerName
----@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords
+---@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords | Source.Windows.WindowTowerCommands | Source.Windows.WindowTowerTool
 
 ---@class Source.Scenes.SceneMap.Windows.QuickSave
 ---@field slot            integer
@@ -20,7 +20,6 @@
 ---@field new                              fun(scene: Source.Scenes.SceneMap.SceneMap): Source.Scenes.SceneMap.Windows
 ---@field _scene                           Source.Scenes.SceneMap.SceneMap
 ---@field _windowPlayerName                Internal.UIBase.LazyWindow<Source.Windows.WindowPlayerName>
----@field _restartOnOpen                   boolean
 ---@field _windowItem                      Internal.UIBase.LazyWindow<Source.Windows.WindowItem>
 ---@field _windowEquip                     Internal.UIBase.LazyWindow<Source.Windows.WindowEquip>
 ---@field _windowShop                      Internal.UIBase.LazyWindow<Source.Windows.WindowShop>
@@ -30,6 +29,8 @@
 ---@field _windowFloorTeleporter           Internal.UIBase.LazyWindow<Source.Windows.WindowFloorTeleporter>
 ---@field _windowShopRecords               Internal.UIBase.LazyWindow<Source.Windows.WindowShopRecords>
 ---@field _windowSaveLoad                  Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
+---@field _towerCommands                   Internal.UIBase.LazyWindow<Source.Windows.WindowTowerCommands>
+---@field _towerTool                       Internal.UIBase.LazyWindow<Source.Windows.WindowTowerTool>
 ---@field _windowMenu                      Internal.UIBase.LazyWindow<Source.Windows.WindowMenu>
 ---@field _configWindow                    Internal.UIBase.LazyWindow<Source.Windows.ConfigWindow>
 ---@field _blockingWindows                 Internal.UIBase.LazyWindow<Source.Scenes.SceneMap.Windows.BlockingWindow>[]
@@ -89,8 +90,15 @@ function Windows:hasVisibleBlockingWindow() end
 function Windows:isBlocking() end
 
 ---@return boolean
+function Windows:openMenu() end
+
 ---@param restart boolean?
-function Windows:openMenu(restart) end
+---@return boolean
+function Windows:openTowerCommands(restart) end
+
+---@param kind string
+---@return boolean
+function Windows:openTowerTool(kind) end
 
 ---@private
 ---@param mode Enums.SaveLoadMode
@@ -104,8 +112,7 @@ function Windows:openSaveUI() end
 function Windows:openLoadUI() end
 
 ---@return boolean
----@param kind string
-function Windows:openItemUI(kind) end
+function Windows:openItemUI() end
 
 ---@return boolean
 function Windows:openEquipUI() end
@@ -192,9 +199,11 @@ function Windows:onFloorTeleporterClose() end
 function Windows:onFloorTeleporterConfirm(mapKey, telepoint) end
 
 ---@private
-function Windows:onSaveLoadClose() end
+---@param reason Enums.SaveLoadCloseReason
+function Windows:onSaveLoadClose(reason) end
 
 ---@private
+function Windows:onConfigClose() end
 
 --- Cancel active shop and name operations, dismissing only their existing windows.
 function Windows:cancelAsyncOperations() end

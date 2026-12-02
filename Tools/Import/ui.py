@@ -305,7 +305,7 @@ def build_title():
             'Bestiary':[('BestiaryBack',390,326,160,52)],
             'Story':[('Continue',0,0,570,410)]}[group]
         parts.extend(button(*spec) for spec in targets)
-        if group!='Home':
+        if group in ('Guide', 'GuideEnd', 'Bestiary'):
             parts.append(button(group+'Return',2,2,26,26,True))
         groups.append(panel(group,parts,bounds=slot(0,0,*SIZE)))
     source=args.export/'sprites'
@@ -381,25 +381,16 @@ def build_menu():
     confirm+=text_layer('Restart',1591,clamp_box((35,0,250,132),fg.size),fg,bg,16)
     confirm.extend([button('RestartYes',0,54,259,33),button('RestartNo',0,87,259,35)])
     confirm.append(picture('RestartArrow','ChoiceArrow.png',87,58,14,14,7))
-    ui('WindowMenu',[frame,cursor,panel('RestartPanel',confirm,(259,133),slot(237,63,259,133)),button('Return',2,2,26,26,True)])
+    ui('WindowTowerCommands',[frame,cursor,panel('RestartPanel',confirm,(259,133),slot(237,63,259,133)),button('Return',2,2,26,26,True)])
 
 
-def dialogue_skin():
-    # Shapes 1409 and 1453 both tile bitmap 27. The clipped Flash shapes
-    # produce transparent columns when separately rasterised by FFDec. Sample
-    # the opaque source with wraparound at the SWF's half-pixel origin.
-    bitmap = Image.open(args.export/'images/27.png').convert('RGB')
-    assert bitmap.size == (32,32)
-    tile = Image.new('RGBA',bitmap.size)
-    for y in range(32):
-        for x in range(32):
-            samples = [bitmap.getpixel(((x-i)%32,(y-j)%32)) for i in (1,2) for j in (1,2)]
-            tile.putpixel((x,y),tuple((sum(c)+2)//4 for c in zip(*samples))+(255,))
-    atlas = Image.new('RGBA',(192,128))
-    for x in range(0,128,32):
-        for y in range(0,128,32):
-            atlas.paste(tile,(x,y))
-    atlas.save(ART/'DialogueStone.png',optimize=True)
+def tiled_floor(name, size):
+    # Tower floor 126 is the original opaque 32px stone tile (SWF bitmap 27).
+    return node(name, 'Image', {
+        'texture': '/Game/Assets/Tilesets/Tower.png',
+        'textureRect': [448, 224, 32, 32],
+        'drawAs': 'Tile',
+    }, slot(0, 0, *size))
 
 
 def dialogue_outline(clip):
@@ -414,12 +405,10 @@ def dialogue_outline(clip):
 def build_message_window():
     arrow_source=Image.open(args.export/'buttons/DefineButton2_1592/1_up.png')
     arrow_source.crop(arrow_source.getbbox()).save(ART/'ChoiceArrow.png',optimize=True)
-    dialogue_skin()
     speech, choice = [], []
     for group,size,clip,children in [('Speech',(259,131),1454,speech),('Choice',(227,259),1410,choice)]:
         is_choice=group=='Choice'
-        children.append(node(group+'Frame','Window',dict(size=list(size),windowSkin=ART_PATH+'DialogueStone.png',repeated=True),
-                             slot(0,0,*size)))
+        children.append(tiled_floor(group+'Floor',size))
         children.append(graphic(group+'Outline',dialogue_outline(clip),z=1))
         # Map actors supply a live portrait texture. The Hero uses the idle
         # front-facing cell even when movement last faced the other direction.
@@ -451,16 +440,24 @@ def build_message_window():
                 slot=slot(0,0,227,26,11),editor={},children=[])
     pause=dict(name='WindowPauseMark',controlId='Project:Parts/Shared/WindowPauseMark',properties={},
                slot=slot(0,0,16,16,0),editor={},children=[])
-    ui('WindowMessage',[content,pause,chrome],(259,259))
+    # WindowBase owns a native window frame. Its authored tile and Flash outline
+    # provide the visible skin for both layouts.
+    host_frame=node('WindowFrame','Window',dict(size=[259,259],windowSkin='',visible=False),slot(0,0,259,259))
+    ui('WindowMessage',[host_frame,content,pause,chrome],(259,259))
 
 
 def build_pickup():
-    src='DefineSprite_1616/2.png'
-    fg=Image.open(args.export/'sprites'/src);bg=Image.open(blank/src)
-    parts=[graphic('PickupPanel',bg)]
-    parts+=text_layer('Picked',1611,(6,0,60,35),fg,bg,20)
-    parts+=[text_node('ItemName',61,6,18),button('Advance',0,0,*fg.size),button('Return',0,0,20,20,True)]
-    ui('WindowPickup',parts,fg.size)
+    outline = Image.open(blank/'DefineSprite_1616/2.png').convert('RGBA')
+    width, height = outline.size
+    ImageDraw.Draw(outline).rectangle((3,3,width-4,height-4),fill=BLANK)
+    parts = [
+        tiled_floor('PickupFloor', outline.size),
+        graphic('PickupOutline', outline, z=1),
+        text_node('Obtained',13,10,18),
+        text_node('ItemName',61,10,18),
+        button('Advance',0,0,width,height),
+    ]
+    ui('WindowPickup',parts,outline.size)
 
 
 def build_map_cover():
@@ -487,7 +484,7 @@ def build_item():
         parts.extend([button(prefix+'Use',38,28,140,35),button(prefix+'Quit',30,65,151,31)])
         pages.append(panel(prefix,parts,fg.size,slot(334,y,*fg.size)))
     pages.append(button('Return',2,2,26,26,True))
-    ui('WindowItem',pages)
+    ui('WindowTowerTool',pages)
 
 
 def build():

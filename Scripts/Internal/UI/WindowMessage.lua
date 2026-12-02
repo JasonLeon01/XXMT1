@@ -17,7 +17,7 @@ function View:init(instance)
         Choice = assert(self.instance:requireControl("Choice")),
         ChoiceContinue = assert(self.instance:requireControl("ChoiceContinue")),
         ChoiceCursor = assert(self.instance:requireControl("ChoiceCursor")),
-        ChoiceFrame = assert(self.instance:requireControl("ChoiceFrame")),
+        ChoiceFloor = assert(self.instance:requireControl("ChoiceFloor")),
         ChoiceLine1 = assert(self.instance:requireControl("ChoiceLine1")),
         ChoiceLine2 = assert(self.instance:requireControl("ChoiceLine2")),
         ChoiceLine3 = assert(self.instance:requireControl("ChoiceLine3")),
@@ -38,7 +38,7 @@ function View:init(instance)
         ContinueText = assert(self.instance:requireControl("ContinueText")),
         Root = assert(self.instance:requireControl("Root")),
         Speech = assert(self.instance:requireControl("Speech")),
-        SpeechFrame = assert(self.instance:requireControl("SpeechFrame")),
+        SpeechFloor = assert(self.instance:requireControl("SpeechFloor")),
         SpeechLine1 = assert(self.instance:requireControl("SpeechLine1")),
         SpeechLine2 = assert(self.instance:requireControl("SpeechLine2")),
         SpeechLine3 = assert(self.instance:requireControl("SpeechLine3")),
@@ -46,7 +46,8 @@ function View:init(instance)
         SpeechName = assert(self.instance:requireControl("SpeechName")),
         SpeechOutline = assert(self.instance:requireControl("SpeechOutline")),
         SpeechPortrait = assert(self.instance:requireControl("SpeechPortrait")),
-        SpeechPortraitMount = assert(self.instance:requireControl("SpeechPortraitMount"))
+        SpeechPortraitMount = assert(self.instance:requireControl("SpeechPortraitMount")),
+        WindowFrame = assert(self.instance:requireControl("WindowFrame"))
     }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowMessage
     self.controls = controls

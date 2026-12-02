@@ -5,7 +5,8 @@ local function binding(method)
 end
 
 return {
-    [sf.Keyboard.Key.L] = binding(SceneMap.openMenu),
+    [sf.Keyboard.Key.L] = binding(SceneMap.openTowerCommands),
+    [sf.Keyboard.Key.I] = binding(SceneMap.openItemUI),
     [sf.Keyboard.Key.Escape] = binding(SceneMap.openMenu),
     [sf.Keyboard.Key.D] = binding(SceneMap.showEnemyBook),
     [sf.Keyboard.Key.F] = binding(SceneMap.showFloorTeleporter),

@@ -12,10 +12,9 @@ function View:init(instance)
     local controls = {
         Advance = assert(self.instance:requireControl("Advance")),
         ItemName = assert(self.instance:requireControl("ItemName")),
-        PickedText1611Ink_c09af6a3 = assert(self.instance:requireControl("PickedText1611Ink_c09af6a3")),
-        PickedText1611Text = assert(self.instance:requireControl("PickedText1611Text")),
-        PickupPanel = assert(self.instance:requireControl("PickupPanel")),
-        Return = assert(self.instance:requireControl("Return")),
+        Obtained = assert(self.instance:requireControl("Obtained")),
+        PickupFloor = assert(self.instance:requireControl("PickupFloor")),
+        PickupOutline = assert(self.instance:requireControl("PickupOutline")),
         Root = assert(self.instance:requireControl("Root"))
     }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowPickup

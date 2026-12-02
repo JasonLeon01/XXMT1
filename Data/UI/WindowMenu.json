@@ -1,918 +1,70 @@
 {
   "type": "uiAsset",
   "designSize": {
-    "width": 570,
-    "height": 410
+    "width": 154,
+    "height": 160
   },
   "palette": {
     "exposed": true,
-    "displayName": "WindowMenu",
+    "displayName": "Window Menu",
     "category": "Windows"
   },
+  "animations": [
+    {
+      "name": "FadeIn",
+      "target": null,
+      "duration": 0.2,
+      "pivot": [0.5, 0.5],
+      "tracks": {
+        "translation": [
+          { "time": 0.0, "value": [-154.0, 0.0] },
+          { "time": 0.2, "value": [0.0, 0.0] }
+        ],
+        "colour": [
+          { "time": 0.0, "value": [255, 255, 255, 0] },
+          { "time": 0.2, "value": [255, 255, 255, 255] }
+        ]
+      }
+    },
+    {
+      "name": "FadeOut",
+      "target": null,
+      "duration": 0.2,
+      "pivot": [0.5, 0.5],
+      "tracks": {
+        "translation": [
+          { "time": 0.0, "value": [0.0, 0.0] },
+          { "time": 0.2, "value": [-154.0, 0.0] }
+        ],
+        "colour": [
+          { "time": 0.0, "value": [255, 255, 255, 255] },
+          { "time": 0.2, "value": [255, 255, 255, 0] }
+        ]
+      }
+    }
+  ],
   "root": {
     "name": "Root",
     "controlId": "Engine.Canvas",
     "properties": {
       "size": [
-        570,
-        410
+        154,
+        160
       ]
     },
     "editor": {},
     "children": [
       {
-        "name": "CommandPanel",
-        "controlId": "Engine.Canvas",
+        "name": "WindowFrame",
+        "controlId": "Engine.Window",
         "properties": {
           "size": [
-            353,
-            353
-          ]
+            154,
+            160
+          ],
+          "windowSkin": "",
+          "repeated": false
         },
-        "editor": {},
-        "children": [
-          {
-            "name": "CommandBackdrop",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/CommandBackdrop.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 353,
-                "bottom": 353
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "MenuText21Ink_285bbedd",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/MenuText21.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 78,
-                "top": 64,
-                "right": 182,
-                "bottom": 191
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "MenuText21Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 72,
-              "colour": [
-                77,
-                77,
-                77,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 78,
-                "top": 64,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "MenuText1661Ink_ac100bbb",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/MenuText1661.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 4,
-                "top": 3,
-                "right": 63,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "MenuText1661Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 4,
-                "top": 3,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "MenuText1662Ink_e449c1ea",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/MenuText1662.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 192,
-                "top": 3,
-                "right": 63,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "MenuText1662Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 192,
-                "top": 3,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "MenuText1663Ink_d428cc7f",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/MenuText1663.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 2,
-                "top": 34,
-                "right": 146,
-                "bottom": 270
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "MenuText1663Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 2,
-                "top": 34,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "MenuText1664Ink_8134d1d9",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/MenuText1664.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 192,
-                "top": 84,
-                "right": 118,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "MenuText1664Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 192,
-                "top": 84,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "MenuText1666Ink_d6a28ae6",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/MenuText1666.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 191,
-                "top": 134,
-                "right": 104,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "MenuText1666Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 191,
-                "top": 134,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "MenuText1668Ink_78c9bb65",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/MenuText1668.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 191,
-                "top": 184,
-                "right": 120,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "MenuText1668Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 191,
-                "top": 184,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "MenuText1670Ink_30597a4e",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/MenuText1670.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 192,
-                "top": 34,
-                "right": 102,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "MenuText1670Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 192,
-                "top": 34,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "Music",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 141,
-                "right": 176,
-                "bottom": 30
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "Restart",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 177,
-                "right": 176,
-                "bottom": 30
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "Save",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 210,
-                "right": 176,
-                "bottom": 30
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "Load",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 244,
-                "right": 176,
-                "bottom": 30
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "Fly",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 187,
-                "top": 24,
-                "right": 163,
-                "bottom": 40
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "Book",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 187,
-                "top": 76,
-                "right": 163,
-                "bottom": 38
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "Door",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 187,
-                "top": 126,
-                "right": 163,
-                "bottom": 38
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "Sword",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 187,
-                "top": 175,
-                "right": 163,
-                "bottom": 38
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          }
-        ],
         "slot": {
           "anchors": {
             "min": [
@@ -920,15 +72,15 @@
               0
             ],
             "max": [
-              0,
-              0
+              1,
+              1
             ]
           },
           "offsets": {
-            "left": 192,
-            "top": 32,
-            "right": 353,
-            "bottom": 353
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
           },
           "alignment": [
             0,
@@ -936,16 +88,19 @@
           ],
           "autoSize": false,
           "zOrder": 0
-        }
-      },
-      {
-        "name": "Cursor",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/ChoiceArrow.png"
         },
         "editor": {},
-        "children": [],
+        "children": []
+      },
+      {
+        "name": "Content",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            122,
+            128
+          ]
+        },
         "slot": {
           "anchors": {
             "min": [
@@ -953,13 +108,13 @@
               0
             ],
             "max": [
-              0,
-              0
+              1,
+              1
             ]
           },
           "offsets": {
-            "left": 0,
-            "top": 0,
+            "left": 16,
+            "top": 16,
             "right": 16,
             "bottom": 16
           },
@@ -968,28 +123,20 @@
             0
           ],
           "autoSize": false,
-          "zOrder": 8
-        }
-      },
-      {
-        "name": "RestartPanel",
-        "controlId": "Engine.Canvas",
-        "properties": {
-          "size": [
-            259,
-            133
-          ]
+          "zOrder": 1
         },
         "editor": {},
         "children": [
           {
-            "name": "RestartBackdrop",
-            "controlId": "Engine.Image",
+            "name": "MenuScrollBox",
+            "controlId": "Engine.ScrollBox",
             "properties": {
-              "texture": "/Game/Assets/System/Flash/RestartBackdrop.png"
+              "size": [
+                122,
+                128
+              ],
+              "windowSkin": ""
             },
-            "editor": {},
-            "children": [],
             "slot": {
               "anchors": {
                 "min": [
@@ -997,86 +144,13 @@
                   0
                 ],
                 "max": [
-                  0,
-                  0
+                  1,
+                  1
                 ]
               },
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 259,
-                "bottom": 131
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RestartText1591Ink_7afe02fe",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/RestartText1591.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 53,
-                "top": 16,
-                "right": 155,
-                "bottom": 95
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "RestartText1591Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 16,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 53,
-                "top": 16,
                 "right": 0,
                 "bottom": 0
               },
@@ -1084,143 +158,99 @@
                 0,
                 0
               ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "RestartYes",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
+              "autoSize": false,
+              "zOrder": 0
             },
             "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
+            "children": [
+              {
+                "name": "MenuList",
+                "controlId": "Engine.ListView",
+                "properties": {
+                  "size": [
+                    122,
+                    128
+                  ],
+                  "defaultItemHeight": 32,
+                  "fixItemHeight": true,
+                  "columns": 1
+                },
+                "slot": {},
+                "editor": {},
+                "children": [
+                  {
+                    "name": "MenuItem1",
+                    "controlId": "Project:Parts/Shared/CommandRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "MenuItem2",
+                    "controlId": "Project:Parts/Shared/CommandRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "MenuItem3",
+                    "controlId": "Project:Parts/Shared/CommandRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "MenuItem4",
+                    "controlId": "Project:Parts/Shared/CommandRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  }
                 ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 54,
-                "right": 259,
-                "bottom": 33
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "RestartNo",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 87,
-                "right": 259,
-                "bottom": 35
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "RestartArrow",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/ChoiceArrow.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 87,
-                "top": 58,
-                "right": 14,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 7
-            }
-          }
-        ],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
+              }
             ]
           },
-          "offsets": {
-            "left": 237,
-            "top": 63,
-            "right": 259,
-            "bottom": 133
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 0
-        }
+          {
+            "name": "WindowPauseMark",
+            "controlId": "Project:Parts/Shared/WindowPauseMark",
+            "properties": {},
+            "slot": {
+              "anchors": {
+                "min": [
+                  0.5,
+                  1
+                ],
+                "max": [
+                  0.5,
+                  1
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 4,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0.5,
+                1
+              ],
+              "autoSize": false,
+              "zOrder": 100
+            },
+            "editor": {},
+            "children": []
+          }
+        ]
       },
       {
-        "name": "Return",
-        "controlId": "Engine.Button",
-        "properties": {
-          "texture": "/Game/Assets/System/ReturnButton.png"
-        },
-        "editor": {},
-        "children": [],
+        "name": "WindowChrome",
+        "controlId": "Project:Parts/Shared/WindowChrome",
+        "properties": {},
         "slot": {
           "anchors": {
             "min": [
@@ -1228,23 +258,25 @@
               0
             ],
             "max": [
-              0,
-              0
+              1,
+              1
             ]
           },
           "offsets": {
-            "left": 2,
-            "top": 2,
-            "right": 26,
-            "bottom": 26
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
           },
           "alignment": [
             0,
             0
           ],
           "autoSize": false,
-          "zOrder": 10
-        }
+          "zOrder": 100
+        },
+        "editor": {},
+        "children": []
       }
     ]
   }

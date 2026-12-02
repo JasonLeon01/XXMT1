@@ -87,7 +87,6 @@
 ---@field StoryBackground             Engine.Image
 ---@field StoryBody                   Engine.Canvas
 ---@field StoryPrompt                 Engine.Canvas
----@field StoryReturn                 Engine.Button
 ---@field StoryText135Ink_4148bced    Engine.Image
 ---@field StoryText135Text            Engine.PlainText
 ---@field StoryText154Ink_6280b7da    Engine.Image

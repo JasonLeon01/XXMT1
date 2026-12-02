@@ -1,44 +1,170 @@
 {
   "type": "uiAsset",
   "designSize": {
-    "width": 570,
-    "height": 410
+    "width": 256,
+    "height": 256
   },
   "palette": {
     "exposed": true,
-    "displayName": "WindowItem",
+    "displayName": "Window Item",
     "category": "Windows"
   },
+  "animations": [
+    {
+      "name": "FadeIn",
+      "target": null,
+      "duration": 0.2,
+      "pivot": [0.5, 0.5],
+      "tracks": {
+        "scale": [
+          { "time": 0.0, "value": [0.5, 0.5] },
+          { "time": 0.2, "value": [1.0, 1.0] }
+        ],
+        "colour": [
+          { "time": 0.0, "value": [255, 255, 255, 0] },
+          { "time": 0.2, "value": [255, 255, 255, 255] }
+        ]
+      }
+    },
+    {
+      "name": "FadeOut",
+      "target": null,
+      "duration": 0.2,
+      "pivot": [0.5, 0.5],
+      "tracks": {
+        "colour": [
+          { "time": 0.0, "value": [255, 255, 255, 255] },
+          { "time": 0.2, "value": [255, 255, 255, 0] }
+        ]
+      }
+    },
+    {
+      "name": "FadeIn_Menu",
+      "target": null,
+      "duration": 0.2,
+      "pivot": [0.5, 0.5],
+      "tracks": {
+        "translation": [
+          { "time": 0.0, "value": [-256.0, 0.0] },
+          { "time": 0.2, "value": [0.0, 0.0] }
+        ],
+        "colour": [
+          { "time": 0.0, "value": [255, 255, 255, 0] },
+          { "time": 0.2, "value": [255, 255, 255, 255] }
+        ]
+      }
+    },
+    {
+      "name": "FadeOut_Menu",
+      "target": null,
+      "duration": 0.2,
+      "pivot": [0.5, 0.5],
+      "tracks": {
+        "translation": [
+          { "time": 0.0, "value": [0.0, 0.0] },
+          { "time": 0.2, "value": [-256.0, 0.0] }
+        ],
+        "colour": [
+          { "time": 0.0, "value": [255, 255, 255, 255] },
+          { "time": 0.2, "value": [255, 255, 255, 0] }
+        ]
+      }
+    }
+  ],
   "root": {
     "name": "Root",
     "controlId": "Engine.Canvas",
     "properties": {
       "size": [
-        570,
-        410
+        256,
+        256
       ]
     },
     "editor": {},
     "children": [
       {
-        "name": "Door",
+        "name": "WindowFrame",
+        "controlId": "Engine.Window",
+        "properties": {
+          "size": [
+            256,
+            256
+          ],
+          "windowSkin": "",
+          "repeated": false
+        },
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              1,
+              1
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        },
+        "editor": {},
+        "children": []
+      },
+      {
+        "name": "Content",
         "controlId": "Engine.Canvas",
         "properties": {
           "size": [
-            195,
-            99
+            224,
+            224
           ]
+        },
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              1,
+              1
+            ]
+          },
+          "offsets": {
+            "left": 16,
+            "top": 16,
+            "right": 16,
+            "bottom": 16
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
         },
         "editor": {},
         "children": [
           {
-            "name": "DoorBackground",
-            "controlId": "Engine.Image",
+            "name": "ItemScrollBox",
+            "controlId": "Engine.ScrollBox",
             "properties": {
-              "texture": "/Game/Assets/System/Flash/DoorBackground.png"
+              "size": [
+                224,
+                160
+              ],
+              "windowSkin": ""
             },
-            "editor": {},
-            "children": [],
             "slot": {
               "anchors": {
                 "min": [
@@ -53,8 +179,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 195,
-                "bottom": 99
+                "right": 224,
+                "bottom": 160
               },
               "alignment": [
                 0,
@@ -62,451 +188,275 @@
               ],
               "autoSize": false,
               "zOrder": 0
-            }
-          },
-          {
-            "name": "DoorText1639Ink_510e1550",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/DoorText1639.png"
             },
             "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
+            "children": [
+              {
+                "name": "ItemList",
+                "controlId": "Engine.ListView",
+                "properties": {
+                  "size": [
+                    224,
+                    160
+                  ],
+                  "defaultItemHeight": 32,
+                  "fixItemHeight": true,
+                  "columns": 6
+                },
+                "slot": {},
+                "editor": {},
+                "children": [
+                  {
+                    "name": "ItemPlaceholder1",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder2",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder3",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder4",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder5",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder6",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder7",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder8",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder9",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder10",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder11",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder12",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder13",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder14",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder15",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder16",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder17",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder18",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder19",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder20",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder21",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder22",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder23",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder24",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder25",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder26",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder27",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder28",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder29",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  },
+                  {
+                    "name": "ItemPlaceholder30",
+                    "controlId": "Project:Parts/WindowItem/ItemRow",
+                    "properties": {},
+                    "slot": {},
+                    "editor": {},
+                    "children": []
+                  }
                 ]
-              },
-              "offsets": {
-                "left": 73,
-                "top": 9,
-                "right": 75,
-                "bottom": 20
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "DoorText1639Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 20,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 73,
-                "top": 9,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "DoorText1641Ink_e667c1e4",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/DoorText1641.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 93,
-                "top": 44,
-                "right": 29,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "DoorText1641Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 93,
-                "top": 44,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "DoorText1642Ink_871559d1",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/DoorText1642.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 69,
-                "top": 75,
-                "right": 67,
-                "bottom": 17
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "DoorText1642Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 18,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 69,
-                "top": 75,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "DoorText250Ink_ee3acd89",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/DoorText250.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 131,
-                "top": 45,
-                "right": 55,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "DoorText250Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 18,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 131,
-                "top": 45,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "DoorCount",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 19,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 153,
-                "top": 6,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "DoorUse",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 38,
-                "top": 28,
-                "right": 140,
-                "bottom": 35
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "DoorQuit",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 30,
-                "top": 65,
-                "right": 151,
-                "bottom": 31
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          }
-        ],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
+              }
             ]
           },
-          "offsets": {
-            "left": 334,
-            "top": 270,
-            "right": 195,
-            "bottom": 99
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 0
-        }
-      },
-      {
-        "name": "Sword",
-        "controlId": "Engine.Canvas",
-        "properties": {
-          "size": [
-            195,
-            99
-          ]
-        },
-        "editor": {},
-        "children": [
           {
-            "name": "SwordBackground",
-            "controlId": "Engine.Image",
+            "name": "ItemName",
+            "controlId": "Engine.PlainText",
             "properties": {
-              "texture": "/Game/Assets/System/Flash/SwordBackground.png"
+              "characterSize": 20,
+              "text": ""
             },
-            "editor": {},
-            "children": [],
             "slot": {
               "anchors": {
                 "min": [
@@ -520,80 +470,7 @@
               },
               "offsets": {
                 "left": 0,
-                "top": 0,
-                "right": 195,
-                "bottom": 99
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "SwordText1650Ink_6b346f52",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/SwordText1650.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 53,
-                "top": 9,
-                "right": 95,
-                "bottom": 19
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "SwordText1650Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 20,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 53,
-                "top": 9,
+                "top": 168,
                 "right": 0,
                 "bottom": 0
               },
@@ -602,57 +479,22 @@
                 0
               ],
               "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "SwordText1641Ink_e667c1e4",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/SwordText1641.png"
+              "zOrder": 1
             },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 93,
-                "top": 44,
-                "right": 29,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
+            "editor": {
+              "previewText": "Item Name"
+            },
+            "children": []
           },
           {
-            "name": "SwordText1641Text",
-            "controlId": "Engine.PlainText",
+            "name": "DescriptionArea",
+            "controlId": "Engine.Canvas",
             "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
+              "size": [
+                224,
+                32
               ]
             },
-            "editor": {},
-            "children": [],
             "slot": {
               "anchors": {
                 "min": [
@@ -660,310 +502,100 @@
                   0
                 ],
                 "max": [
-                  0,
+                  1,
                   0
                 ]
               },
               "offsets": {
-                "left": 93,
-                "top": 44,
+                "left": 0,
+                "top": 192,
                 "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "SwordText250Ink_ee3acd89",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/SwordText250.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 131,
-                "top": 45,
-                "right": 55,
-                "bottom": 14
+                "bottom": 32
               },
               "alignment": [
                 0,
                 0
               ],
               "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "SwordText250Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 18,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
+              "zOrder": 2
             },
             "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 131,
-                "top": 45,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "SwordText1653Ink_8f1327d2",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/SwordText1653.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 69,
-                "top": 75,
-                "right": 73,
-                "bottom": 18
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 3
-            }
-          },
-          {
-            "name": "SwordText1653Text",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 18,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 69,
-                "top": 75,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "SwordCount",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 19,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 153,
-                "top": 6,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 4
-            }
-          },
-          {
-            "name": "SwordUse",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 38,
-                "top": 28,
-                "right": 140,
-                "bottom": 35
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          },
-          {
-            "name": "SwordQuit",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 30,
-                "top": 65,
-                "right": 151,
-                "bottom": 31
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          }
-        ],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
+            "children": [
+              {
+                "name": "Description",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "characterSize": 14,
+                  "text": ""
+                },
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 0
+                },
+                "editor": {
+                  "previewText": "Item description"
+                },
+                "children": []
+              }
             ]
           },
-          "offsets": {
-            "left": 334,
-            "top": 173,
-            "right": 195,
-            "bottom": 99
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 0
-        }
+          {
+            "name": "WindowPauseMark",
+            "controlId": "Project:Parts/Shared/WindowPauseMark",
+            "properties": {},
+            "slot": {
+              "anchors": {
+                "min": [
+                  0.5,
+                  1
+                ],
+                "max": [
+                  0.5,
+                  1
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 4,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0.5,
+                1
+              ],
+              "autoSize": false,
+              "zOrder": 100
+            },
+            "editor": {},
+            "children": []
+          }
+        ]
       },
       {
-        "name": "Return",
-        "controlId": "Engine.Button",
-        "properties": {
-          "texture": "/Game/Assets/System/ReturnButton.png"
-        },
-        "editor": {},
-        "children": [],
+        "name": "WindowChrome",
+        "controlId": "Project:Parts/Shared/WindowChrome",
+        "properties": {},
         "slot": {
           "anchors": {
             "min": [
@@ -971,23 +603,25 @@
               0
             ],
             "max": [
-              0,
-              0
+              1,
+              1
             ]
           },
           "offsets": {
-            "left": 2,
-            "top": 2,
-            "right": 26,
-            "bottom": 26
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
           },
           "alignment": [
             0,
             0
           ],
           "autoSize": false,
-          "zOrder": 10
-        }
+          "zOrder": 100
+        },
+        "editor": {},
+        "children": []
       }
     ]
   }

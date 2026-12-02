@@ -82,6 +82,7 @@ function Scene:onCreate()
             end
         end,
         {
+            commands = bindSceneShortcut(sceneRef, Scene.openTowerCommands),
             enemyBook = bindSceneShortcut(sceneRef, Scene.showEnemyBook),
             floorTeleporter = bindSceneShortcut(sceneRef, Scene.showFloorTeleporter),
             shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords)
@@ -512,17 +513,21 @@ function Scene:openLoadUI()
     return self._windows:openLoadUI()
 end
 
+function Scene:openTowerCommands()
+    return self._windows:openTowerCommands()
+end
+
 function Scene:openTowerItem(kind)
     local TowerTools = require("Source.Gameplay.TowerTools")
 
     if TowerTools.Target(self, kind) == nil then
         return false
     end
-    return self._windows:openItemUI(kind)
+    return self._windows:openTowerTool(kind)
 end
 
 function Scene:openItemUI()
-    return self:openTowerItem("Door")
+    return self._windows:openItemUI()
 end
 
 function Scene:toggleTowerMusic()
@@ -542,7 +547,7 @@ function Scene:toggleTowerMusic()
 end
 
 function Scene:showRestart()
-    return self._windows:openMenu(true)
+    return self._windows:openTowerCommands(true)
 end
 
 function Scene:openEquipUI()

@@ -9,13 +9,12 @@ Controller.windowOptions = { hidden = true, focusable = true, position = sf.Vect
 
 function Controller:bind()
     FlashUI.Bind(self, "Advance", self.close)
-    FlashUI.Bind(self, "Return", self.close)
 end
 
 function Controller:open(itemName, onDone)
     self._done = onDone
     self._armed = false
-    FlashUI.RefreshText(self)
+    self:setText("Obtained", Locale.GetContent("FLASH_TEXT_1611"))
     self:setText("ItemName", Locale.ApplyStringLocaleFormat(itemName))
     self.view:reflow()
     FlashUI.Show(self.host, true)

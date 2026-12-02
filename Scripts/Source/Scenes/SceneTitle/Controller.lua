@@ -43,7 +43,7 @@ function Controller:bind()
                     end
                 end))
         end
-        if page ~= "Home" then
+        if page ~= "Home" and page ~= "Story" then
             FlashUI.Bind(self, page .. "Return", self.back)
         end
     end
@@ -132,14 +132,18 @@ end
 
 function Controller:updatePointer(deltaTime)
     self._pointer:update(
-        deltaTime,
-        self.page == "Home" or self.page == "Guide"
-            or self.page == "GuideEnd" or self.page == "Bestiary"
+        deltaTime, self.page == "Home" or self.page == "Guide" or self.page == "GuideEnd" or self.page == "Bestiary"
     )
 end
 
 function Controller:handleInput()
     if self._entering or self._tellingStory or pages[self.page] == nil then
+        return
+    end
+    if self.page == "Story" then
+        if FlashUI.Confirm() then
+            self:choose("Continue")
+        end
         return
     end
     if FlashUI.Cancel() then
