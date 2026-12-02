@@ -3,6 +3,7 @@ local Logging = require("Global.Utils.Logging")
 local Locale = require("Source.Locale.Core")
 
 local MainConfig = {}
+local EASTER_EGG_LANGUAGE = "zh_ZHIE"
 local DEFAULT_DISPLAY_SCALE = 0.0
 local INVALID_DISPLAY_SCALE_FALLBACK = 1.0
 local INVALID_MAXIMUM_RENDER_SCALE_FALLBACK = 2.0
@@ -16,7 +17,7 @@ local DEFAULT_MAIN_ITEMS = {
     { "voicevolume", "100.00" }
 }
 
-MainConfig.SupportedLanguages = { Locale.DEFAULT_LANGUAGE }
+MainConfig.SupportedLanguages = { Locale.DEFAULT_LANGUAGE, EASTER_EGG_LANGUAGE }
 
 local function isSupportedLanguage(language)
     return table.contains(MainConfig.SupportedLanguages, language)
@@ -24,7 +25,7 @@ end
 
 local function getInitialLanguage()
     local language = Locale.ResolveLanguage(locale.getdefaultlocale())
-    if isSupportedLanguage(language) then
+    if language ~= EASTER_EGG_LANGUAGE and isSupportedLanguage(language) then
         return language
     end
     return Locale.DEFAULT_LANGUAGE

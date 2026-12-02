@@ -533,4 +533,5 @@ return {
     ["voiceon"] = "语音",
     ["voicevolume"] = "语音音量",
     ["zh_CN"] = "简体中文",
+    ["zh_ZHIE"] = "臸娥语",
 }
