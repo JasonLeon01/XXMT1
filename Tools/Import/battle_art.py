@@ -159,9 +159,9 @@ def import_panel(export, blank, symbols):
         label(key, x, max(0, y - 4), 30 if key == "BATTLE_VICTORY" else 15)
     for filename in obsolete:
         (ART / filename).unlink()
-    # The titles share a baseline below Return and use the centres of their 32 px portraits.
-    label("MonsterName", 49, 18, 15, 0.5)
-    label("HeroName", 337, 18, 15, 0.5)
+    # Center both names above their 32 px portraits on the same baseline.
+    label("MonsterName", 49, 16, 15, 0.5)
+    label("HeroName", 337, 16, 15, 0.5)
     for i, field in enumerate(("HP", "ATK", "DEF", "MISS")):
         label("Monster" + field, 125, 38 + 24 * i, 15)
         label("Hero" + field, 260, 38 + 24 * i, 15, 1)
