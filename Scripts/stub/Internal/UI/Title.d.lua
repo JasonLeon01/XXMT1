@@ -59,6 +59,8 @@
 ---@field Help                        Engine.Button
 ---@field HelpSurface                 Engine.Image
 ---@field Home                        Engine.Canvas
+---@field HomeLoadInk_Brush           Engine.PlainText
+---@field HomeLoadText                Engine.PlainText
 ---@field HomeText21Ink_285bbedd      Engine.Image
 ---@field HomeText21Text              Engine.PlainText
 ---@field HomeText23Ink_78fed810      Engine.Image
@@ -71,6 +73,8 @@
 ---@field HomeText37Text              Engine.PlainText
 ---@field HomeText42Ink_1bf6e2eb      Engine.Image
 ---@field HomeText42Text              Engine.PlainText
+---@field Load                        Engine.Button
+---@field LoadSurface                 Engine.Image
 ---@field Logo                        Engine.Canvas
 ---@field Monsters                    Engine.Button
 ---@field MonstersSurface             Engine.Image

@@ -57,6 +57,7 @@ function Scene:onCreate()
                 self:_onSaveLoadLoaded(inst, cue)
             end
         )
+        window:setZOrder(1)
         window:mount(assert(self:getUIManager()))
         Logging.info("Save window construction: %.2f ms", constructionClock:getElapsedTime():asMicroseconds() / 1000)
         return window
@@ -89,8 +90,12 @@ function Scene:startGame()
 end
 
 function Scene:openLoad()
+    if self._inputSuspended then
+        return
+    end
     AudioManager.playSound(SourceSystem.GetDecisionSE())
     self._inputSuspended = true
+    self._ui:setHomeActive(false)
     self._windowSaveLoad:get():open()
 end
 
@@ -100,6 +105,7 @@ function Scene:_onSaveLoadClose(reason)
         return
     end
     self._inputSuspended = false
+    self._ui:setHomeActive(true)
 end
 
 ---@param inst Source.GameInstance.GameInstance
@@ -154,7 +160,9 @@ function Scene:_cancelMapEntry()
 end
 
 function Scene:onTick(deltaTime)
-    self._ui:updatePointer(deltaTime)
+    if not self._inputSuspended then
+        self._ui:updatePointer(deltaTime)
+    end
 end
 
 function Scene:onInput()

@@ -1,17 +1,27 @@
 local GlobalCore = require("GlobalCore")
+local Locale = require("Source.Locale.Core")
 local Pointer = require("Source.Scenes.SceneTitle.Pointer")
 local FlashUI = require("Source.Windows.FlashUI")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.Title")
 
 local pages = {
-    Home = { "Start", "Help", "Monsters" },
+    Home = { "Start", "Load", "Help", "Monsters" },
     Guide = { "Next", "GuideBack" },
     GuideEnd = { "GuideEndBack" },
     Bestiary = { "BestiaryBack" },
     Story = { "Continue" }
 }
-local titles = { Start = 30, Help = 37, Monsters = 42, Next = 63, GuideBack = 70, GuideEndBack = 70, BestiaryBack = 70 }
+local titles = {
+    Start = "Text30",
+    Load = "Load",
+    Help = "Text37",
+    Monsters = "Text42",
+    Next = "Text63",
+    GuideBack = "Text70",
+    GuideEndBack = "Text70",
+    BestiaryBack = "Text70"
+}
 ---@class Source.Scenes.SceneTitle.Controller
 local Controller = {}
 
@@ -21,8 +31,10 @@ function Controller:bind()
         for index, name in ipairs(choices) do
             local control = self:requireControl(name)
             ---@cast control Engine.Button
-            FlashUI.Bind(self, name, function (owner)
-                if owner.page == page and not owner._entering then
+            FlashUI.Bind(self, name, function (owner, _, event)
+                if owner.page == page and not owner._entering
+                    and (event.button == nil or event.button == sf.Mouse.Button.Left) then
+                    owner.index = index
                     owner:choose(name)
                 end
             end)
@@ -37,7 +49,8 @@ function Controller:bind()
                     end
                 end))
             control:addMouseButtonDownCallback(self:bindCallback(function (owner, _, event)
-                    if owner.page == page and event.button == sf.Mouse.Button.Left then
+                    if owner.page == page and event.button == sf.Mouse.Button.Left
+                        and event.position ~= nil and control:getAbsoluteBounds():contains(event.position) then
                         owner.index = index
                         owner:highlight(true, true)
                     end
@@ -58,7 +71,31 @@ function Controller:bind()
 end
 
 function Controller:refresh()
+    local caption = Locale.GetContent("TITLE_LOAD")
+    ---@cast caption string
+    local lettering = self.ui.controls.HomeLoadInk_Brush
+    local face = assert(assert(lettering:getConfig()).font)
+    local useBrush = true
+    -- The brush face contains only the four menu glyphs. Edited translations
+    -- use the project's full text font when they need other characters.
+    for _, code in utf8.codes(caption) do
+        if not face:hasGlyph(code) then
+            useBrush = false
+            break
+        end
+    end
+    lettering:setVisible(useBrush)
+    self.ui.controls.HomeLoadText:setVisible(not useBrush)
+    self:setText("HomeLoadInk_Brush", caption)
+    self:setText("HomeLoadText", caption)
     FlashUI.RefreshText(self)
+end
+
+function Controller:setHomeActive(active)
+    self.ui.controls.Home:setActive(active)
+    self._pointer:track(nil)
+    self.ui.controls.Pointer:setVisible(false)
+    self:highlight(active)
 end
 
 function Controller:setPage(page)
@@ -76,9 +113,9 @@ end
 
 function Controller:highlight(show, pressed)
     for index, action in ipairs(pages[self.page] or {}) do
-        local number = titles[action]
-        if number ~= nil then
-            local stem = self.page .. "Text" .. number
+        local suffix = titles[action]
+        if suffix ~= nil then
+            local stem = self.page .. suffix
             local ink = stem .. "Ink_"
             local colour = sf.Color.White
             if show and self.index == index then
@@ -98,6 +135,10 @@ function Controller:highlight(show, pressed)
 end
 
 function Controller:choose(action)
+    if action == "Load" then
+        self.model:openLoad()
+        return
+    end
     if self.page ~= "Story" then
         GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/Flash/34.mp3")
     end

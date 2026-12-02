@@ -389,7 +389,7 @@
               },
               "offsets": {
                 "left": 70,
-                "top": 174,
+                "top": 158,
                 "right": 128,
                 "bottom": 32
               },
@@ -422,7 +422,7 @@
               },
               "offsets": {
                 "left": 70,
-                "top": 174,
+                "top": 158,
                 "right": 128,
                 "bottom": 32
               },
@@ -432,6 +432,164 @@
               ],
               "autoSize": false,
               "zOrder": 10
+            }
+          },
+          {
+            "name": "LoadSurface",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/Tilesets/Tower.png",
+              "textureRect": [
+                448,
+                224,
+                32,
+                32
+              ],
+              "drawAs": "Tile"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 174,
+                "top": 206,
+                "right": 128,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Load",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 174,
+                "top": 206,
+                "right": 128,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "HomeLoadInk_Brush",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 27,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "bold": true,
+              "font": "/Game/Assets/Fonts/MaShanZheng-Title.ttf"
+            },
+            "editor": {
+              "previewText": "读取存档"
+            },
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 238,
+                "top": 209,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "HomeLoadText",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 27,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "bold": true
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 238,
+                "top": 209,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
             }
           },
           {
@@ -461,8 +619,8 @@
                 ]
               },
               "offsets": {
-                "left": 223,
-                "top": 238,
+                "left": 278,
+                "top": 254,
                 "right": 128,
                 "bottom": 32
               },
@@ -494,8 +652,8 @@
                 ]
               },
               "offsets": {
-                "left": 223,
-                "top": 238,
+                "left": 278,
+                "top": 254,
                 "right": 128,
                 "bottom": 32
               },
@@ -534,7 +692,7 @@
                 ]
               },
               "offsets": {
-                "left": 383,
+                "left": 382,
                 "top": 302,
                 "right": 128,
                 "bottom": 32
@@ -567,7 +725,7 @@
                 ]
               },
               "offsets": {
-                "left": 383,
+                "left": 382,
                 "top": 302,
                 "right": 128,
                 "bottom": 32
@@ -820,7 +978,7 @@
               },
               "offsets": {
                 "left": 82,
-                "top": 178,
+                "top": 162,
                 "right": 106,
                 "bottom": 24
               },
@@ -860,7 +1018,7 @@
               },
               "offsets": {
                 "left": 82,
-                "top": 178,
+                "top": 162,
                 "right": 0,
                 "bottom": 0
               },
@@ -892,8 +1050,8 @@
                 ]
               },
               "offsets": {
-                "left": 235,
-                "top": 242,
+                "left": 290,
+                "top": 258,
                 "right": 107,
                 "bottom": 25
               },
@@ -932,8 +1090,8 @@
                 ]
               },
               "offsets": {
-                "left": 235,
-                "top": 242,
+                "left": 290,
+                "top": 258,
                 "right": 0,
                 "bottom": 0
               },
@@ -965,7 +1123,7 @@
                 ]
               },
               "offsets": {
-                "left": 395,
+                "left": 394,
                 "top": 306,
                 "right": 109,
                 "bottom": 25
@@ -1005,7 +1163,7 @@
                 ]
               },
               "offsets": {
-                "left": 395,
+                "left": 394,
                 "top": 306,
                 "right": 0,
                 "bottom": 0

@@ -13,6 +13,8 @@ local Controller = {}
 
 function Controller:bind() end
 function Controller:refresh() end
+---@param active boolean
+function Controller:setHomeActive(active) end
 function Controller:beginOpening() end
 function Controller:startStory() end
 ---@param deltaTime number

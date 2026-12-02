@@ -303,6 +303,7 @@ return {
     ["TITLE_CONFIG"] = "设置",
     ["TITLE_CONTINUE"] = "继续游戏",
     ["TITLE_EXIT"] = "退出游戏",
+    ["TITLE_LOAD"] = "读取存档",
     ["TITLE_START"] = "开始游戏",
     ["TOWER_ACCEPT"] = "要!",
     ["TOWER_BRAVE_UPGRADE"] = "增幅器,勇者之证Lv1→Lv2",

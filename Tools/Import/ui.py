@@ -505,9 +505,30 @@ def build_title():
     ]
     animations.append(fade("LiftShade", "Vignette", [(112, 255), (150, 0)]))
     home = []
-    for name, x, y in [("Start", 70, 174), ("Help", 223, 238), ("Monsters", 383, 302)]:
+    # Keep the diagonal arrangement between the logo and the footer. Offsets
+    # of the three original lettering runs are relative to their SWF plates.
+    commands = [("Start", 30, 70, 174), ("Load", None, 0, 0),
+                ("Help", 37, 223, 238), ("Monsters", 42, 383, 302)]
+    for row, (name, symbol, original_x, original_y) in enumerate(commands):
+        x, y = 70 + row * 104, 158 + row * 48
         home.append(tiled_floor(name + "Surface", (128, 32), (x, y)))
         home.append(button(name, x, y, 128, 32))
+        if symbol is None:
+            label = text_node("HomeLoadText", x + 64, y + 3, 27, align=0.5)
+            label["properties"]["bold"] = True
+            lettering = deepcopy(label)
+            lettering["name"] = "HomeLoadInk_Brush"
+            lettering["properties"]["font"] = "/Game/Assets/Fonts/MaShanZheng-Title.ttf"
+            lettering["editor"]["previewText"] = json.loads(
+                (ROOT / "Tools/Locale/ui.json").read_text(encoding="utf-8")
+            )["TITLE_LOAD"]
+            home.extend([lettering, label])
+        else:
+            for label in home_text:
+                if label["name"].startswith(f"HomeText{symbol}"):
+                    offsets = label["slot"]["offsets"]
+                    offsets["left"] += x - original_x
+                    offsets["top"] += y - original_y
     children.append(panel("Home", home + home_text, bounds=slot(0, 0, *SIZE, 2)))
 
     page_buttons = {
