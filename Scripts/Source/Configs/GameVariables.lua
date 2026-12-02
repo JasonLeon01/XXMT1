@@ -2,8 +2,15 @@
 
 return {
     ["Pickaxe"] = 0,
+    ["TowerAppraiserMet"] = 0,
+    ["TowerChamberTrialMet"] = 0,
+    ["TowerGemPickaxes"] = 0,
     ["TowerGoldShopPrice"] = 20,
     ["TowerIntroSeen"] = 0,
+    ["TowerMysticKey"] = 0,
+    ["TowerPrincessMet"] = 0,
+    ["TowerPrincessRewarded"] = 0,
+    ["TowerTenPassageOpen"] = 0,
     ["TowerThiefMet"] = 0,
     ["towerDoorCharges"] = -1,
     ["towerSwordCharges"] = -1,

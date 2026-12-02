@@ -2,7 +2,11 @@
 ---@meta Internal.UI.WindowShop
 
 ---@class Internal.UIBase.GeneratedControls.WindowShop
----@field Root Engine.Canvas
+---@field BuyerFrame  Engine.Window
+---@field BuyerHeader Engine.Canvas
+---@field BuyerName   Engine.PlainText
+---@field BuyerSpeech Engine.PlainText
+---@field Root        Engine.Canvas
 
 ---@class Internal.UIBase.GeneratedAssets.WindowShop
 ---@field DetailAsset Internal.UI.Parts.WindowShop.WindowShopDetail

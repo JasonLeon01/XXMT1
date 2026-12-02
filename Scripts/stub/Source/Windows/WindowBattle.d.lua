@@ -1,17 +1,18 @@
 ---@meta
 
 ---@class Source.Windows.WindowBattle.Controller: Internal.UIBase.UiController
----@field ui          Internal.UI.WindowBattle
----@field host        Source.Windows.WindowBattle
----@field _scene      Source.Scenes.SceneMap.SceneMap
----@field _state      Source.Gameplay.TowerBattle.State?
----@field _enemy      Source.MapActors.Enemy?
----@field _onFinished fun(outcome: string)?
----@field _movement   boolean
----@field _generation integer
----@field _ringSize   number
----@field _targetSize number
----@field _captionArt table<string, { image: Engine.ControlBase, hash: string }>
+---@field ui             Internal.UI.WindowBattle
+---@field host           Source.Windows.WindowBattle
+---@field _scene         Source.Scenes.SceneMap.SceneMap
+---@field _state         Source.Gameplay.TowerBattle.State?
+---@field _enemy         Source.MapActors.Enemy?
+---@field _onFinished    fun(outcome: string)?
+---@field _movement      boolean
+---@field _generation    integer
+---@field _ringSize      number
+---@field _targetSize    number
+---@field _captionArt    table<string, { image: Engine.ControlBase, hash: string }>
+---@field _showingMirror boolean
 local Controller = {}
 
 ---@param scene Source.Scenes.SceneMap.SceneMap

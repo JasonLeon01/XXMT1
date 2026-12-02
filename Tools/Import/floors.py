@@ -1,4 +1,4 @@
-"""Import main-tower maps from FFDec's AS1 and PNG exports (Pillow required).
+"""Import the upper tower and its connected chambers from FFDec AS1/PNG exports.
 
 Usage: python Tools/Import/floors.py PATH_TO_FFDEC_EXPORT
 Map cells are 1-based frame numbers in sprite 875. Each cell occupies 32 px.
@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from PIL import Image
+
 
 ROOT = Path(__file__).resolve().parents[2]
 TOWER = ROOT / "Data/Blueprints/Tower"
@@ -160,7 +161,20 @@ CELL_SYMBOLS = MONSTERS[:47] + (
     699,
 )
 NPC_SPRITES = {128: 849, 129: 854, 130: 859, 131: 864, 132: 869}
-TERRAIN = {89, 91, 94, 95, 96, 97, 126, 136}
+TERRAIN = {89, 90, 91, 93, 94, 95, 96, 97, 126, 136, 137}
+ANIMATED_TERRAIN = {90: "StarField", 91: "Lava"}
+OCTOPUS_BODY = range(114, 122)
+MAIN_FLOORS = tuple(range(21))
+# SWF uses 101–105 for the tower behind the door on 17F and 110 for the
+# separate room entered from 10F. 106–109 only connect to underground maps.
+CHAMBERS = (101, 102, 103, 104, 105, 110)
+FLOORS = MAIN_FLOORS + CHAMBERS
+
+
+def map_key(floor):
+    return f"Magic_{floor - 100:02}" if floor > 100 else f"Main_{floor:02}"
+
+
 ACTOR_NS = "Data.Blueprints.Tower."
 SHOP_EVENTS = {
     (2, 132): "Thief",
@@ -214,16 +228,34 @@ def strip(source, symbol, frames, path):
     for i, frame in enumerate(frames):
         im = sprite(source, symbol, frame)
         if im.size != (32, 32):
-            # Composite cell clip includes margins for combat and hero effects.
-            im = im.crop((14, 13, 46, 45))
-        if symbol == 589 and frame == 1:
-            # FFDec rounds this one antialiased gate pixel differently when
-            # rendering the symbol alone. Use the original stage composite.
-            im.putpixel((2, 20), (102, 102, 102, 255))
+            raise ValueError(f"Expected a 32px map cell in symbol {symbol}, frame {frame}")
         sheet.paste(im, (32 * i, 0))
     dest = CHARACTERS / (path + ".png")
     dest.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(dest)
+
+
+def grate_texture(source):
+    # Shape 589 composites a clipped grate over floor 126. At three boundary
+    # pixels its rasterized contour can include the floor or the gate. A sweep
+    # of all 121 original stage placements gives three distinct column groups;
+    # store those five-frame strips as rows of one door sheet.
+    floor = sprite(source, 560, 1)
+    atlas = Image.new("RGBA", (5 * 32, 3 * 32))
+    for row, sample_x in enumerate((5, 0, 10)):
+        for frame in range(1, 6):
+            image = sprite(source, 589, frame)
+            exposed = None
+            if frame == 1 and 2 <= sample_x <= 9:
+                exposed = (2, 20)
+            elif frame == 2:
+                exposed = (24, 16)
+            elif frame == 3 and sample_x >= 2:
+                exposed = (6, 28)
+            if exposed is not None:
+                image.putpixel(exposed, floor.getpixel(exposed))
+            atlas.paste(image, ((frame - 1) * 32, row * 32))
+    atlas.save(CHARACTERS / "Door53.png")
 
 
 def make_assets(source):
@@ -249,13 +281,21 @@ def make_assets(source):
             for x, symbol in enumerate((rest, first_step, rest, second_step)):
                 hero.paste(sprite(source, symbol, form), (x * 32, y * 32))
         hero.save(CHARACTERS / f"{name}.png")
-    for i, s in enumerate(MONSTERS, 1):
-        strip(source, s, [1, 5] if i != 48 else [1], f"Monsters/{i:02}")
+    for i, symbol in enumerate(MONSTERS[:47], 1):
+        strip(source, symbol, [1, 5], f"Monsters/{i:02}")
+    # The mirror is the idle hero over a separate floor. Sprite 363 is
+    # placed at (-16,-16) in cell 48; its inner body is at (+16,+16).
+    strip(source, 169, [1], "Monsters/48")
     for tile, s in NPC_SPRITES.items():
         strip(source, s, [1, 5], f"NPC{tile}")
-    for tile, s in enumerate((568, 575, 582, 589), 50):
+    for tile, s in enumerate((568, 575, 582), 50):
         strip(source, s, [1, 2, 3, 4, 5], f"Door{tile}")
-    strip(source, 696, [1, 5], "Lava")
+    grate_texture(source)
+    strip(source, 596, [1, 2, 3, 4, 5, 6], "Door54")
+    for tile, name in ANIMATED_TERRAIN.items():
+        strip(source, CELL_SYMBOLS[tile - 1], [1, 5], name)
+    for tile in OCTOPUS_BODY:
+        strip(source, CELL_SYMBOLS[tile - 1], [1, 5], f"OctopusBody{tile}")
     Image.new("RGBA", (32, 32)).save(CHARACTERS / "Trigger.png")
 
 
@@ -307,10 +347,18 @@ def shop_graph(event):
 
 
 def make_blueprints(all_tiles):
+    import upper_events
+    import upper_portals
+
     blueprint(
         "BP_Hero",
         "Source.MapActors.Player",
-        {"texturePath": "/Game/Assets/Characters/Tower/Hero.png", "direction": 3, "speed": 160, "ID": "Bravor"},
+        {
+            "texturePath": "/Game/Assets/Characters/Tower/Hero.png",
+            "direction": 3,
+            "speed": 160,
+            "ID": "Bravor",
+        },
     )
     for tile in range(1, 49):
         blueprint(
@@ -337,6 +385,11 @@ def make_blueprints(all_tiles):
                 "scriptMixin": True,
             },
         )
+    blueprint(
+        "Doors/BP_Door54",
+        "Source.MapActors.TowerCrystalDoor",
+        {**artwork("Door54"), "openInterval": 1 / 26, "gateSE": "/Game/Assets/Sounds/Flash/564.mp3"},
+    )
     for tile, step in ((124, 1), (125, -1)):
         blueprint(
             f"BP_Stair{tile}",
@@ -396,51 +449,82 @@ def make_blueprints(all_tiles):
             "collisionEnabled": True,
         },
     )
-    blueprint(
-        "BP_Lava",
-        "Source.MapActors.ConditionalActor.ConditionalActor",
-        {**artwork("Lava"), "animatable": True, "switchInterval": 4 / 26},
-    )
+    for name in ANIMATED_TERRAIN.values():
+        blueprint(
+            f"BP_{name}",
+            "Source.MapActors.ConditionalActor.ConditionalActor",
+            {**artwork(name), "animatable": True, "switchInterval": 4 / 26},
+        )
+    for tile in OCTOPUS_BODY:
+        # A tentacle is a blocking figure without a battle event. Removing
+        # its actor on the main monster's death exposes the normal stone floor.
+        blueprint(
+            f"Monsters/BP_OctopusBody{tile}",
+            "Source.MapActors.ConditionalActor.ConditionalActor",
+            {
+                **artwork(f"OctopusBody{tile}"),
+                "collisionEnabled": True,
+                "animatable": True,
+                "switchInterval": 4 / 26,
+            },
+        )
+    upper_events.make_blueprints(blueprint, artwork, cell_attrs)
+    upper_portals.add_portal_blueprints(blueprint, cell_attrs)
 
 
 def write_map(floor, cells):
-    key = f"Main_{floor:02}"
+    import upper_events
+    import upper_portals
+
+    key = map_key(floor)
     ground = [[126 for _ in range(11)] for _ in range(11)]
     empty = [[None] * 11 for _ in range(11)]
     actors = {"floor": [], "default": [], "events": []}
     overrides = {}
 
-    def place(name, x, y, layer="default"):
+    def place(name, x, y, layer="default", *, attrs=None, tag=None):
         shop_names = {
             "NPC.BP_Thief": "{TOWER_THIEF}",
             "NPC.BP_GoldShrine": "{TOWER_TEXT_1414}",
             "NPC.BP_ExpShrine": "{TOWER_TEXT_1428}",
+            "NPC.BP_KeyExchange": "{TOWER_KEY_BUYER}",
         }
-        actors[layer].append(
-            {
-                "bp": ACTOR_NS + name,
-                "tag": shop_names.get(name, f"{key}_{x}_{y}_{name.split('.')[-1]}"),
-                "position": [x, y],
-            }
-        )
+        if tag is None:
+            tag = shop_names.get(name, f"{key}_{x}_{y}_{name.split('.')[-1]}")
+        actors[layer].append({"bp": ACTOR_NS + name, "tag": tag, "position": [x, y]})
+        if attrs:
+            overrides[tag] = attrs
+        return tag
 
     for i, tile in enumerate(cells):
         x, y = i % 11, i // 11
         if tile in TERRAIN:
             ground[y][x] = tile
-            if tile == 91:
-                place("BP_Lava", x, y, "floor")
+            if tile in ANIMATED_TERRAIN:
+                place("BP_" + ANIMATED_TERRAIN[tile], x, y, "floor")
         elif tile <= 48:
             place(f"Monsters.BP_Monster{tile:02}", x, y)
-        elif 50 <= tile <= 53:
-            place(f"Doors.BP_Door{tile}", x, y)
+        elif tile in OCTOPUS_BODY:
+            place(f"Monsters.BP_OctopusBody{tile}", x, y)
+        elif 50 <= tile <= 54:
+            attrs = None
+            if tile == 53 and (x < 2 or x == 10):
+                row = 1 if x < 2 else 2
+                attrs = {"defaultRect": [[0, row * 32, 32, 32]]}
+            place(f"Doors.BP_Door{tile}", x, y, attrs=attrs)
         elif 56 <= tile <= 88:
             place(f"Pickups.BP_Item{tile}", x, y)
         elif tile in (124, 125):
             place(f"BP_Stair{tile}", x, y)
         else:
-            event = ({**SPEAKERS, **SHOP_EVENTS})[(floor, tile)]
-            place("NPC.BP_" + event, x, y)
+            event = {**SPEAKERS, **SHOP_EVENTS}.get((floor, tile))
+            if event:
+                place("NPC.BP_" + event, x, y)
+            else:
+                name = upper_events.npc_at(floor, tile)
+                if not name:
+                    raise ValueError(f"No binding for SWF tile {tile} on {key} at ({x},{y})")
+                place(name, x, y)
     if floor == 0:
         place("NPC.BP_Entrance", 5, 9)
         # When freed on floor 2 the thief digs out two cells in the entrance.
@@ -454,6 +538,8 @@ def write_map(floor, cells):
         thief = next(a for a in actors["default"] if a["bp"].endswith(".BP_Thief"))
         overrides[thief["tag"]] = {"conditionVariable": "Pickaxe", "conditionValue": 0}
         place("NPC.BP_RescueThief", 5, 1, "events")
+    upper_events.extra_actors(floor, place)
+    upper_portals.place_portals(key, cells, ground, place)
     layers = {
         k: {
             "layerName": k,
@@ -475,7 +561,7 @@ def write_map(floor, cells):
             "layers": layers,
             "actors": actors,
             "ambientLight": [255, 255, 255, 255],
-            "bgm": "/Game/Assets/Musics/" + ("Entrance" if floor == 0 else "UpperTower") + ".mp3",
+            "bgm": "/Game/Assets/Musics/" + ("UpperTower" if 1 <= floor <= 19 else "Entrance") + ".mp3",
             "bgmFilter": {},
             "bgs": "",
             "bgsFilter": {},
@@ -497,12 +583,15 @@ def write_map(floor, cells):
 def main(source):
     floors = {}
     source_as = (source / "scripts/frame_183/DoAction.as").read_text()
-    for index, seq in re.findall(r'^flor\[(\d+)\] = "([^"]+)";', source_as, re.M):
-        if int(index) <= 10:
+    for bank, index, seq in re.findall(r'^(flor|ofloor)\[(\d+)\] = "([^"]+)";', source_as, re.M):
+        floor = int(index) + (100 if bank == "ofloor" else 0)
+        if floor in FLOORS:
             cells = [int(n) for n in seq.removesuffix("$").split("$")]
-            assert len(cells) == 121
-            floors[int(index)] = cells
-    assert list(floors) == list(range(11))
+            if len(cells) != 121 or floor in floors:
+                raise ValueError(f"Invalid 11×11 source array for {map_key(floor)}")
+            floors[floor] = cells
+    if set(floors) != set(FLOORS):
+        raise ValueError(f"Missing SWF floors: {set(FLOORS) - set(floors)}")
     make_assets(source)
     make_blueprints({v for cells in floors.values() for v in cells})
     passable = [t == 126 for t in range(144)]
@@ -517,9 +606,9 @@ def main(source):
             "materials": {},
         },
     )
-    for floor, cells in floors.items():
-        write_map(floor, cells)
-    write(ROOT / "Data/Maps/_info.json", {"order": [f"Main_{n:02}" for n in floors]})
+    for floor in FLOORS:
+        write_map(floor, floors[floor])
+    write(ROOT / "Data/Maps/_info.json", {"order": [map_key(floor) for floor in FLOORS]})
 
 
 if __name__ == "__main__":

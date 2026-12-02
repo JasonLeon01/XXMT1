@@ -1,0 +1,16 @@
+{
+  "TOWER_KEY_BUYER": "商人",
+  "TOWER_APPRAISE_KING": "你知道的真少嘛~只要擁有它\n你就可以反彈對手的攻擊\n使它也同時受傷,\n出現機會頗高,要好好活用呢!",
+  "TOWER_SAGE_MAX_OFFER": "很久沒有人能拿到\n賢者之証了,\n這個就當是獎勵吧",
+  "TOWER_CROWN_MAX_OFFER": "100經驗值換增幅器,\n怎樣?",
+  "TOWER_CROWN_DEAL": "成交!",
+  "TOWER_CROWN_THINK": "再想一想",
+  "TOWER_CHAMBER_REFLECTION": "你是......是我?!",
+  "TOWER_CHAMBER_CHALLENGE": "要使用章...必須要有強大的\n精神力...所以你要先\n打敗你自己來釋放精神力!\n來吧!!",
+  "TOWER_CHAMBER_HINT": "這裡是魔塔...除了首五層是\n互相連接外,其餘層數仍要由\n不同的傳送點傳送...",
+  "TOWER_BRAVE_CERTIFIED": "勇者之証",
+  "TOWER_SAGE_CERTIFIED": "賢者之証",
+  "TOWER_CROWN_CERTIFIED": "霸者之証",
+  "TOWER_SAGE_MAX": "增幅器,賢者之証Lv2→Lv3",
+  "TOWER_CROWN_MAX": "增幅器,霸者之証Lv2→Lv3"
+}

@@ -64,7 +64,8 @@ function Window:onTabSelected(index) end
 
 ---@param buyItemIDs table
 ---@param canSell    boolean
-function Window:open(buyItemIDs, canSell) end
+---@param buyback?   Source.Windows.WindowShop.BuybackTerms
+function Window:open(buyItemIDs, canSell, buyback) end
 
 function Window:refreshLocale() end
 

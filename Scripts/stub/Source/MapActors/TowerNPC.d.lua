@@ -6,6 +6,10 @@
 ---@field _nextPage  (fun(result: any))?
 local TowerNPC = {}
 
+---@param operation Engine.AsyncOperation
+---@param nextPage? fun(result: any)
+function TowerNPC:awaitPage(operation, nextPage) end
+
 ---@param delta number
 function TowerNPC:onTick(delta) end
 

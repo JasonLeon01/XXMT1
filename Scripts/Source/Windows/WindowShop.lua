@@ -2,6 +2,7 @@ local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local ShopMode = require("Enums.ShopMode")
 local Data = require("Source.Data")
+local Locale = require("Source.Locale.Core")
 local GameSystem = require("Source.System")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.WindowShop")
@@ -60,22 +61,25 @@ function Controller:isClosed()
     return self._closed
 end
 
-function Controller:open(buyItemIDs, canSell)
+function Controller:open(buyItemIDs, canSell, buyback)
     self._buyItemIDs = Controller.NormalizeBuyItems(buyItemIDs)
-    self._canSell = bool(canSell)
-    self._mode = ShopMode.BUY
+    self._buyback = buyback
+    self._canSell = bool(canSell) and buyback == nil
+    self._mode = buyback == nil and ShopMode.BUY or ShopMode.SELL
+    self.ui.controls.BuyerHeader:setVisible(buyback ~= nil)
+    self:_refreshBuyerHeader()
     self._closed = false
     self.ui.assets["TabsAsset"].controls["Tabs"]:setSelectedIndex(0)
     self:_refreshItems()
     self._itemWindow:resetSelection()
     self:_refreshDetail()
-    if self._canSell then
+    if self._canSell or buyback ~= nil then
         self.host:setPosition(self._topLeft)
         self._tabWindow:setPosition(self._tabTopLeft)
         self._itemWindow:setPosition(self._itemTopLeft)
         self._detailWindow:setPosition(self._detailTopLeft)
-        self._tabWindow:setVisible(true)
-        self._tabWindow:setActive(true)
+        self._tabWindow:setVisible(self._canSell)
+        self._tabWindow:setActive(self._canSell)
     else
         local itemSize = self._itemWindow:getSize()
         local detailSize = self._detailWindow:getSize()
@@ -151,7 +155,7 @@ function Controller:setMode(mode)
     if mode ~= ShopMode.BUY and mode ~= ShopMode.SELL then
         return
     end
-    if not self._canSell and mode == ShopMode.SELL then
+    if self._buyback ~= nil or not self._canSell and mode == ShopMode.SELL then
         return
     end
     if self._mode == mode then
@@ -168,7 +172,22 @@ function Controller:notifyItemIndexMaybeChanged()
     self:_refreshDetail()
 end
 
+function Controller:_refreshBuyerHeader()
+    if self._buyback ~= nil then
+        self:setText("BuyerName", Locale.GetContent(self._buyback.name))
+        self:setText("BuyerSpeech", Locale.GetContent(self._buyback.description))
+    end
+end
+
+function Controller:_sellPrice(itemID)
+    if self._buyback ~= nil then
+        return self._buyback.prices[itemID] or 0
+    end
+    return Controller.GetSellPrice(itemID)
+end
+
 function Controller:refreshLocale()
+    self:_refreshBuyerHeader()
     self._tabWindow:refresh()
     self._detailWindow:refresh()
 end
@@ -214,9 +233,9 @@ function Controller:_refreshItems()
             valueMap[itemID] = self._player:getItemCount(itemID)
         end
     else
-        itemIDs = self:_getSellableItems()
+        itemIDs = self._buyback ~= nil and self._buyItemIDs or self:_getSellableItems()
         for _, itemID in ipairs(itemIDs) do
-            availableMap[itemID] = true
+            availableMap[itemID] = self._player:getItemCount(itemID) > 0
             valueMap[itemID] = self._player:getItemCount(itemID)
         end
     end
@@ -230,7 +249,7 @@ function Controller:_refreshDetail()
         self._detailWindow:setItem(nil, nil)
         return
     end
-    local price = self._mode == ShopMode.BUY and Controller.GetItemPrice(itemID) or Controller.GetSellPrice(itemID)
+    local price = self._mode == ShopMode.BUY and Controller.GetItemPrice(itemID) or self:_sellPrice(itemID)
     self._detailWindow:setItem(Data.GetGeneralItemData(itemID), price)
 end
 
@@ -282,7 +301,7 @@ end
 
 ---@param itemID string
 function Controller:_sellItem(itemID)
-    local price = Controller.GetSellPrice(itemID)
+    local price = self:_sellPrice(itemID)
     if price <= 0 or not self._player:removeItem(itemID, 1) then
         AudioManager.playSound(GameSystem.GetBuzzerSE())
         self:_refreshItems()

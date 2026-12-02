@@ -40,14 +40,7 @@ local function refreshClassAppearance(_old, _new, _change, player)
     if player == nil then
         return
     end
-    local form
-    if player:getAttr("BRAVE") >= 1 then
-        form = "HeroBrave"
-    elseif player:getAttr("INTTER") >= 1 then
-        form = "HeroSage"
-    elseif player:getAttr("KING") >= 1 then
-        form = "HeroKing"
-    end
+    local _, form = player:getStandingForm()
     local texture = player._normalWalkingTexture
     if form then
         texture = assert(GlobalCore.TextureManager.load("/Game/Assets/Characters/Tower/" .. form .. ".png"))
@@ -138,6 +131,15 @@ function Player:consumeMovementSpecialPath()
     local path = {}
     path, self._movementSpecialPath = self._movementSpecialPath, path
     return path
+end
+
+-- SWF sprite 363, frame 1 selects the same confirmed profession for the hero
+-- and the mirror opponent. Fractional, unconfirmed ranks retain the base pose.
+function Player:getStandingForm()
+    if self:getAttr("BRAVE") >= 1 then return 2, "HeroBrave" end
+    if self:getAttr("INTTER") >= 1 then return 3, "HeroSage" end
+    if self:getAttr("KING") >= 1 then return 1, "HeroKing" end
+    return 0, nil
 end
 
 function Player:getClassPath()

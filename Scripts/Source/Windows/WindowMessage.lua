@@ -7,7 +7,6 @@ local WindowBase = require("Internal.UIBase.WindowBase")
 
 ---@type fun(key: string): string
 local getText = Locale.GetContent
-local PAGE_LINES = 4
 
 ---@class Source.Windows.WindowMessage.Controller
 local Controller = {}
@@ -18,6 +17,7 @@ function Controller:init()
     self._options = {}
     self._lines = {}
     self._page = 1
+    self._pageLines = 5
     self.host:setPauseMarkEnabled(false)
 end
 
@@ -44,7 +44,7 @@ function Controller:isInDialogue()
 end
 
 function Controller:_moreText()
-    return #self._lines > self._page * PAGE_LINES
+    return #self._lines > self._page * self._pageLines
 end
 
 function Controller:_choosing()
@@ -136,6 +136,7 @@ end
 function Controller:_setContent(name, message)
     local choice = #self._options > 0
     self._group = choice and "Choice" or "Speech"
+    self._pageLines = choice and 4 or 5
     local group = self._group
     self.ui.controls.Speech:setVisible(not choice)
     self.ui.controls.Speech:setActive(not choice)
@@ -169,13 +170,13 @@ function Controller:_setContent(name, message)
     for line in (wrapped .. "\n"):gmatch("([^\n]*)\n") do
         self._lines[#self._lines + 1] = line
     end
-    self._page = math.min(self._page, math.max(1, math.ceil(#self._lines / PAGE_LINES)))
+    self._page = math.min(self._page, math.max(1, math.ceil(#self._lines / self._pageLines)))
     self:_showPage()
 end
 
 function Controller:_showPage()
-    for row = 1, PAGE_LINES do
-        local line = self._lines[(self._page - 1) * PAGE_LINES + row]
+    for row = 1, self._pageLines do
+        local line = self._lines[(self._page - 1) * self._pageLines + row]
         self:setText(self._group .. "Line" .. row, line or "")
     end
     local choosing = self:_choosing()

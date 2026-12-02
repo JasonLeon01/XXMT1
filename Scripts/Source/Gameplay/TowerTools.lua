@@ -1,5 +1,6 @@
 local Engine = require("Engine")
 local Data = require("Global.Data")
+local TowerDoorWall = require("Source.MapActors.TowerDoorWall")
 local Enemy = require("Source.MapActors.Enemy")
 
 local TowerTools = {}
@@ -42,8 +43,11 @@ function TowerTools.Target(scene, kind)
     local map = scene:getGameMap()
     local actor = cellOccupant(map, target)
     if kind == "Door" then
+        if actor ~= nil and Class.isInstance(actor, TowerDoorWall) then
+            return target, actor
+        end
         local tile = map:getTerrainTile("floor", target)
-        if actor == nil and (tile == 123 or tile == 126 or tile == 136 or tile == 137) then
+        if actor == nil and (tile == 123 or tile == 126) then
             return target
         end
     elseif actor ~= nil and Class.isInstance(actor, Enemy) then

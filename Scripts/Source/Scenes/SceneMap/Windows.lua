@@ -7,6 +7,7 @@ local LazyWindow = require("Internal.UIBase.LazyWindow")
 local GameSystem = require("Source.System")
 local GameInstance = require("Source.GameInstance")
 local Save = require("Source.Save")
+local TowerKeyBuyer = require("Source.MapActors.TowerKeyBuyer")
 local WindowSaveSlot = require("Source.Windows.WindowSaveLoad.Slot")
 local SaveLoadMode = require("Enums.SaveLoadMode")
 local SaveLoadCloseReason = require("Enums.SaveLoadCloseReason")
@@ -677,11 +678,17 @@ function Windows:onShopRecordConfirm(mapPath, tag)
             return
         end
         self:onShopRecordsClose()
-        Engine.Actor.BlueprintEvent(actor, Engine.Actor, "onCollision", { other = { self._scene:getPlayer() } }, function ()
-            if self._remoteShopActor == actor then
-                releaseRemoteShop(self)
+        Engine.Actor.BlueprintEvent(
+            actor,
+            Engine.Actor,
+            "onCollision",
+            { other = { self._scene:getPlayer() } },
+            function ()
+                if self._remoteShopActor == actor then
+                    releaseRemoteShop(self)
+                end
             end
-        end)
+        )
     end)
 end
 
@@ -709,7 +716,12 @@ function Windows:openShop(buyItemIDs, canSell, actor)
     end
     self._shopSession = createSession(player, enabled)
     player:setMoveEnabled(false)
-    self._windowShop:get():open(buyItemIDs, canSell)
+    local terms = nil
+    if actor ~= nil and Class.isInstance(actor, TowerKeyBuyer) then
+        ---@cast actor Source.MapActors.TowerKeyBuyer
+        terms = actor:getTerms()
+    end
+    self._windowShop:get():open(buyItemIDs, canSell, terms)
     recordShopVisit(self, actor)
     return self._shopSession.operation
 end

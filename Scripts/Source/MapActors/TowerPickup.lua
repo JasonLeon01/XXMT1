@@ -1,5 +1,6 @@
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local Pickup = require("Source.Utils.Pickup")
+local TowerCells = require("Source.Gameplay.TowerCells")
 
 ---@class Source.MapActors.TowerPickup
 local TowerPickup = {
@@ -16,7 +17,8 @@ local defenseGains = { 7, 13, 22, 35, 50 }
 
 ---@param player Source.MapActors.Player.Player
 ---@param tile   integer
-local function apply(player, tile)
+---@param scene  Source.Scenes.SceneMap.SceneMap
+local function apply(player, tile, scene)
     local key = keyIds[tile]
     if key then
         player:addItem(key, 1)
@@ -51,6 +53,13 @@ local function apply(player, tile)
         for _, keyId in pairs(keyIds) do
             player:addItem(keyId, 1)
         end
+    elseif tile == 77 then
+        scene:getGameInstance():setVariable("Pickaxe", 1)
+    elseif tile == 78 then
+        local instance = scene:getGameInstance()
+        instance:setVariable("TowerGemPickaxes", instance:getVariable("TowerGemPickaxes") + 1)
+    elseif tile == 80 then
+        scene:getGameInstance():setVariable("towerSwordCharges", 5)
     elseif tile == 81 then
         player:addAttr("LIFE", 1)
     elseif tile == 82 or tile == 88 then
@@ -60,6 +69,8 @@ local function apply(player, tile)
         player:addAttr("HP", 400)
         player:addAttr("ATK", 5)
         player:addAttr("DEF", 5)
+    elseif tile >= 84 and tile <= 86 then
+        TowerCells.ChooseBadge(scene, player, tile)
     elseif tile == 87 then
         player:addAttr("HP", player:getAttr("HP"))
     else
@@ -69,7 +80,7 @@ end
 
 function TowerPickup:onCollision(other)
     Pickup.HandleCollision(self, other, super(TowerPickup, self).onCollision, function (player, _instance, scene)
-        apply(player, self.tileCode)
+        apply(player, self.tileCode, scene)
         -- Consumables are applied on contact and share a record across every
         -- occurrence of their SWF tile, without inserting a backpack item.
         local itemID = keyIds[self.tileCode] or "TowerPickup." .. self.tileCode

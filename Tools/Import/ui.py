@@ -676,7 +676,7 @@ def build_message_window():
         name=text_node(group+'Name',120 if is_choice else 139,8,19,align=0.5)
         name['properties']['bold']=True
         children.append(name)
-        for i in range(4):
+        for i in range(4 if is_choice else 5):
             row=text_node(f'{group}Line{i+1}',70 if is_choice else 57,32+17*i,14)
             row['properties']['bold']=not is_choice
             children.append(row)

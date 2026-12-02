@@ -33,6 +33,7 @@ end
 
 function Controller:init(scene)
     self._scene = scene
+    self._showingMirror = false
     self._state = nil
     self._generation = 0
 end
@@ -139,12 +140,23 @@ function Controller:open(state, enemy, onFinished)
     self.host:setActive(true)
     self.host:setZOrder(15)
     self.host:requestKeyboardFocus()
-    local p = state.player.attributes
-    local form = p.BRAVE >= 1 and 2 or (p.INTTER >= 1 and 3 or (p.KING >= 1 and 1 or 0))
-    self.ui.controls.HeroPortrait:setTextureRect(Engine.ToIntRect(form * 32, 0, 32, 32))
-    local id = state.monster.id - 1
-    ---@cast id integer
-    self.ui.controls.MonsterPortrait:setTextureRect(Engine.ToIntRect(id % 8 * 32, math.floor(id / 8) * 32, 32, 32))
+    local form = state.player:getStandingForm()
+    local heroRect = Engine.ToIntRect(form * 32, 0, 32, 32)
+    self.ui.controls.HeroPortrait:setTextureRect(heroRect)
+    local portrait = self.ui.controls.MonsterPortrait
+    local mirror = state.monster.id == 48
+    if mirror ~= self._showingMirror then
+        local sheet = mirror and "Hero" or "Monsters"
+        self:setProperty("MonsterPortrait", "texture", "/Game/Assets/System/Battle/" .. sheet .. ".png")
+        self._showingMirror = mirror
+    end
+    if mirror then
+        portrait:setTextureRect(heroRect)
+    else
+        local id = state.monster.id - 1
+        ---@cast id integer
+        portrait:setTextureRect(Engine.ToIntRect(id % 8 * 32, math.floor(id / 8) * 32, 32, 32))
+    end
     self.ui.controls.Action:setVisible(true)
     self.ui.controls.Rewards:setVisible(false)
     self.ui.controls.RewardExp:setVisible(false)

@@ -46,6 +46,7 @@ function View:init(instance)
         SpeechLine2 = assert(self.instance:requireControl("SpeechLine2")),
         SpeechLine3 = assert(self.instance:requireControl("SpeechLine3")),
         SpeechLine4 = assert(self.instance:requireControl("SpeechLine4")),
+        SpeechLine5 = assert(self.instance:requireControl("SpeechLine5")),
         SpeechName = assert(self.instance:requireControl("SpeechName")),
         SpeechPortrait = assert(self.instance:requireControl("SpeechPortrait")),
         SpeechPortraitBorder = assert(self.instance:requireControl("SpeechPortraitBorder")),

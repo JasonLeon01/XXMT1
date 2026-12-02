@@ -294,7 +294,12 @@ function Controller:getVisitedRegionEntries()
 end
 
 function Controller:getTelepointsForMap(mapKey)
-    return self:getGameInstance():getTelepointsForMap(mapKey)
+    local instance = self:getGameInstance()
+    local floors = RegionDict[instance:getCurrentRegion()] or {}
+    if not table.contains(floors, MapPath.BasenameWithoutExtension(mapKey)) then
+        return {}
+    end
+    return instance:getTelepointsForMap(mapKey)
 end
 
 function Controller:getTelepointEntries(mapKey, telepoints)

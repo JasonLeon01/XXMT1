@@ -1,5 +1,10 @@
 ---@meta
 
+---@class Source.Windows.WindowShop.BuybackTerms
+---@field prices table<string, integer>
+---@field name string
+---@field description string
+
 ---@brief Integrated shop UI with tabs, item list, and item details.
 ---@class Source.Windows.WindowShop.Controller: Internal.UIBase.UiController
 ---@field host                        Source.Windows.WindowShop
@@ -12,6 +17,7 @@
 ---@field _itemTopLeft                sf.Vector2f
 ---@field _detailTopLeft              sf.Vector2f
 ---@field _buyItemIDs                 string[]
+---@field _buyback Source.Windows.WindowShop.BuybackTerms?
 ---@field _canSell                    boolean
 ---@field _mode                       Enums.ShopMode
 ---@field _closed                     boolean
@@ -55,7 +61,13 @@ function Controller:isClosed() end
 
 ---@param buyItemIDs table
 ---@param canSell    boolean
-function Controller:open(buyItemIDs, canSell) end
+---@param buyback? Source.Windows.WindowShop.BuybackTerms
+function Controller:open(buyItemIDs, canSell, buyback) end
+
+---@param itemID string
+---@return integer
+function Controller:_sellPrice(itemID) end
+function Controller:_refreshBuyerHeader() end
 
 --- Immediately dismiss the window without invoking its completion callback.
 function Controller:dismiss() end

@@ -20,6 +20,7 @@
 ---@field _options         string[]
 ---@field _lines           string[]
 ---@field _group           string
+---@field _pageLines integer
 ---@field _page            integer
 ---@field _index           integer
 local Controller = {}

@@ -11,6 +11,8 @@ local Effects = require("Source.Gameplay.Effects")
 local GeneralDataGraphAbility = require("Source.Gameplay.GeneralDataGraphAbility")
 local GameplayScene = require("Source.Gameplay.GameplayScene")
 local TowerBattle = require("Source.Gameplay.TowerBattle")
+local TowerCells = require("Source.Gameplay.TowerCells")
+local Locale = require("Source.Locale.Core")
 local Player = require("Source.MapActors.Player")
 local MotaBattleAbility = require("Source.Gameplay.MotaBattleAbility")
 local SpecialAbilities = require("Source.Gameplay.SpecialAbilities")
@@ -140,8 +142,19 @@ function Enemy:_executeDropAbility(player, droppedActor)
     )
 end
 
----@param scene Source.Gameplay.GameplayScene
-function Enemy:_finaliseDefeat(scene, prepared)
+---@param scene  Source.Scenes.SceneMap.SceneMap
+---@param energy number
+local function showCollectedEnergy(scene, energy)
+    if energy <= 0 then
+        return nil
+    end
+    local message = tostring(Locale.GetContent("BATTLE_ENERGY")):gsub("{value}", tostring(energy))
+    return scene:showPickup(message)
+end
+
+---@param scene  Source.Scenes.SceneMap.SceneMap
+---@param energy number
+function Enemy:_finaliseDefeat(scene, prepared, energy)
     if self._defeatFinalised then
         return
     end
@@ -149,6 +162,15 @@ function Enemy:_finaliseDefeat(scene, prepared)
     local variableChanges = self:_evaluateAfterBattleVariableChanges(scene:getGameInstance())
     for _, key in ipairs(table.orderedStringKeys(variableChanges)) do
         scene:getGameInstance():setVariable(key, variableChanges[key])
+    end
+    TowerCells.ClearLargeMonster(scene, self, prepared.player)
+    local story
+    if self.ID == "Monster47" then
+        story = scene:getGameMap():getActorByTag("TowerPrincessStory")
+        if story ~= nil then
+            ---@cast story Source.MapActors.TowerUpperNPC
+            story:onPrincessDefeated(scene, self, showCollectedEnergy(scene, energy))
+        end
     end
     scene:recordDestroyedActor(self)
     if bool(Enemy.DefeatShatterEffectEnabled) then
@@ -164,6 +186,9 @@ function Enemy:_finaliseDefeat(scene, prepared)
     end
     for _, effectSpec in ipairs(prepared.effectSpecs) do
         prepared.player:getAbilitySystemComponent():applyGameplayEffectSpec(effectSpec)
+    end
+    if story == nil then
+        showCollectedEnergy(scene, energy)
     end
 end
 
@@ -191,12 +216,7 @@ function Enemy:onCollision(other)
             local prepared = self:_preparePostBattle(player, scene)
             self._defeatFinalising = true
             Actor.BlueprintEvent(self, Actor, "onDefeat", {}, function ()
-                self:_finaliseDefeat(scene, prepared)
-                if state.energy > 0 then
-                    local Locale = require("Source.Locale.Core")
-                    local message = tostring(Locale.GetContent("BATTLE_ENERGY")):gsub("{value}", tostring(state.energy))
-                    scene:showPickup(message)
-                end
+                self:_finaliseDefeat(scene, prepared, state.energy)
             end)
         end
     end)

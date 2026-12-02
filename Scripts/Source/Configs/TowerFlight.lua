@@ -5,8 +5,15 @@ local TowerFlight = {}
 ---@param current string
 ---@return boolean
 function TowerFlight.CanDepart(current)
-    -- Of the main-tower floors in this stage, only 10F blocks departure.
-    return current ~= "Main_10" and table.contains(RegionDict.MainTower, current)
+    if current == "Main_10" or current == "Main_20" then
+        return false
+    end
+    for _, floors in pairs(RegionDict) do
+        if table.contains(floors, current) then
+            return true
+        end
+    end
+    return false
 end
 
 return TowerFlight

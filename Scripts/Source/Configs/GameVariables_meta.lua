@@ -4,8 +4,15 @@ local _METADATA = {
     GameVariables = {
         attrs = {
             "Pickaxe",
+            "TowerAppraiserMet",
+            "TowerChamberTrialMet",
+            "TowerGemPickaxes",
             "TowerGoldShopPrice",
             "TowerIntroSeen",
+            "TowerMysticKey",
+            "TowerPrincessMet",
+            "TowerPrincessRewarded",
+            "TowerTenPassageOpen",
             "TowerThiefMet",
             "towerDoorCharges",
             "towerSwordCharges",
@@ -14,10 +21,31 @@ local _METADATA = {
         ["Pickaxe"] = {
             type = "int",
         },
+        ["TowerAppraiserMet"] = {
+            type = "int",
+        },
+        ["TowerChamberTrialMet"] = {
+            type = "int",
+        },
+        ["TowerGemPickaxes"] = {
+            type = "int",
+        },
         ["TowerGoldShopPrice"] = {
             type = "int",
         },
         ["TowerIntroSeen"] = {
+            type = "int",
+        },
+        ["TowerMysticKey"] = {
+            type = "int",
+        },
+        ["TowerPrincessMet"] = {
+            type = "int",
+        },
+        ["TowerPrincessRewarded"] = {
+            type = "int",
+        },
+        ["TowerTenPassageOpen"] = {
             type = "int",
         },
         ["TowerThiefMet"] = {

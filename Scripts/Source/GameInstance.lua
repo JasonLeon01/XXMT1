@@ -77,13 +77,27 @@ function GameInstance:restoreFromData(data)
     self._playerKeys = state.playerKeys
     self._players = state.players
     self._currentRegion = state.currentRegion
-    self._variables = state.variables
+    ---@type table<string, Source.GameInstance.RecordValue>
+    local variables = deepcopy(GameVariables)
+    for name, value in pairs(state.variables) do
+        variables[name] = value
+    end
+    self._variables = variables
     self._cachedMaps = state.currentMaps
     self._cachedAddedActors = state.addedActors
     self._cachedActorPositions = state.actorPositions
     self._cachedWorldMovedActors = state.worldMovedActors
     self._cachedDestroyedActors = state.destroyedActors
     self._cachedTerrainDestructions = state.terrainDestructions
+    -- Earlier builds stored cleared 10F tool walls as terrain changes. Keep
+    -- them open when loading those saves with the new actor-layer placements.
+    local oldWalls = state.terrainDestructions["Main_10.json"]
+    for _, change in pairs(oldWalls and oldWalls.floor or {}) do
+        local x, y = change.position.x, change.position.y
+        if change.tileID == 126 and ((x == 0 and y == 0) or (x == 1 and y >= 0 and y <= 5)) then
+            self:recordDestroyedActorTag("Main_10.json", string.format("Main_10_%d_%d_BP_DoorWall136", x, y))
+        end
+    end
     self._cachedNewItem = state.obtainedItems
     self._cachedTelepoints = state.telepoints
     self._shops = state.shops

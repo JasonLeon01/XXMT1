@@ -74,6 +74,10 @@ function Player:init(texture, tag) end
 ---@return sf.Vector2i[]
 function Player:consumeMovementSpecialPath() end
 
+---@return integer portraitColumn
+---@return string? spriteName
+function Player:getStandingForm() end
+
 ---@brief Get the blueprint class path used to create this player.
 ---
 --- - @return Player class path string.

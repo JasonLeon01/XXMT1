@@ -12,7 +12,13 @@ View.designSize = sf.Vector2f.new(352, 400)
 
 function View:init(instance)
     UiView.init(self, instance)
-    local controls = { Root = assert(self.instance:requireControl("Root")) }
+    local controls = {
+        BuyerFrame = assert(self.instance:requireControl("BuyerFrame")),
+        BuyerHeader = assert(self.instance:requireControl("BuyerHeader")),
+        BuyerName = assert(self.instance:requireControl("BuyerName")),
+        BuyerSpeech = assert(self.instance:requireControl("BuyerSpeech")),
+        Root = assert(self.instance:requireControl("Root"))
+    }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowShop
     self.controls = controls
     local assets = {

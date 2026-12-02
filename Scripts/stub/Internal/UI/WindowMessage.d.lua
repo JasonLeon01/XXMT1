@@ -35,6 +35,7 @@
 ---@field SpeechLine2                Engine.PlainText
 ---@field SpeechLine3                Engine.PlainText
 ---@field SpeechLine4                Engine.PlainText
+---@field SpeechLine5                Engine.PlainText
 ---@field SpeechName                 Engine.PlainText
 ---@field SpeechPortrait             Engine.CharacterView
 ---@field SpeechPortraitBorder       Engine.Canvas

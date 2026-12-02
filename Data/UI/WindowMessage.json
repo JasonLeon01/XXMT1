@@ -560,6 +560,47 @@
                 }
               },
               {
+                "name": "SpeechLine5",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  "bold": true
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 57,
+                    "top": 100,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 4
+                }
+              },
+              {
                 "name": "ContinueText",
                 "controlId": "Engine.PlainText",
                 "properties": {

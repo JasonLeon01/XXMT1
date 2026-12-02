@@ -17,13 +17,12 @@ end
 
 -- Flash advances these pages from an Enter button on the dialogue timeline.
 -- Wait for Ludork's dialogue operation before awarding items or removing the NPC.
----@param actor     Source.MapActors.TowerNPC
 ---@param operation Engine.AsyncOperation
 ---@param nextPage? fun(result: any)
-local function waitFor(actor, operation, nextPage)
-    actor._operation = operation
-    actor._nextPage = nextPage
-    actor:setTickable(true, false)
+function TowerNPC:awaitPage(operation, nextPage)
+    self._operation = operation
+    self._nextPage = nextPage
+    self:setTickable(true, false)
 end
 
 function TowerNPC:onTick(_delta)
@@ -44,7 +43,7 @@ end
 
 local function message(actor, scene, speaker, text, after, speakerActor)
     local operation = scene:showMessage("{" .. speaker .. "}", "{" .. text .. "}", speakerActor or actor)
-    waitFor(actor, operation, after)
+    actor:awaitPage(operation, after)
 end
 
 local function upgradeCrown(actor, scene, player)
@@ -64,7 +63,7 @@ local function offer(actor, scene, player, speaker, text, price, changes, tip, p
         local operation = scene:showDialogueChoice(
             "{" .. speaker .. "}", "{" .. text .. "}", options, actor, true, permanent and 24 or nil
         )
-        waitFor(actor, operation, function (index)
+        actor:awaitPage(operation, function (index)
             if index ~= 0 then
                 return
             end
