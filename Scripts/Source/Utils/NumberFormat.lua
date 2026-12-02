@@ -24,7 +24,6 @@ local function getShortNumberValue(value)
 end
 
 function NumberFormat.ToShortNumber(value)
-    -- ActionScript prints these when a charm-adjusted handbook entry divides by zero.
     if Class.isInstance(value, "number") and not math.isFinite(value) then
         return Locale.GetContent(value == value and "BATTLE_INFINITY" or "BATTLE_NAN")
     end

@@ -32,8 +32,11 @@ function TowerBattle.Stats(enemy, player, handbook)
     elseif timingDamage ~= nil then
         attack = p.ATK + timingDamage
     end
+    local handbookDefense
     if hard then
-        defense = math.max(defense, handbook and p.DEF or p.ATK)
+        -- The Flash handbook compares Hard to hero DEF, while combat compares it to ATK.
+        handbookDefense = math.max(defense, p.DEF)
+        defense = math.max(defense, p.ATK)
     elseif specials[Special.CharmWeakness] ~= nil and p.BETTER_DF == 1 then
         defense = math.max(0, defense - round(p.DEF / 3))
     end
@@ -41,7 +44,8 @@ function TowerBattle.Stats(enemy, player, handbook)
         id = id,
         hp = m.MAXHP,
         attack = attack,
-        defense = defense,
+        defense = handbook and handbookDefense or defense,
+        handbookDefense = handbookDefense or defense,
         miss = m.MISS,
         crit = m.CRIT,
         hits = timingDamage ~= nil and m.TIMING_HITS or specials[Special.MultiHit] or 1,
@@ -56,59 +60,24 @@ function TowerBattle.Stats(enemy, player, handbook)
     }
 end
 
-local function bookEstimate(enemy, player, m)
-    local p = player.attributes
-    local rounds, incoming
-    -- The SWF uses the base DEF array for division even after the charm changes the displayed DEF.
-    if m.defense < p.ATK then
-        rounds = math.ceil(m.hp / ((p.ATK - enemy.attributes.DEF) * p.HITS)) - 1
-        if m.magic or p.DEF < m.attack then
-            incoming = m.magic and m.attack or (m.attack - p.DEF)
-        elseif p.DEF - m.attack <= 20 then
-            incoming = 1
-        elseif p.NEAR_DF < p.DEF - m.attack then
-            incoming = 0
-        end
-    elseif m.defense - p.ATK >= 0 and p.NEAR_AT >= enemy.attributes.DEF - p.ATK then
-        rounds = m.hp
-        incoming = m.magic and m.attack or physical(m.attack, p.DEF, p.NEAR_DF)
-    elseif m.defense - p.ATK > p.NEAR_AT then
-        return 9999999
-    end
-    if rounds ~= nil and incoming ~= nil then
-        return incoming * m.hits * rounds
-    end
-    return nil
+function TowerBattle.CounterDamage(m, p)
+    local hit = m.magic and m.attack or physical(m.attack, p.DEF, p.NEAR_DF)
+    return hit * m.hits
 end
 
+-- Ordinary hits only. The hero strikes first and the killing round has no retaliation.
 function TowerBattle.Estimate(enemy, player)
-    local m = TowerBattle.Stats(enemy, player, true)
-    local estimate = bookEstimate(enemy, player, m)
-    if estimate ~= nil then return estimate, m end
-
-    -- Frame 231 leaves esda untouched between the 20 and neardf comparisons. Reconstruct
-    -- the preceding visible entry in the SWF's ascending floor scan for a side-effect-free preview.
-    local previousId = 0
-    ---@type number
-    local previousDamage = 0
-    local map = enemy:getMap()
-    if map ~= nil then
-        local Enemy = require("Source.MapActors.Enemy")
-        ---@cast map GameMap
-        for _, actor in ipairs(map:getAllActors()) do
-            if Class.isInstance(actor, Enemy) and actor:isVisibleInHierarchy() and not actor:isDestroyed() then
-                ---@cast actor Source.MapActors.Enemy
-                local preceding = TowerBattle.Stats(actor, player, true)
-                if preceding.id < m.id and preceding.id > previousId then
-                    local damage = bookEstimate(actor, player, preceding)
-                    if damage ~= nil then
-                        previousId, previousDamage = preceding.id, damage
-                    end
-                end
-            end
-        end
+    local m = TowerBattle.Stats(enemy, player, false)
+    local p = player.attributes
+    local perRound = physical(p.ATK, m.defense, p.NEAR_AT) * p.HITS
+    if perRound == 0 then
+        return nil, m, nil
     end
-    return previousDamage, m
+    local rounds = math.max(0, math.ceil(m.hp / perRound) - 1)
+    if rounds > 0 and m.timingDamage ~= nil then
+        return nil, m, rounds
+    end
+    return rounds * TowerBattle.CounterDamage(m, p), m, rounds
 end
 
 function TowerBattle.New(enemy, player)

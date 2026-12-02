@@ -79,8 +79,7 @@ function Controller:open(inst)
     if inst ~= nil then
         self._inst = inst
     end
-    local current = MapPath.BasenameWithoutExtension(assert(self:getGameInstance():getCurrentMapPath()))
-    if not TowerFlight.CanDepart(current) then
+    if not TowerFlight.CanDepart(assert(self:getGameInstance():getCurrentMapPath())) then
         AudioManager.playSound(GameSystem.GetBuzzerSE())
         return false
     end

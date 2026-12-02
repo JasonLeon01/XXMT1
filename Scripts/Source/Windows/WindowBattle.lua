@@ -1,6 +1,7 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local GlobalData = require("Global.Data")
+local BattleTextParticle = require("Source.CustomParticles.BattleTextParticle")
 local TowerBattle = require("Source.Gameplay.TowerBattle")
 local Locale = require("Source.Locale.Core")
 local Ui = require("Internal.UIBase.Ui")
@@ -33,6 +34,7 @@ end
 
 function Controller:init(scene)
     self._scene = scene
+    self._particles = assert(self.ui.controls.Effects:getParticleSystem())
     self._showingMirror = false
     self._state = nil
     self._generation = 0
@@ -95,15 +97,33 @@ function Controller:refreshLocale()
     self.view:reflow()
 end
 
+---@param self Source.Windows.WindowBattle.Controller
+---@param portrait Engine.Image
+---@param delta number
+local function showHit(self, portrait, delta)
+    local controls = self.ui.controls
+    local center = controls.Panel:getPosition() + portrait:getPosition() + portrait:getSize() / 2
+    BattleTextParticle.Emit(self._particles, center - controls.Effects:getPosition(), delta)
+end
+
 function Controller:refreshValues()
     local s = assert(self._state)
     local m = s.monster
+    local controls = self.ui.controls
+    local heroHP = s.hp + (s.phase == "victory" and s.energy or 0)
+    if self._heroHP ~= nil and heroHP ~= self._heroHP then
+        showHit(self, controls.HeroPortrait, heroHP - self._heroHP)
+    end
+    if self._monsterHP ~= nil and m.hp ~= self._monsterHP then
+        showHit(self, controls.MonsterPortrait, m.hp - self._monsterHP)
+    end
+    self._heroHP, self._monsterHP = heroHP, m.hp
     for key, value in pairs({
         MonsterHP = m.hp,
         MonsterATK = m.attack,
         MonsterDEF = m.defense,
         MonsterMISS = m.miss,
-        HeroHP = s.hp,
+        HeroHP = heroHP,
         HeroATK = s.attack,
         HeroDEF = s.defense,
         HeroMISS = s.miss
@@ -134,6 +154,7 @@ function Controller:open(state, enemy, onFinished)
     assert(self._state == nil)
     self._generation = self._generation + 1
     self._state, self._enemy, self._onFinished = state, enemy, onFinished
+    self._heroHP, self._monsterHP = nil, nil
     self._movement = state.player:getMoveEnabled()
     state.player:setMoveEnabled(false)
     self.host:setVisible(true)
@@ -243,6 +264,7 @@ function Controller:showReward()
     local state = assert(self._state)
     if state.phase ~= "rewardIntro" then return end
     state.phase = "victory"
+    self:refreshValues()
     self.ui.controls.Action:setVisible(false)
     self.ui.controls.Rewards:setVisible(true)
     self.ui.controls.RewardExp:setVisible(true)
@@ -479,6 +501,7 @@ function Controller:finish(outcome)
     self._generation = self._generation + 1
     self._state, self._onFinished, self._enemy = nil, nil, nil
     self.ui.controls.Effects:clearAnims()
+    self._particles:clear()
     self:setTimingVisible(false)
     self.host:setActive(false)
     if outcome ~= "dead" then
@@ -490,6 +513,7 @@ function Controller:finish(outcome)
 end
 
 function Controller:dispose()
+    self._particles:clear()
     self._generation = self._generation + 1
     self._state = nil
     super(Controller, self).dispose()

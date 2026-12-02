@@ -1,7 +1,9 @@
 ---@meta Source.Gameplay.MotaBattleAbility
 
 ---@class Source.Gameplay.MotaBattleData
----@field damage       number
+---@field damage       number?
+---@field critical     Source.Gameplay.MotaCriticalResult
+---@field handbookDefense integer
 ---@field playerAttack table<string, integer>
 ---@field enemyAttack  table<string, integer>
 

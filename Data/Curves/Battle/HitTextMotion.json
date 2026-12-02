@@ -1,0 +1,30 @@
+{
+  "type": "vector2Curve",
+  "name": "HitTextMotion",
+  "defaultValue": [0, 0],
+  "preInfinity": "constant",
+  "postInfinity": "constant",
+  "keys": [
+    {
+      "time": 0,
+      "value": [0, 0],
+      "interpolation": "cubic",
+      "arriveTangent": [0, 0],
+      "leaveTangent": [26, -170]
+    },
+    {
+      "time": 0.18,
+      "value": [5, -16],
+      "interpolation": "cubic",
+      "arriveTangent": [28, 0],
+      "leaveTangent": [28, 0]
+    },
+    {
+      "time": 0.36,
+      "value": [10, -7],
+      "interpolation": "linear",
+      "arriveTangent": [28, 95],
+      "leaveTangent": [0, 0]
+    }
+  ]
+}

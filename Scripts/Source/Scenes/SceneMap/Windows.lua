@@ -7,6 +7,7 @@ local LazyWindow = require("Internal.UIBase.LazyWindow")
 local GameSystem = require("Source.System")
 local GameInstance = require("Source.GameInstance")
 local Save = require("Source.Save")
+local TowerFlight = require("Source.Configs.TowerFlight")
 local TowerKeyBuyer = require("Source.MapActors.TowerKeyBuyer")
 local WindowSaveSlot = require("Source.Windows.WindowSaveLoad.Slot")
 local SaveLoadMode = require("Enums.SaveLoadMode")
@@ -627,12 +628,17 @@ function Windows:showShopRecords()
         or not self._scene:getPlayer():hasItem(Item.Teleport) then
         return false
     end
-    local shops = self._scene:getGameInstance():getShops()
+    local instance = self._scene:getGameInstance()
+    if not TowerFlight.CanDepart(assert(instance:getCurrentMapPath())) then
+        AudioManager.playSound(GameSystem.GetBuzzerSE())
+        return false
+    end
+    local shops = instance:getShops()
     if #shops == 0 then
         return false
     end
     local window = self._windowShopRecords:get()
-    if not window:open(shops, self._scene:getGameInstance():getCurrentMapPath()) then
+    if not window:open(shops, instance:getCurrentMapPath()) then
         return false
     end
     local player = self._scene:getPlayer()
@@ -649,7 +655,9 @@ end
 
 function Windows:onShopRecordConfirm(mapPath, tag)
     if not GameInstance.EnableShopRecord or self._remoteShopActor ~= nil
-        or not self._scene:getPlayer():hasItem(Item.Teleport) then
+        or not self._scene:getPlayer():hasItem(Item.Teleport) or not TowerFlight.CanDepart(
+            assert(self._scene:getGameInstance():getCurrentMapPath())
+        ) then
         AudioManager.playSound(GameSystem.GetBuzzerSE())
         return
     end

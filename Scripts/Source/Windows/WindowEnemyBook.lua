@@ -1,5 +1,4 @@
 local GlobalCore = require("GlobalCore")
-local BattleResultCode = require("Enums.BattleResultCode")
 local Special = require("Enums.GeneralData.Special")
 local Render = require("Global.Utils.Render")
 local GameSystem = require("Source.System")
@@ -130,11 +129,11 @@ function Controller:buildEntry(enemy, visual)
         desc = self:formatText(descSource),
         MAXHP = enemy.attributes.MAXHP,
         ATK = battleData.enemyAttack.attackerATK,
-        DEF = battleData.playerAttack.defenderDEF,
+        DEF = battleData.handbookDefense,
         EXP = enemy.attributes.EXP,
         GOLD = enemy.attributes.GOLD,
-        damage = battleResult.code == BattleResultCode.CANNOT_DAMAGE and "???" or battleData.damage,
-        critical = MotaBattleAbility.CalculateCriticalValue(enemy, self:getPlayer()),
+        damage = battleData.damage or "???",
+        critical = battleData.critical,
         hitCount = abilitySystem:hasMatchingGameplayTag(GameplayConstants.SPECIAL_PREFIX .. Special.MultiHit)
             and battleData.enemyAttack.hitCount
             or nil,

@@ -18,26 +18,40 @@ end
 
 function MotaBattleAbility.CalculateDamagePerRound(enemy, player)
     local stats = TowerBattle.Stats(enemy, player, false)
-    local difference = stats.attack - player.attributes.DEF
-    ---@type number
-    local damage = 0
-    if stats.magic then
-        damage = stats.attack
-    elseif difference >= -player.attributes.NEAR_DF then
-        damage = math.max(1, difference)
+    return TowerBattle.CounterDamage(stats, player.attributes)
+end
+
+local function criticalValue(m, p, counterRounds)
+    if counterRounds == 0 then
+        return assert(Result.Success(CriticalResultCode.NOT_NEEDED))
     end
-    return damage * stats.hits
+    if m.hard or m.timingDamage ~= nil then
+        return assert(Result.Success(CriticalResultCode.UNKNOWN))
+    end
+    -- Ludork displays the absolute ATK needed to eliminate one more counter round.
+    -- When the hero cannot deal damage yet, show the first ATK that can hit.
+    local attack = m.defense - p.NEAR_AT
+    if counterRounds ~= nil then
+        attack = m.defense + math.ceil(math.ceil(m.hp / counterRounds) / p.HITS)
+    end
+    return assert(Result.Success(CriticalResultCode.VALUE, { value = attack }))
 end
 
 ---@diagnostic disable-next-line: unused, Gameplay Ability override
 function MotaBattleAbility:calculate(abilitySystem, eventData)
     local enemy = abilitySystem:getOwner()
     local player = assert(eventData.target)
-    local damage, m = TowerBattle.Estimate(enemy, player)
-    local code = damage >= player.attributes.HP and BattleResultCode.LETHAL_COUNTER_DAMAGE or BattleResultCode.WIN
-    -- The SWF uses a numeric sentinel for an opponent whose armour cannot be pierced.
+    local damage, m, rounds = TowerBattle.Estimate(enemy, player)
+    local code = BattleResultCode.WIN
+    if rounds == nil and m.timingDamage == nil then
+        code = BattleResultCode.CANNOT_DAMAGE
+    elseif damage ~= nil and damage >= player.attributes.HP then
+        code = BattleResultCode.LETHAL_COUNTER_DAMAGE
+    end
     return assert(Result.Success(code, {
             damage = damage,
+            handbookDefense = m.handbookDefense,
+            critical = criticalValue(m, player.attributes, rounds),
             playerAttack = {
                 attackerATK = player.attributes.ATK,
                 defenderDEF = m.defense,
@@ -51,8 +65,9 @@ function MotaBattleAbility:activate(abilitySystem, eventData)
     return self:calculate(abilitySystem, eventData)
 end
 
-function MotaBattleAbility.CalculateCriticalValue()
-    return assert(Result.Success(CriticalResultCode.NOT_NEEDED))
+function MotaBattleAbility.CalculateCriticalValue(enemy, player)
+    local _, m, rounds = TowerBattle.Estimate(enemy, player)
+    return criticalValue(m, player.attributes, rounds)
 end
 
 return class(MotaBattleAbility, Ability)

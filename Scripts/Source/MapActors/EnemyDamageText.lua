@@ -121,7 +121,7 @@ function EnemyDamageText:onTick(_deltaTime)
         damage = battleResult.data.damage
     end
     local damageText = damage == nil and "???" or tostring(NumberFormat.ToShortNumber(damage))
-    local criticalText = EnemyText.FormatCritical(MotaBattleAbility.CalculateCriticalValue(parent, player))
+    local criticalText = EnemyText.FormatCritical(battleResult.data.critical)
     local playerHP = player.attributes.HP
     ---@cast playerHP integer
     if self:_setOverlayText(damageText, criticalText, EnemyDamageText.GetDamageColor(damage, playerHP), width, height) then

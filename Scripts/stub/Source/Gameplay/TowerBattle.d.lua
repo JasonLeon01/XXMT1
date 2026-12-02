@@ -5,6 +5,7 @@
 ---@field hp               number
 ---@field attack           number
 ---@field defense          number
+---@field handbookDefense integer
 ---@field miss             number
 ---@field hits             integer
 ---@field crit             number
@@ -40,9 +41,14 @@ local TowerBattle = {}
 ---@return Source.Gameplay.TowerBattle.Monster
 function TowerBattle.Stats(enemy, player, handbook) end
 
+---@param monster Source.Gameplay.TowerBattle.Monster
+---@param playerAttributes Source.Configs.GeneralDataTypes.PlayerAttributeSet
+---@return number
+function TowerBattle.CounterDamage(monster, playerAttributes) end
+
 ---@param enemy  Source.MapActors.Enemy
 ---@param player Source.MapActors.Player.Player
----@return number, Source.Gameplay.TowerBattle.Monster
+---@return number? damage, Source.Gameplay.TowerBattle.Monster monster, integer? counterRounds
 function TowerBattle.Estimate(enemy, player) end
 
 ---@param enemy  Source.MapActors.Enemy

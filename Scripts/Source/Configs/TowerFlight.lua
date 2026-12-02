@@ -1,10 +1,12 @@
+local MapPath = require("Global.Utils.MapPath")
 local RegionDict = require("Source.Configs.RegionDict")
 
 local TowerFlight = {}
 
----@param current string
+---@param mapPath string
 ---@return boolean
-function TowerFlight.CanDepart(current)
+function TowerFlight.CanDepart(mapPath)
+    local current = MapPath.BasenameWithoutExtension(mapPath)
     if current == "Main_10" or current == "Main_20" then
         return false
     end

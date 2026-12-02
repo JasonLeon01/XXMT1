@@ -13,6 +13,9 @@
 ---@field _targetSize    number
 ---@field _captionArt    table<string, { image: Engine.ControlBase, hash: string }>
 ---@field _showingMirror boolean
+---@field _particles Engine.ParticleSystem
+---@field _heroHP number?
+---@field _monsterHP number?
 local Controller = {}
 
 ---@param scene Source.Scenes.SceneMap.SceneMap
