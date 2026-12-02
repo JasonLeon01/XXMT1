@@ -241,11 +241,14 @@ def make_assets(source):
         atlas.paste(im, ((tile % 16) * 32, (tile // 16) * 32))
     atlas.save(ROOT / "Assets/Tilesets/Tower.png")
     # Ludork Character has four animation columns and DOWN, LEFT, RIGHT, UP rows.
-    hero = Image.new("RGBA", (128, 128))
-    for y, poses in enumerate(((169, 271, 281), (290, 299, 308), (317, 326, 335), (344, 353, 362))):
-        for x, index in enumerate((0, 1, 0, 2)):
-            hero.paste(sprite(source, poses[index], 1), (x * 32, y * 32))
-    hero.save(CHARACTERS / "Hero.png")
+    # Frames 1–4 in each authored pose are the novice and the three class forms.
+    poses = ((169, 271, 281), (290, 299, 308), (317, 326, 335), (344, 353, 362))
+    for form, name in enumerate(("Hero", "HeroKing", "HeroBrave", "HeroSage"), 1):
+        hero = Image.new("RGBA", (128, 128))
+        for y, (rest, first_step, second_step) in enumerate(poses):
+            for x, symbol in enumerate((rest, first_step, rest, second_step)):
+                hero.paste(sprite(source, symbol, form), (x * 32, y * 32))
+        hero.save(CHARACTERS / f"{name}.png")
     for i, s in enumerate(MONSTERS, 1):
         strip(source, s, [1, 5] if i != 48 else [1], f"Monsters/{i:02}")
     for tile, s in NPC_SPRITES.items():
@@ -306,8 +309,8 @@ def shop_graph(event):
 def make_blueprints(all_tiles):
     blueprint(
         "BP_Hero",
-        "Source.MapActors.TowerHero",
-        {**artwork("Hero"), "direction": 3, "speed": 32 * 60, "ID": "Bravor"},
+        "Source.MapActors.Player",
+        {"texturePath": "/Game/Assets/Characters/Tower/Hero.png", "direction": 3, "speed": 160, "ID": "Bravor"},
     )
     for tile in range(1, 49):
         blueprint(

@@ -2,6 +2,7 @@ local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local Player = require("Source.MapActors.Player")
+local Pickup = require("Source.Utils.Pickup")
 local GameSystem = require("Source.System")
 
 ---@class Source.MapActors.TowerNPC
@@ -49,7 +50,7 @@ end
 local function upgradeCrown(actor, scene, player)
     message(actor, scene, "TOWER_ELDER", "TOWER_SHAPE_1563", function ()
         player:setAttr("KING", 20)
-        scene:showPickup("TOWER_CROWN_UPGRADE")
+        Pickup.ShowFirstAcquisition(scene, "TowerCrownAmplifier", "TOWER_CROWN_UPGRADE")
     end)
 end
 
@@ -82,7 +83,8 @@ local function offer(actor, scene, player, speaker, text, price, changes, tip, p
                 removeActor(actor, scene)
             end
             if tip then
-                scene:showPickup(tip)
+                local itemID = permanent and "TowerBraveAmplifier" or "TowerPickup.59"
+                Pickup.ShowFirstAcquisition(scene, itemID, tip)
             end
         end)
     end
@@ -93,7 +95,7 @@ local function grantItem(actor, scene, player, item, messageKey, pickupKey)
     message(actor, scene, "TOWER_TEXT_1471", messageKey, function ()
         player:addItem(item, 1)
         removeActor(actor, scene)
-        scene:showPickup(pickupKey)
+        Pickup.ShowFirstAcquisition(scene, item, pickupKey)
     end)
 end
 

@@ -17,4 +17,10 @@ function Pickup.HandleCollision(actor, other, parentCollision, applyPickup) end
 ---@param applyPickup     fun(player: Source.MapActors.Player.Player, inst: Source.GameInstance.GameInstance, scene: Source.Scenes.SceneMap.SceneMap)
 function Pickup.HandleInventoryCollision(actor, other, parentCollision, applyPickup) end
 
+--- Show the authored pickup receipt once per item type using the native save record.
+---@param scene     Source.Scenes.SceneMap.SceneMap
+---@param itemID    string
+---@param localeKey string
+function Pickup.ShowFirstAcquisition(scene, itemID, localeKey) end
+
 return Pickup

@@ -14,11 +14,24 @@ local function playPickupSound(actor)
     AudioManager.playSound(getSE)
 end
 
+local function recordFirstAcquisition(inst, itemID)
+    if inst:getCachedNewItem(itemID) then
+        return false
+    end
+    inst:setCachedNewItem(itemID)
+    return true
+end
+
+function Pickup.ShowFirstAcquisition(scene, itemID, localeKey)
+    if recordFirstAcquisition(scene:getGameInstance(), itemID) then
+        scene:showPickup(localeKey)
+    end
+end
+
 local function showNewItemMessage(actor, inst, scene)
-    if inst:getCachedNewItem(actor.ID) then
+    if not recordFirstAcquisition(inst, actor.ID) then
         return
     end
-    inst:setCachedNewItem(actor.ID)
     scene:showMessage("", "ITEM_NEW", nil, {
         name = actor.attributes.name,
         desc = actor.attributes.desc

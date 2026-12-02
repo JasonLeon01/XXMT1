@@ -12,6 +12,8 @@
 
 ---@class Source.MapActors.Player.Player: Engine.Character, Source.Battler.Battler
 ---@field attributes                Source.Configs.GeneralDataTypes.PlayerAttributeSet
+---@field _classAppearanceParams    Source.MapActors.Player.Player[]
+---@field _normalWalkingTexture     sf.Texture
 ---@field _loading                  boolean
 ---@field _items                    table<string, integer>
 ---@field _equips                   table<string, integer>

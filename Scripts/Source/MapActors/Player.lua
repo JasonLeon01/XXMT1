@@ -33,6 +33,28 @@ local function publishPlayerChanged(player, kind, name)
     })
 end
 
+-- Class ranks below one are the unconfirmed profession branches in the SWF.
+-- Changing the texture preserves the native Character's facing and walk frame.
+---@param player Source.MapActors.Player.Player?
+local function refreshClassAppearance(_old, _new, _change, player)
+    if player == nil then
+        return
+    end
+    local form
+    if player:getAttr("BRAVE") >= 1 then
+        form = "HeroBrave"
+    elseif player:getAttr("INTTER") >= 1 then
+        form = "HeroSage"
+    elseif player:getAttr("KING") >= 1 then
+        form = "HeroKing"
+    end
+    local texture = player._normalWalkingTexture
+    if form then
+        texture = assert(GlobalCore.TextureManager.load("/Game/Assets/Characters/Tower/" .. form .. ".png"))
+    end
+    player:setTexture(texture, false)
+end
+
 local function constrainHP(value)
     return math.max(0, value)
 end
@@ -62,6 +84,12 @@ function Player:init(texture, tag)
     Battler.init(self, attributes)
     local abilitySystem = self:getAbilitySystemComponent()
     abilitySystem:setNumericAttributeConstraint("HP", constrainHP)
+    self._normalWalkingTexture = texture
+    self._classAppearanceParams = setmetatable({ self }, { __mode = "v" })
+    for _, attribute in ipairs({ "BRAVE", "INTTER", "KING" }) do
+        abilitySystem:addAttributeChangeListener(attribute, refreshClassAppearance, self._classAppearanceParams)
+    end
+    refreshClassAppearance(nil, nil, nil, self)
     self._items = {}
     self._equips = {}
     self._equipInfo = {}

@@ -70,7 +70,10 @@ end
 function TowerPickup:onCollision(other)
     Pickup.HandleCollision(self, other, super(TowerPickup, self).onCollision, function (player, _instance, scene)
         apply(player, self.tileCode)
-        scene:showPickup("TOWER_PICKUP_" .. self.tileCode)
+        -- Consumables are applied on contact and share a record across every
+        -- occurrence of their SWF tile, without inserting a backpack item.
+        local itemID = keyIds[self.tileCode] or "TowerPickup." .. self.tileCode
+        Pickup.ShowFirstAcquisition(scene, itemID, "TOWER_PICKUP_" .. self.tileCode)
     end)
 end
 

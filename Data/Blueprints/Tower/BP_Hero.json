@@ -1,18 +1,10 @@
 {
   "type": "blueprint",
-  "parent": "Source.MapActors.TowerHero",
+  "parent": "Source.MapActors.Player",
   "attrs": {
     "texturePath": "/Game/Assets/Characters/Tower/Hero.png",
-    "defaultRect": [
-      [
-        0,
-        0,
-        32,
-        32
-      ]
-    ],
     "direction": 3,
-    "speed": 1920,
+    "speed": 160,
     "ID": "Bravor"
   },
   "graph": {
