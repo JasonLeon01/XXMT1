@@ -4,7 +4,6 @@ return {
     ["ATK"] = "攻击",
     ["BATTLE_ATK_LEFT"] = "攻击力:",
     ["BATTLE_ATK_RIGHT"] = ":攻击力",
-    ["BATTLE_CONFIRM"] = "-Enter-",
     ["BATTLE_DEF_LEFT"] = "防御力:",
     ["BATTLE_DEF_RIGHT"] = ":防御力",
     ["BATTLE_ENERGY"] = "收集的能量,HP回复{value}",

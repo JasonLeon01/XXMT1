@@ -7,8 +7,6 @@
 ---@field BATTLE_ATK_LEFT_Art_cdddcfff   Engine.Image
 ---@field BATTLE_ATK_RIGHT               Engine.PlainText
 ---@field BATTLE_ATK_RIGHT_Art_b08f0d77  Engine.Image
----@field BATTLE_CONFIRM                 Engine.PlainText
----@field BATTLE_CONFIRM_Art_ee3acd89    Engine.Image
 ---@field BATTLE_DEF_LEFT                Engine.PlainText
 ---@field BATTLE_DEF_LEFT_Art_bd455202   Engine.Image
 ---@field BATTLE_DEF_RIGHT               Engine.PlainText
@@ -17,8 +15,6 @@
 ---@field BATTLE_EXP_Art_3e5b570a        Engine.Image
 ---@field BATTLE_GOLD                    Engine.PlainText
 ---@field BATTLE_GOLD_Art_fab099fa       Engine.Image
----@field BATTLE_HERO                    Engine.PlainText
----@field BATTLE_HERO_Art_e0e25c2d       Engine.Image
 ---@field BATTLE_HP_LEFT                 Engine.PlainText
 ---@field BATTLE_HP_LEFT_Art_35d0dc11    Engine.Image
 ---@field BATTLE_HP_RIGHT                Engine.PlainText
@@ -39,6 +35,7 @@
 ---@field HeroDEF                        Engine.PlainText
 ---@field HeroHP                         Engine.PlainText
 ---@field HeroMISS                       Engine.PlainText
+---@field HeroName                       Engine.PlainText
 ---@field HeroPortrait                   Engine.Image
 ---@field MonsterATK                     Engine.PlainText
 ---@field MonsterDEF                     Engine.PlainText

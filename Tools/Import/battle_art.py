@@ -79,10 +79,8 @@ def import_panel(export, blank):
     parts.append(node("HeroPortrait", "Image", {"texture": ART_PATH + "Hero.png", "textureRect": [0, 0, 32, 32]},
                       slot(321, 33, 32, 32, 2)))
     texts = {
-        "BATTLE_HERO": (2, (316, 4, 357, 31)),
         "BATTLE_VS": (2, (170, 4, 212, 31)),
         "BATTLE_RETREAT": (2, (314, 99, 385, 128)),
-        "BATTLE_CONFIRM": (36, (314, 99, 385, 128)),
         "BATTLE_VICTORY": (36, (3, 131, 102, 163)),
         "BATTLE_EXP": (36, (103, 131, 181, 163)),
         "BATTLE_GOLD": (36, (248, 131, 305, 163)),
@@ -107,12 +105,14 @@ def import_panel(export, blank):
         label(key, x, max(0, y - 4), 30 if key == "BATTLE_VICTORY" else 15)
     for filename in obsolete:
         (ART / filename).unlink()
-    label("MonsterName", 75, 4, 15, 0.5)
+    # The titles share a baseline below Return and use the centres of their 32 px portraits.
+    label("MonsterName", 49, 18, 15, 0.5)
+    label("HeroName", 337, 18, 15, 0.5)
     for i, field in enumerate(("HP", "ATK", "DEF", "MISS")):
-        label("Monster" + field, 125, 34 + 24 * i, 15)
-        label("Hero" + field, 260, 34 + 24 * i, 15, 1)
-    label("RewardExp", 181, 133, 20)
-    label("RewardGold", 309, 133, 20)
+        label("Monster" + field, 125, 38 + 24 * i, 15)
+        label("Hero" + field, 260, 38 + 24 * i, 15, 1)
+    label("RewardExp", 181, 141, 20)
+    label("RewardGold", 309, 140, 20)
     for name, x, y, w, h in (("Return", 2, 2, 16, 16), ("Action", 311, 98, 74, 32)):
         props = {"texture": "/Game/Assets/System/ReturnButton.png"} if name == "Return" else {"texture": ART_PATH + "Transparent.png"}
         parts.append(node(name, "Button", props, slot(x, y, w, h, 10)))

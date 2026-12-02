@@ -26,7 +26,10 @@ function Controller:open(state, enemy, onFinished) end
 ---@return boolean
 function Controller:isRunning() end
 
+--- Retreats while the fight is in progress.
 function Controller:onReturn() end
+
+--- Tests the timing rings during a silver or gold slime fight.
 function Controller:confirm() end
 function Controller:refreshLocale() end
 
@@ -40,6 +43,8 @@ function Controller:setTimingVisible(visible) end
 function Controller:refreshValues() end
 function Controller:strike() end
 function Controller:afterStrike() end
+
+--- Shows the reward strip and settles victory automatically after 0.3 seconds.
 function Controller:showReward() end
 function Controller:startTiming() end
 function Controller:shrinkRing() end

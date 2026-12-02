@@ -13,11 +13,12 @@ local Controller = {
     windowOptions = { hidden = true, screen = true, focusable = true }
 }
 local FRAME = 1 / 26
+local REWARD_HOLD_SECONDS = 0.3
 local commonLabels = {
-    "BATTLE_VS", "BATTLE_HERO", "BATTLE_HP_LEFT", "BATTLE_HP_RIGHT", "BATTLE_ATK_LEFT", "BATTLE_ATK_RIGHT",
-    "BATTLE_DEF_LEFT", "BATTLE_DEF_RIGHT", "BATTLE_MISS_LEFT", "BATTLE_MISS_RIGHT"
+    "BATTLE_VS", "BATTLE_HP_LEFT", "BATTLE_HP_RIGHT", "BATTLE_ATK_LEFT", "BATTLE_ATK_RIGHT", "BATTLE_DEF_LEFT",
+    "BATTLE_DEF_RIGHT", "BATTLE_MISS_LEFT", "BATTLE_MISS_RIGHT"
 }
-local rewardLabels = { "BATTLE_CONFIRM", "BATTLE_VICTORY", "BATTLE_EXP", "BATTLE_GOLD" }
+local rewardLabels = { "BATTLE_VICTORY", "BATTLE_EXP", "BATTLE_GOLD" }
 
 local function glyphKey(text)
     local id = text:gsub(".", function (byte)
@@ -89,6 +90,7 @@ function Controller:refreshLocale()
         self:setCaption(key, self._state.phase == "victory")
     end
     self:setText("MonsterName", Locale.ApplyStringLocaleFormat(assert(self._enemy).attributes.name))
+    self:setText("HeroName", Locale.GetContent("BATTLE_HERO"))
     self.view:reflow()
 end
 
@@ -110,14 +112,21 @@ function Controller:refreshValues()
     self.view:reflow()
 end
 
-function Controller:schedule(frames, action)
+---@param self    Source.Windows.WindowBattle.Controller
+---@param seconds number
+---@param action  fun(controller: Source.Windows.WindowBattle.Controller)
+local function scheduleAfter(self, seconds, action)
     local generation = self._generation
-    self._scene:addTimer(frames * FRAME, function ()
+    self._scene:addTimer(seconds, function ()
         ---@diagnostic disable-next-line: preferred-local-alias, compare the live generation when the timer fires
         if self._generation == generation and self._state ~= nil then
             action(self)
         end
     end)
+end
+
+function Controller:schedule(frames, action)
+    scheduleAfter(self, frames * FRAME, action)
 end
 
 function Controller:open(state, enemy, onFinished)
@@ -136,6 +145,7 @@ function Controller:open(state, enemy, onFinished)
     local id = state.monster.id - 1
     ---@cast id integer
     self.ui.controls.MonsterPortrait:setTextureRect(Engine.ToIntRect(id % 8 * 32, math.floor(id / 8) * 32, 32, 32))
+    self.ui.controls.Action:setVisible(true)
     self.ui.controls.Rewards:setVisible(false)
     self.ui.controls.RewardExp:setVisible(false)
     self.ui.controls.RewardGold:setVisible(false)
@@ -206,7 +216,7 @@ function Controller:afterStrike()
     local outcome = TowerBattle.AfterStrike(s)
     self:refreshValues()
     if outcome == "victory" then
-        -- Frame 29 starts the reward jingle. The acknowledgement button appears at 36.
+        -- The jingle starts at SWF frame 29. The reward strip is fully visible at frame 36.
         s.phase = "rewardIntro"
         GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/Flash/1350.mp3")
         self:schedule(7, Controller.showReward)
@@ -218,13 +228,19 @@ function Controller:afterStrike()
 end
 
 function Controller:showReward()
-    assert(self._state).phase = "victory"
+    local state = assert(self._state)
+    if state.phase ~= "rewardIntro" then return end
+    state.phase = "victory"
+    self.ui.controls.Action:setVisible(false)
     self.ui.controls.Rewards:setVisible(true)
     self.ui.controls.RewardExp:setVisible(true)
     self.ui.controls.RewardGold:setVisible(true)
     self:setText("RewardExp", tostring(assert(self._enemy).attributes.EXP))
     self:setText("RewardGold", tostring(assert(self._enemy).attributes.GOLD))
     self:refreshLocale()
+    scheduleAfter(self, REWARD_HOLD_SECONDS, function (controller)
+        controller:finish("victory")
+    end)
 end
 
 function Controller:setTimingVisible(visible)
@@ -352,19 +368,14 @@ function Controller:endFinisher()
 end
 
 function Controller:confirm()
-    if self._state == nil then return end
-    if self._state.phase == "victory" then
-        self:finish("victory")
-    elseif self._state.phase == "timing" then
+    if self._state ~= nil and self._state.phase == "timing" then
         self:resolveTiming(math.abs(self._ringSize - self._targetSize) <= 5)
     end
 end
 
 function Controller:onReturn()
     if self._state == nil or self._state.hp <= 0 then return end
-    if self._state.phase == "victory" then
-        self:confirm()
-    elseif self._state.phase ~= "rewardIntro" then
+    if self._state.phase ~= "rewardIntro" and self._state.phase ~= "victory" then
         self:finish("retreat")
     end
 end

@@ -147,7 +147,7 @@ def import_data(scripts):
     for name, value in zip(("POISON", "WEAK", "NONE", "MAGIC", "MULTI", "KILL", "REBORN", "STEEL", "SPECIAL"), descriptions, strict=True):
         locale["TOWER_DESC_" + name] = value
     locale.update(BATTLE_HP="體力", BATTLE_ATK="攻擊力", BATTLE_DEF="防禦力", BATTLE_MISS="敏捷",
-                  BATTLE_HERO="勇者", BATTLE_RETREAT="撤退(Q)", BATTLE_VS="VS", BATTLE_CONFIRM="-Enter-",
+                  BATTLE_HERO="勇者", BATTLE_RETREAT="撤退(Q)", BATTLE_VS="VS",
                   BATTLE_VICTORY="勝利!!", BATTLE_EXP="經驗值:", BATTLE_GOLD="金幣:", BATTLE_TIMING="-SpaceBar-",
                   BATTLE_INFINITY="Infinity", BATTLE_NAN="NaN", BATTLE_MISSED="MISS!!",
                   BATTLE_ENERGY="收集的能量,HP回復{value}")

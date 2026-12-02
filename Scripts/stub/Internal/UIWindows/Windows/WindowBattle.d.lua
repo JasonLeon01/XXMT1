@@ -18,6 +18,7 @@ function Window:afterStrike() end
 
 function Window:afterTiming() end
 
+--- Tests the timing rings during a silver or gold slime fight.
 function Window:confirm() end
 
 function Window:endFinisher() end
@@ -31,6 +32,7 @@ function Window:introFrame(frame) end
 ---@return boolean
 function Window:isRunning() end
 
+--- Retreats while the fight is in progress.
 function Window:onReturn() end
 
 ---@param state      Source.Gameplay.TowerBattle.State
@@ -68,6 +70,7 @@ function Window:setCaption(key, visible) end
 ---@param visible boolean
 function Window:setTimingVisible(visible) end
 
+--- Shows the reward strip and settles victory automatically after 0.3 seconds.
 function Window:showReward() end
 
 function Window:shrinkRing() end

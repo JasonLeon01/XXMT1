@@ -178,80 +178,6 @@
             }
           },
           {
-            "name": "BATTLE_HERO_Art_e0e25c2d",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Battle/e58b87e88085.png",
-              "visible": true
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 322,
-                "top": 10,
-                "right": 30,
-                "bottom": 15
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "zOrder": 3,
-              "autoSize": false
-            }
-          },
-          {
-            "name": "BATTLE_HERO",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "fillColor": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 322,
-                "top": 6,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "zOrder": 4,
-              "autoSize": true
-            }
-          },
-          {
             "name": "BATTLE_VS_Art_75fa654e",
             "controlId": "Engine.Image",
             "properties": {
@@ -388,80 +314,6 @@
               "offsets": {
                 "left": 318,
                 "top": 100,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "zOrder": 4,
-              "autoSize": true
-            }
-          },
-          {
-            "name": "BATTLE_CONFIRM_Art_ee3acd89",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Battle/2d456e7465722d.png",
-              "visible": true
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 324,
-                "top": 105,
-                "right": 55,
-                "bottom": 14
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "zOrder": 3,
-              "autoSize": false
-            }
-          },
-          {
-            "name": "BATTLE_CONFIRM",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "fillColor": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 324,
-                "top": 101,
                 "right": 0,
                 "bottom": 0
               },
@@ -1314,8 +1166,48 @@
                 ]
               },
               "offsets": {
-                "left": 75,
-                "top": 4,
+                "left": 49,
+                "top": 18,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "zOrder": 4,
+              "autoSize": true
+            }
+          },
+          {
+            "name": "HeroName",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 15,
+              "fillColor": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 337,
+                "top": 18,
                 "right": 0,
                 "bottom": 0
               },
@@ -1355,7 +1247,7 @@
               },
               "offsets": {
                 "left": 125,
-                "top": 34,
+                "top": 38,
                 "right": 0,
                 "bottom": 0
               },
@@ -1395,7 +1287,7 @@
               },
               "offsets": {
                 "left": 260,
-                "top": 34,
+                "top": 38,
                 "right": 0,
                 "bottom": 0
               },
@@ -1435,7 +1327,7 @@
               },
               "offsets": {
                 "left": 125,
-                "top": 58,
+                "top": 62,
                 "right": 0,
                 "bottom": 0
               },
@@ -1475,7 +1367,7 @@
               },
               "offsets": {
                 "left": 260,
-                "top": 58,
+                "top": 62,
                 "right": 0,
                 "bottom": 0
               },
@@ -1515,7 +1407,7 @@
               },
               "offsets": {
                 "left": 125,
-                "top": 82,
+                "top": 86,
                 "right": 0,
                 "bottom": 0
               },
@@ -1555,7 +1447,7 @@
               },
               "offsets": {
                 "left": 260,
-                "top": 82,
+                "top": 86,
                 "right": 0,
                 "bottom": 0
               },
@@ -1595,7 +1487,7 @@
               },
               "offsets": {
                 "left": 125,
-                "top": 106,
+                "top": 110,
                 "right": 0,
                 "bottom": 0
               },
@@ -1635,7 +1527,7 @@
               },
               "offsets": {
                 "left": 260,
-                "top": 106,
+                "top": 110,
                 "right": 0,
                 "bottom": 0
               },
@@ -1675,7 +1567,7 @@
               },
               "offsets": {
                 "left": 181,
-                "top": 133,
+                "top": 141,
                 "right": 0,
                 "bottom": 0
               },
@@ -1715,7 +1607,7 @@
               },
               "offsets": {
                 "left": 309,
-                "top": 133,
+                "top": 140,
                 "right": 0,
                 "bottom": 0
               },
