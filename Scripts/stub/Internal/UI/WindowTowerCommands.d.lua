@@ -3,11 +3,13 @@
 
 ---@class Internal.UIBase.GeneratedControls.WindowTowerCommands
 ---@field Book                        Engine.Button
----@field CommandBackdrop             Engine.Image
+---@field CommandFlourish             Engine.Image
 ---@field CommandPanel                Engine.Canvas
+---@field CommandSurface              Engine.SolidRect
 ---@field Cursor                      Engine.Image
 ---@field Door                        Engine.Button
 ---@field Fly                         Engine.Button
+---@field ItemFlourish                Engine.Image
 ---@field Load                        Engine.Button
 ---@field MenuText1661Ink_ac100bbb    Engine.Image
 ---@field MenuText1661Text            Engine.PlainText
@@ -28,7 +30,6 @@
 ---@field Music                       Engine.Button
 ---@field Restart                     Engine.Button
 ---@field RestartArrow                Engine.Image
----@field RestartBackdrop             Engine.Image
 ---@field RestartNo                   Engine.Button
 ---@field RestartPanel                Engine.Canvas
 ---@field RestartText1591Ink_7afe02fe Engine.Image
@@ -40,6 +41,7 @@
 ---@field Sword                       Engine.Button
 
 ---@class Internal.UIBase.GeneratedAssets.WindowTowerCommands
+---@field RestartSurface Internal.UI.Parts.Shared.TowerPanel
 
 ---@class Internal.UI.WindowTowerCommands: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

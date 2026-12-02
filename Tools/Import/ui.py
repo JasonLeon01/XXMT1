@@ -13,7 +13,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageDraw
 from opencc import OpenCC
 from flash_text import decode_text
 
@@ -77,6 +77,57 @@ def panel(name, children, size=SIZE, bounds=None):
     return node(name, 'Canvas', dict(size=list(size)), bounds, children)
 
 
+CYAN = [0, 153, 204, 255]
+
+
+def solid_rect(name, x, y, width, height, colour, z=0):
+    return node(name, 'SolidRect', {'size': [width, height], 'fillColor': list(colour)},
+                slot(x, y, width, height, z))
+
+
+def outline_rect(name, x, y, width, height, colour=CYAN, thickness=3, z=1):
+    # The control registry supports outward outlines. Anchor four filled
+    # edges inside the box so its measured and visible bounds agree.
+    edges = []
+    t = thickness
+    for side, low, high, offsets, size in [
+        ('Top', [0, 0], [1, 0], (0, 0, 0, t), (width, t)),
+        ('Bottom', [0, 1], [1, 1], (0, -t, 0, t), (width, t)),
+        ('Left', [0, 0], [0, 1], (0, t, t, t), (t, height - 2*t)),
+        ('Right', [1, 0], [1, 1], (-t, t, t, t), (t, height - 2*t)),
+    ]:
+        placement = slot(*offsets)
+        placement['anchors'] = {'min': low, 'max': high}
+        edges.append(node(name + side, 'SolidRect',
+                          dict(size=list(size), fillColor=list(colour)), placement))
+    return panel(name, edges, (width, height), slot(x, y, width, height, z))
+
+
+def stone_panel(name, x, y, width, height, z=0):
+    return dict(name=name, controlId='Project:Parts/Shared/TowerPanel', properties={},
+                slot=slot(x, y, width, height, z), editor={}, children=[])
+
+
+def tiled_floor(name, size, origin=(0, 0), z=0):
+    return node(name, 'Image', {
+        'texture': '/Game/Assets/Tilesets/Tower.png',
+        'textureRect': [448, 224, 32, 32], 'drawAs': 'Tile',
+    }, slot(*origin, *size, z))
+
+
+def build_shared_panel():
+    width, height = 160, 96
+    children = [tiled_floor('Stone', (width, height)), outline_rect('Border', 0, 0, width, height)]
+    for z, child in enumerate(children):
+        child['slot'] = slot(0, 0, 0, 0, z)
+        child['slot']['anchors']['max'] = [1, 1]
+    asset = dict(type='uiAsset', designSize=dict(width=width, height=height),
+                 palette=dict(exposed=True, displayName='Tower Panel', category='Parts / Shared'),
+                 root=panel('Root', children, (width, height)))
+    (ROOT / 'Data/UI/Parts/Shared/TowerPanel.json').write_text(
+        json.dumps(asset, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
 def picture(name, filename, x, y, w, h, z=0):
     return node(name, 'Image', {'texture': ART_PATH + filename}, slot(x, y, w, h, z))
 
@@ -122,7 +173,7 @@ def text_value(number):
     return s.replace('\n--- RECORDSEPARATOR ---\n','\n')
 
 
-def text_layer(group, key, box, fg, bg, size, ink=(255,255,255), value=None):
+def isolate_ink(fg, bg, box, ink):
     # Invert source-over blending against the text-free render. Use the
     # strongest contrasting channel to minimise roundoff on textured surfaces.
     orig = fg.crop(box).convert('RGBA')
@@ -149,6 +200,11 @@ def text_layer(group, key, box, fg, bg, size, ink=(255,255,255), value=None):
             out=[max(0,min(255,round(b[c]+(a[c]-b[c])*255/alpha))) for c in range(3)]
         pixels.append((*out, alpha))
     bitmap.putdata(pixels)
+    return bitmap
+
+
+def text_layer(group, key, box, fg, bg, size, ink=(255,255,255), value=None):
+    bitmap = isolate_ink(fg, bg, box, ink)
     bounds = bitmap.getbbox()
     if bounds is None:
         return []
@@ -219,15 +275,16 @@ def clamp_box(box,size):
     return max(0,box[0]),max(0,box[1]),min(size[0],box[2]),min(size[1],box[3])
 
 
-def stage(group, frame, exclude=()):
-    fg=Image.open(args.export/'frames'/f'{frame}.png')
-    bg=Image.open(blank/f'{frame}.png')
-    nodes=[graphic(group+'Background',bg)]
-    for number,box,size,ink in walk_text(timeline(tags,frame).values()):
-        box=clamp_box(box, fg.size)
-        if box[2]>box[0] and box[3]>box[1] and number not in exclude:
-            nodes.extend(text_layer(group,number,box,fg,bg,size,ink))
-    return nodes
+def stage_text(group, frame):
+    # The frame pair is an import-time stencil for individual text runs only.
+    original = Image.open(args.export / "frames" / f"{frame}.png")
+    without_text = Image.open(blank / f"{frame}.png")
+    labels = []
+    for number, box, size, ink in walk_text(timeline(tags, frame).values()):
+        box = clamp_box(box, original.size)
+        if box[2] > box[0] and box[3] > box[1]:
+            labels.extend(text_layer(group, number, box, original, without_text, size, ink))
+    return labels
 
 
 def motion(name,target,start,end,depth,origin):
@@ -257,80 +314,260 @@ def fade(name,target,frames):
 
 
 def class_portraits():
-    return [graphic('ClassPortrait'+str(i),Image.open(args.export/f'frames/{150+i}.png').crop((37,34,72,72)),37,34,1)
-            for i in range(1,5)]
+    from hud_layout import face_controls
+    return face_controls()
+
+
+def hud_resource_marks(parts, group):
+    from hud_layout import split_resource_marks
+    with Image.open(args.export / "frames/181.png") as foreground, Image.open(blank / "181.png") as background:
+        return split_resource_marks(parts, group, foreground, background)
+
+
+def title_artwork():
+    """Import the two navigation ornaments and the isolated SWF radial overlay."""
+    shapes = work / "title-shapes"
+    shapes.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "java",
+            "-jar",
+            str(args.ffdec),
+            "-selectid",
+            "60,62",
+            "-format",
+            "shape:png",
+            "-export",
+            "shape",
+            str(shapes),
+            str(args.swf),
+        ],
+        check=True,
+    )
+    dot = Image.open(shapes / "62.png").convert("RGBA")
+    dot.save(ART / "TitlePageDot.png", optimize=True)
+    # The white help-frame edges are native rectangles. Only its rounded ends
+    # need art. Store the four original 13px corners on a small texture.
+    frame = Image.open(shapes / "60.png").convert("RGBA")
+    w, h = frame.size
+    radius = 13
+    corners = Image.new("RGBA", (4 * radius, radius))
+    for i, (x, y) in enumerate(((0, 0), (w - radius, 0), (0, h - radius), (w - radius, h - radius))):
+        corners.paste(frame.crop((x, y, x + radius, y + radius)), (i * radius, 0))
+    corners.save(ART / "TitleFrameCorners.png", optimize=True)
+
+    # Sprite 19 contains only shape 18, an uncoloured radial alpha gradient.
+    # Its registration point places it at (-96,-168) on the stage.
+    vignette = Image.open(args.export / "sprites/DefineSprite_19/1.png").convert("LA")
+    assert vignette.getextrema()[0] == (0, 0)
+    vignette.save(ART / "TitleVignette.png", optimize=True)
+
+
+def build_title_help_frame():
+    # Shapes 60 and 79 have the same corner radius and stroke thickness.
+    # All four edge lengths follow the nested frame's designer slot.
+    width, height = 512, 280
+    radius, stroke = 13, 6
+    children = []
+    for name, low, high, offsets, size in [
+        ("Top", [0, 0], [1, 0], (radius, 0, radius, stroke), (width - 2 * radius, stroke)),
+        ("Bottom", [0, 1], [1, 1], (radius, -stroke, radius, stroke), (width - 2 * radius, stroke)),
+        ("Left", [0, 0], [0, 1], (0, radius, stroke, radius), (stroke, height - 2 * radius)),
+        ("Right", [1, 0], [1, 1], (-stroke, radius, stroke, radius), (stroke, height - 2 * radius)),
+    ]:
+        edge = solid_rect(name, 0, 0, *size, (255, 255, 255, 255))
+        edge["slot"] = slot(*offsets)
+        edge["slot"]["anchors"] = {"min": low, "max": high}
+        children.append(edge)
+    for i, (name, ax, ay) in enumerate(
+        (("TopLeft", 0, 0), ("TopRight", 1, 0), ("BottomLeft", 0, 1), ("BottomRight", 1, 1))
+    ):
+        corner = picture(name, "TitleFrameCorners.png", -radius * ax, -radius * ay, radius, radius)
+        corner["properties"]["textureRect"] = [i * radius, 0, radius, radius]
+        corner["slot"]["anchors"] = {"min": [ax, ay], "max": [ax, ay]}
+        children.append(corner)
+    asset = dict(
+        type="uiAsset",
+        designSize={"width": width, "height": height},
+        palette=dict(exposed=True, displayName="Help Frame", category="Parts / Title"),
+        root=panel("Root", children, (width, height)),
+    )
+    path = ROOT / "Data/UI/Parts/Title/HelpFrame.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(asset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def title_help_frame(name, x, y, width, height):
+    return dict(
+        name=name,
+        controlId="Project:Parts/Title/HelpFrame",
+        properties={},
+        slot=slot(x, y, width, height),
+        editor={},
+        children=[],
+    )
+
+
+def bestiary_portraits():
+    from floors import MONSTERS
+
+    placements = timeline(tags, 111)
+    portraits = []
+    for placed in placements.values():
+        symbol = placed.get("id")
+        if symbol not in (87, 92, 97, 102, 107, 112, 117, 122):
+            continue
+        monster = MONSTERS.index(symbol) + 1
+        mx, my, *_ = placed["m"]
+        portraits.append(
+            node(
+                f"BestiaryMonster{monster:02}",
+                "CharacterView",
+                {
+                    "size": [32, 32],
+                    "texture": f"/Game/Assets/Characters/Tower/Monsters/{monster:02}.png",
+                    "textureRect": [0, 0, 32, 32],
+                    "characterScale": [1, 1],
+                    "animatable": True,
+                    "switchInterval": 4 / 26,
+                },
+                slot(round(mx / 20) - 16, round(my / 20) - 16, 32, 32, 2),
+            )
+        )
+    return portraits
+
+
+def opening_page(home_text):
+    children, animations = [], []
+    for ident, name, depth, start, origin in [
+        (21, "Logo", 238, 4, (2880, 1286)),
+        (23, "Version", 240, 101, (6318, 2198)),
+    ]:
+        run = []
+        for label in home_text:
+            if label["name"].startswith(f"HomeText{ident}"):
+                clone = deepcopy(label)
+                clone["name"] = clone["name"].replace("Home", "Opening")
+                run.append(clone)
+        children.append(panel(name, run, bounds=slot(0, 0, *SIZE)))
+        animation = motion("Reveal" + name, name, start, 108, depth, origin)
+        if start > 4:
+            for track, keys in animation["tracks"].items():
+                for entry in keys:
+                    entry["time"] += (start - 4) / 26
+                initial = [255, 255, 255, 0] if track == "colour" else keys[0]["value"]
+                keys.insert(0, dict(time=0, value=initial))
+        animation["duration"] = 104 / 26
+        for keys in animation["tracks"].values():
+            keys[-1]["time"] = animation["duration"]
+        animations.append(animation)
+    return panel("Opening", children, bounds=slot(0, 0, *SIZE, 2)), animations
+
+
+def title_pointer():
+    source = args.export / "sprites"
+    corners = Image.open(source / "DefineSprite_56/1.png")
+    frames = [Image.open(source / f"DefineSprite_54/{n}.png") for n in range(1, 18)]
+    atlas = Image.new("RGBA", (87 * len(frames), 42))
+    for i, frame in enumerate(frames):
+        atlas.paste(frame, (87 * i, 0))
+    atlas.save(ART / "PointerFill.png", optimize=True)
+    fill = picture("PointerFill", "PointerFill.png", 0, 0, 87, 42)
+    fill["properties"]["textureRect"] = [0, 0, 87, 42]
+    children = [fill]
+    flips = [
+        None,
+        Image.Transpose.FLIP_LEFT_RIGHT,
+        Image.Transpose.FLIP_TOP_BOTTOM,
+        Image.Transpose.ROTATE_180,
+    ]
+    for i, flip in enumerate(flips, 1):
+        children.append(
+            graphic("PointerCorner" + str(i), corners.transpose(flip) if flip is not None else corners)
+        )
+    children.append(graphic("PointerCross", Image.open(source / "DefineSprite_58/1.png")))
+    return panel("Pointer", children, bounds=slot(0, 0, *SIZE, 7))
 
 
 def build_title():
-    groups=[]
-    animations=[]
-    for group,frame in [('Home',108),('Guide',109),('GuideEnd',110),('Bestiary',111),('Story',181)]:
-        parts=stage(group,frame)
-        if group=='Home':
-            bare=Image.open(args.export/'frames/4.png')
-            opening=[graphic('OpeningBricks',bare)]
-            for ident,name,dep,start,origin in [(21,'Logo',238,4,(2880,1286)),(23,'Version',240,101,(6318,2198))]:
-                called=[]
-                for el in parts:
-                    if el['name'].startswith(f'HomeText{ident}'):
-                        clone=deepcopy(el);clone['name']=clone['name'].replace('Home','Opening');called.append(clone)
-                opening.append(panel(name,called,bounds=slot(0,0,*SIZE)))
-                anim=motion('Reveal'+name,name,start,108,dep,origin)
-                if start>4:
-                    for track,keys in anim['tracks'].items():
-                        for entry in keys: entry['time']+=(start-4)/26
-                        keys.insert(0,dict(time=0,value=[255,255,255,0] if track=='colour' else keys[0]['value']))
-                anim['duration']=104/26
-                # Last key uses the identical duration value accepted by the engine.
-                for keys in anim['tracks'].values(): keys[-1]['time']=anim['duration']
-                animations.append(anim)
-            groups.append(panel('Opening',opening,bounds=slot(0,0,*SIZE)))
-        if group=='Story':
-            backdrop=graphic('TowerBricks',Image.open(args.export/'frames/150.png'))
-            # In 112..150 the radial darkening is lifted off the same brick wall.
-            dark=picture('Shade','OpeningBricks.png',0,0,*SIZE)
-            groups.append(panel('Passage',[backdrop,dark],bounds=slot(0,0,*SIZE)))
-            animations.append(fade('LiftShade','Shade',[(112,255),(150,0)]))
-            body=[item for item in parts if item['name'].startswith('StoryText246')]
-            prompt=[item for item in parts if item['name'].startswith('StoryText250')]
-            parts=[item for item in parts if item not in body and item not in prompt]
-            parts+=class_portraits()[:1]
-            parts.append(panel('StoryBody',body,bounds=slot(0,0,*SIZE,3)))
-            parts.append(panel('StoryPrompt',prompt,bounds=slot(0,0,*SIZE,3)))
-            animations.append(fade('TellStory','StoryBody',[(151,0),(180,255),(181,255)]))
-        targets={
-            'Home':[('Start',70,173,128,34),('Help',222,238,130,33),('Monsters',382,302,129,34)],
-            'Guide':[('Next',37,346,140,55),('GuideBack',383,346,170,55)],
-            'GuideEnd':[('GuideEndBack',383,346,170,55)],
-            'Bestiary':[('BestiaryBack',390,326,160,52)],
-            'Story':[('Continue',0,0,570,410)]}[group]
-        parts.extend(button(*spec) for spec in targets)
-        if group in ('Guide', 'GuideEnd', 'Bestiary'):
-            parts.append(button(group+'Return',2,2,26,26,True))
-        groups.append(panel(group,parts,bounds=slot(0,0,*SIZE)))
-    source=args.export/'sprites'
-    corners=Image.open(source/'DefineSprite_56/1.png')
-    cursor=[graphic('PointerFill',Image.open(source/'DefineSprite_54/1.png'))]
-    frames=[Image.open(source/f'DefineSprite_54/{n}.png') for n in range(1,18)]
-    atlas=Image.new('RGBA',(87*len(frames),42))
-    for i,frame in enumerate(frames):atlas.paste(frame,(87*i,0))
-    atlas.save(ART/'PointerFill.png',optimize=True)
-    cursor[0]['properties']['textureRect']=[0,0,87,42]
-    for i,flip in enumerate([None,Image.Transpose.FLIP_LEFT_RIGHT,Image.Transpose.FLIP_TOP_BOTTOM,Image.Transpose.ROTATE_180],1):
-        cursor.append(graphic('PointerCorner'+str(i),corners.transpose(flip) if flip is not None else corners))
-    cursor.append(graphic('PointerCross',Image.open(source/'DefineSprite_58/1.png')))
-    groups.append(panel('Pointer',cursor,bounds=slot(0,0,*SIZE,7)))
-    ui('Title',groups,animations=animations)
+    from hud_layout import atlas_tile
+
+    title_artwork()
+    build_title_help_frame()
+    home_text = stage_text("Home", 108)
+    opening, animations = opening_page(home_text)
+    # The SWF first places bitmap 15 (Tower cell 93) at exactly one source
+    # pixel per stage pixel. Its spotlight fades independently at frames 112–150.
+    children = [
+        atlas_tile("TitleBricks", 93, 0, 0, *SIZE),
+        picture("Vignette", "TitleVignette.png", -96, -168, 740, 740, 1),
+        opening,
+    ]
+    animations.append(fade("LiftShade", "Vignette", [(112, 255), (150, 0)]))
+    home = []
+    for name, x, y in [("Start", 70, 174), ("Help", 223, 238), ("Monsters", 383, 302)]:
+        home.append(tiled_floor(name + "Surface", (128, 32), (x, y)))
+        home.append(button(name, x, y, 128, 32))
+    children.append(panel("Home", home + home_text, bounds=slot(0, 0, *SIZE, 2)))
+
+    page_buttons = {
+        "Guide": [("Next", 41, 357, 37, 346, 140, 55), ("GuideBack", 404, 357, 383, 346, 170, 55)],
+        "GuideEnd": [("GuideEndBack", 404, 357, 383, 346, 170, 55)],
+        "Bestiary": [("BestiaryBack", 394, 332, 390, 326, 160, 52)],
+    }
+    for group, frame in [("Guide", 109), ("GuideEnd", 110), ("Bestiary", 111)]:
+        if group == "Bestiary":
+            parts = [title_help_frame(group + "Frame", 14, 66, 544, 325), *bestiary_portraits()]
+        else:
+            parts = [title_help_frame(group + "Frame", 33, 63, 512, 280)]
+        for name, dot_x, dot_y, x, y, w, h in page_buttons[group]:
+            parts.extend(
+                [
+                    picture(name + "Dot", "TitlePageDot.png", dot_x, dot_y, 41, 41, 2),
+                    button(name, x, y, w, h),
+                ]
+            )
+        parts += stage_text(group, frame)
+        parts.append(button(group + "Return", 2, 2, 26, 26, True))
+        children.append(panel(group, parts, bounds=slot(0, 0, *SIZE, 2)))
+
+    story_labels = stage_text("Story", 181)
+    body = [label for label in story_labels if label["name"].startswith("StoryText246")]
+    prompt = [label for label in story_labels if label["name"].startswith("StoryText250")]
+    hud_labels = hud_resource_marks(
+        [label for label in story_labels if label not in body and label not in prompt], "Story"
+    )
+    story = [
+        # The story precedes the map sprites, so the inner part of shape 248's
+        # three-pixel stroke is still visible inside the shared gameplay opening.
+        solid_rect("StoryMapRim", 192, 32, 352, 352, CYAN),
+        solid_rect("StoryMapBlack", 194, 33, 349, 349, (0, 0, 0, 255)),
+        dict(
+            name="StoryTowerFrame",
+            controlId="Project:Parts/Shared/TowerHUDFrame",
+            properties={},
+            slot=slot(0, 0, *SIZE, 1),
+            editor={},
+            children=[],
+        ),
+        *class_portraits()[:1],
+        *hud_labels,
+        panel("StoryBody", body, bounds=slot(0, 0, *SIZE, 3)),
+        panel("StoryPrompt", prompt, bounds=slot(0, 0, *SIZE, 3)),
+        button("Continue", 0, 0, *SIZE),
+    ]
+    children.append(panel("Story", story, bounds=slot(0, 0, *SIZE, 2)))
+    animations.append(fade("TellStory", "StoryBody", [(151, 0), (180, 255), (181, 255)]))
+    children.append(title_pointer())
+    ui("Title", children, animations=animations)
 
 
 def build_hud():
     group='Hud'
     fg=Image.open(args.export/'frames/181.png')
     bg=Image.open(blank/'181.png')
-    frame=bg.copy()
-    # Tile sprites in Flash are painted above the two-pixel inner rim.
-    ImageDraw.Draw(frame).rectangle((192,32,543,383),fill=BLANK)
-    parts=[graphic('TowerFrame',frame), *class_portraits()]
+    from hud_layout import write_frame
+    parts=[write_frame(args.export, work, args.ffdec), *class_portraits()]
     for n,box,size,ink in walk_text([dict(id=172)]):
         parts.extend(text_layer(group,n,box,fg,bg,size,ink))
     for obj in timeline(tags,181).values():
@@ -352,7 +589,7 @@ def build_hud():
     hint=Image.open(args.export/'frames/220.png')
     parts+=text_layer('Hud',1691,(445,385,568,410),hint,bg,18,(46,0,0))
     parts += [button('Menu',33,32,40,44),button('KeyList',447,385,119,25),button('RemoteShop',34,351,60,33)]
-    ui('PlayerAttrHUD',parts)
+    ui('PlayerAttrHUD',hud_resource_marks(parts, group))
 
 
 def build_menu():
@@ -361,7 +598,14 @@ def build_menu():
     bg=Image.open(blank/'DefineSprite_1672/2.png')
     without_logo=bg.copy()
     ImageDraw.Draw(without_logo).rectangle((45,50,327,270),fill=(0,0,0,255))
-    body=[graphic('CommandBackdrop',without_logo)]
+    # The command screen is black with two placements of the same white
+    # flourish (Flash shape 1660), above the separate title and option labels.
+    flourish_mask=bg.crop((2,19,77,29)).convert('L')
+    flourish=Image.new('RGBA',flourish_mask.size,'white')
+    flourish.putalpha(flourish_mask)
+    body=[solid_rect('CommandSurface',0,0,*fg.size,[0,0,0,255]),
+          graphic('CommandFlourish',flourish,2,19,1),
+          picture('ItemFlourish','CommandFlourish.png',190,18,*flourish.size,1)]
     body.extend(text_layer('Menu',21,(45,50,327,270),bg,without_logo,72,(77,77,77)))
     for n,box,size,ink in walk_text(timeline(definitions[1672].find('subTags'),2).values()):
         box=clamp_box(box,fg.size)
@@ -374,50 +618,30 @@ def build_menu():
     fg=Image.open(args.export/'sprites/DefineSprite_1608/128.png')
     bg=Image.open(blank/'DefineSprite_1608/128.png')
     bounds=fg.getbbox()
-    no_arrow=bg.copy()
-    alternate=Image.open(blank/'DefineSprite_1608/129.png')
-    no_arrow.paste(alternate.crop((82,51,107,87)),(82,51))
-    confirm=[graphic('RestartBackdrop',no_arrow.crop(bounds))]
+    box_size=(bounds[2]-bounds[0],bounds[3]-bounds[1])
+    confirm=[stone_panel('RestartSurface',0,0,*box_size)]
     confirm+=text_layer('Restart',1591,clamp_box((35,0,250,132),fg.size),fg,bg,16)
     confirm.extend([button('RestartYes',0,54,259,33),button('RestartNo',0,87,259,35)])
     confirm.append(picture('RestartArrow','ChoiceArrow.png',87,58,14,14,7))
     ui('WindowTowerCommands',[frame,cursor,panel('RestartPanel',confirm,(259,133),slot(237,63,259,133)),button('Return',2,2,26,26,True)])
 
 
-def tiled_floor(name, size):
-    # Tower floor 126 is the original opaque 32px stone tile (SWF bitmap 27).
-    return node(name, 'Image', {
-        'texture': '/Game/Assets/Tilesets/Tower.png',
-        'textureRect': [448, 224, 32, 32],
-        'drawAs': 'Tile',
-    }, slot(0, 0, *size))
-
-
-def dialogue_outline(clip):
-    # Keep only the original three-pixel stroke. The logical-size Image
-    # preserves its width at both 1x and Retina scale.
-    rim=Image.open(args.export/f'sprites/DefineSprite_{clip}/1.png').convert('RGBA')
-    w,h=rim.size
-    ImageDraw.Draw(rim).rectangle((3,3,w-4,h-4),fill=BLANK)
-    return rim
-
-
 def build_message_window():
     arrow_source=Image.open(args.export/'buttons/DefineButton2_1592/1_up.png')
     arrow_source.crop(arrow_source.getbbox()).save(ART/'ChoiceArrow.png',optimize=True)
     speech, choice = [], []
-    for group,size,clip,children in [('Speech',(259,131),1454,speech),('Choice',(227,259),1410,choice)]:
+    for group,size,children in [('Speech',(259,131),speech),('Choice',(227,259),choice)]:
         is_choice=group=='Choice'
-        children.append(tiled_floor(group+'Floor',size))
-        children.append(graphic(group+'Outline',dialogue_outline(clip),z=1))
+        children.append(stone_panel(group+'Panel',0,0,*size))
         # Map actors supply a live portrait texture. The Hero uses the idle
         # front-facing cell even when movement last faced the other direction.
         px,py=(33,33) if is_choice else (14,11)
         children.append(node(group+'Portrait','CharacterView',dict(size=[32,32],texture='',animatable=False),
                              slot(px,py,32,32,2)))
-        symbol,origin=(1411,(0,31)) if is_choice else (1402,(13,10))
-        mount=Image.open(work/f'chrome/{symbol}.png')
-        children.append(graphic(group+'PortraitMount',mount,*origin,3))
+        x,y=(32,31) if is_choice else (13,10)
+        children.append(outline_rect(group+'PortraitBorder',x,y,35,35,z=3))
+        if is_choice:
+            children.append(solid_rect('ChoiceDivider',2,112,size[0]-4,3,CYAN,1))
         name=text_node(group+'Name',120 if is_choice else 139,8,19,align=0.5)
         name['properties']['bold']=True
         children.append(name)
@@ -440,30 +664,26 @@ def build_message_window():
                 slot=slot(0,0,227,26,11),editor={},children=[])
     pause=dict(name='WindowPauseMark',controlId='Project:Parts/Shared/WindowPauseMark',properties={},
                slot=slot(0,0,16,16,0),editor={},children=[])
-    # WindowBase owns a native window frame. Its authored tile and Flash outline
-    # provide the visible skin for both layouts.
+    # WindowBase uses its host frame for sizing; the shared TowerPanel draws each page.
     host_frame=node('WindowFrame','Window',dict(size=[259,259],windowSkin='',visible=False),slot(0,0,259,259))
     ui('WindowMessage',[host_frame,content,pause,chrome],(259,259))
 
 
 def build_pickup():
-    outline = Image.open(blank/'DefineSprite_1616/2.png').convert('RGBA')
-    width, height = outline.size
-    ImageDraw.Draw(outline).rectangle((3,3,width-4,height-4),fill=BLANK)
+    width, height = 419, 35
     parts = [
-        tiled_floor('PickupFloor', outline.size),
-        graphic('PickupOutline', outline, z=1),
+        stone_panel('PickupSurface',0,0,width,height),
         text_node('Obtained',13,10,18),
         text_node('ItemName',61,10,18),
         button('Advance',0,0,width,height),
     ]
-    ui('WindowPickup',parts,outline.size)
+    ui('WindowPickup',parts,(width,height))
 
 
 def build_map_cover():
     fg=Image.open(args.export/'sprites/DefineSprite_877/1.png')
     bg=Image.new('RGBA',fg.size,'black')
-    children=[graphic('MapCoverBackdrop',bg)]
+    children=[solid_rect('CoverSurface',0,0,*fg.size,[0,0,0,255])]
     children.extend(text_layer('Map',21,(0,0,*fg.size),fg,bg,64))
     children.append(text_node('RegionName',176,280,23,align=0.5))
     ui('RegionTitle',[panel('Cover',children,fg.size,slot(192,32,*fg.size))],
@@ -473,10 +693,14 @@ def build_map_cover():
 
 def build_item():
     pages=[]
-    for prefix,sprite_id,y in [('Door',1648,270),('Sword',1658,173)]:
+    for prefix,sprite_id,y,icon_rect in [('Door',1648,270,[64,96,32,32]),('Sword',1658,173,[0,160,32,32])]:
         fg=Image.open(args.export/f'sprites/DefineSprite_{sprite_id}/2.png')
         bg=Image.open(blank/f'DefineSprite_{sprite_id}/2.png')
-        parts=[graphic(prefix+'Background',bg)]
+        parts=[stone_panel(prefix+'Surface',0,0,*fg.size),
+               node(prefix+'Icon','Image',{'texture':'/Game/Assets/Tilesets/Tower.png',
+                                           'textureRect':icon_rect},slot(22,34,32,32,1)),
+               outline_rect(prefix+'IconFrame',20,32,35,35,z=2),
+               picture(prefix+'Cursor','ChoiceArrow.png',70,43,13,14,2)]
         for n,box,sz,ink in walk_text(timeline(definitions[sprite_id].find('subTags'),2).values(),(30,30,1,1)):
             box=clamp_box(box,fg.size)
             if box[0]<box[2] and box[1]<box[3]:parts.extend(text_layer(prefix,n,box,fg,bg,sz,ink))
@@ -488,6 +712,7 @@ def build_item():
 
 
 def build():
+    build_shared_panel()
     Image.new('RGBA',(1,1),BLANK).save(ART/'Hit.png')
     build_title()
     build_hud()
@@ -512,7 +737,6 @@ if __name__=='__main__':
     remove_text(args.swf,work/'blank.swf')
     subprocess.run([*java,'-select','1,4,108-111,181','-export','frame',str(blank),str(work/'blank.swf')],check=True)
     subprocess.run([*java,'-selectid','1608,1616,1648,1658,1672,1673','-export','sprite',str(blank),str(work/'blank.swf')],check=True)
-    subprocess.run([*java,'-selectid','1402,1411','-format','shape:png','-export','shape',str(work/'chrome'),str(args.swf)],check=True)
     tags=ET.parse(xml).getroot().find('tags')
     definitions={}
     for t in tags:

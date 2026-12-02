@@ -313,13 +313,238 @@
         }
       },
       {
-        "name": "LoadingTrack",
-        "controlId": "Engine.Image",
+        "name": "LoadBar",
+        "controlId": "Engine.Canvas",
         "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingTrack.png"
+          "size": [
+            553,
+            25
+          ]
         },
         "editor": {},
-        "children": [],
+        "children": [
+          {
+            "name": "Progress",
+            "controlId": "Engine.ProgressBar",
+            "properties": {
+              "size": [
+                542,
+                14
+              ],
+              "progress": 0,
+              "backgroundColor": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "fillColor": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "fillTexture": "/Game/Assets/System/Flash/LoadingGradient.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 5,
+                "top": 5,
+                "right": 542,
+                "bottom": 14
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "TopEdge",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/LoadingRimGradient.png",
+              "colour": [
+                255,
+                255,
+                255,
+                128
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 16,
+                "top": 0,
+                "right": 521,
+                "bottom": 1
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "TopRim",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/LoadingRimGradient.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 16,
+                "top": 1,
+                "right": 521,
+                "bottom": 4
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "BottomRim",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/LoadingRimGradient.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 16,
+                "top": 19,
+                "right": 521,
+                "bottom": 5
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "LoadingLeftEnd",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/LoadingLeftEnd.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 16,
+                "bottom": 25
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "LoadingRightEnd",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/LoadingRightEnd.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 537,
+                "top": 0,
+                "right": 16,
+                "bottom": 25
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          }
+        ],
         "slot": {
           "anchors": {
             "min": [
@@ -346,10 +571,18 @@
         }
       },
       {
-        "name": "LoadingFill",
-        "controlId": "Engine.Image",
+        "name": "Loaded",
+        "controlId": "Engine.PlainText",
         "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingFill.png"
+          "text": "",
+          "characterSize": 60,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "font": "/Game/Assets/Fonts/TowerLoadingNumbers.ttf"
         },
         "editor": {},
         "children": [],
@@ -365,30 +598,32 @@
             ]
           },
           "offsets": {
-            "left": 10,
-            "top": 323,
-            "right": 553,
-            "bottom": 25
+            "left": 71,
+            "top": 67,
+            "right": 0,
+            "bottom": 0
           },
           "alignment": [
             0,
             0
           ],
-          "autoSize": false,
-          "zOrder": 1
+          "autoSize": true,
+          "zOrder": 4
         }
       },
       {
-        "name": "Loaded1",
-        "controlId": "Engine.Image",
+        "name": "Total",
+        "controlId": "Engine.PlainText",
         "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
+          "text": "",
+          "characterSize": 60,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "font": "/Game/Assets/Fonts/TowerLoadingNumbers.ttf"
         },
         "editor": {},
         "children": [],
@@ -404,30 +639,32 @@
             ]
           },
           "offsets": {
-            "left": 69,
-            "top": 55,
-            "right": 33,
-            "bottom": 66
+            "left": 70,
+            "top": 144,
+            "right": 0,
+            "bottom": 0
           },
           "alignment": [
             0,
             0
           ],
-          "autoSize": false,
-          "zOrder": 2
+          "autoSize": true,
+          "zOrder": 4
         }
       },
       {
-        "name": "Loaded2",
-        "controlId": "Engine.Image",
+        "name": "Percent",
+        "controlId": "Engine.PlainText",
         "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
+          "text": "",
+          "characterSize": 60,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "font": "/Game/Assets/Fonts/TowerLoadingNumbers.ttf"
         },
         "editor": {},
         "children": [],
@@ -443,602 +680,17 @@
             ]
           },
           "offsets": {
-            "left": 69,
-            "top": 55,
-            "right": 33,
-            "bottom": 66
+            "left": 71,
+            "top": 218,
+            "right": 0,
+            "bottom": 0
           },
           "alignment": [
             0,
             0
           ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Loaded3",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 55,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Loaded4",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 55,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Loaded5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 55,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Loaded6",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 55,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Loaded7",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 55,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Total1",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 132,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Total2",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 132,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Total3",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 132,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Total4",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 132,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Total5",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 132,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Total6",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 132,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Total7",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 132,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Percent1",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 206,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Percent2",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 206,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
-        }
-      },
-      {
-        "name": "Percent3",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/LoadingDigits.png",
-          "textureRect": [
-            0,
-            0,
-            33,
-            66
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 69,
-            "top": 206,
-            "right": 33,
-            "bottom": 66
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 2
+          "autoSize": true,
+          "zOrder": 4
         }
       }
     ]

@@ -11,7 +11,6 @@
 ---@field _generation integer
 ---@field _ringSize   number
 ---@field _targetSize number
----@field _timingArt  boolean
 ---@field _captionArt table<string, { image: Engine.ControlBase, hash: string }>
 local Controller = {}
 
@@ -47,6 +46,9 @@ function Controller:afterStrike() end
 --- Shows the reward strip and settles victory automatically after 0.3 seconds.
 function Controller:showReward() end
 function Controller:startTiming() end
+
+---@param pressed boolean
+function Controller:animateTimingHand(pressed) end
 function Controller:shrinkRing() end
 function Controller:afterTiming() end
 function Controller:startFinisher() end

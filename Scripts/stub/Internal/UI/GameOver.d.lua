@@ -3,7 +3,6 @@
 
 ---@class Internal.UIBase.GeneratedControls.GameOver
 ---@field DefeatCursor               Engine.Image
----@field DefeatPanel                Engine.Image
 ---@field DefeatText1377Ink_31d5296f Engine.Image
 ---@field DefeatText1377Text         Engine.PlainText
 ---@field DefeatText1606Ink_5cb29d7d Engine.Image
@@ -16,6 +15,7 @@
 ---@field Root                       Engine.Canvas
 
 ---@class Internal.UIBase.GeneratedAssets.GameOver
+---@field PromptSurface Internal.UI.Parts.Shared.TowerPanel
 
 ---@class Internal.UI.GameOver: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

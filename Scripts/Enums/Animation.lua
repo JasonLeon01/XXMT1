@@ -44,7 +44,6 @@ local Animation = {
     BattleRebound2 = "BattleRebound2",
     BattleSageCombo1 = "BattleSageCombo1",
     BattleTimingCounter1 = "BattleTimingCounter1",
-    BattleTimingMatch2 = "BattleTimingMatch2",
     attack = "attack",
     watershot = "watershot",
     waterspread = "waterspread",

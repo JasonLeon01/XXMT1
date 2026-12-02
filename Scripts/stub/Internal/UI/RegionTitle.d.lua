@@ -3,7 +3,7 @@
 
 ---@class Internal.UIBase.GeneratedControls.RegionTitle
 ---@field Cover                 Engine.Canvas
----@field MapCoverBackdrop      Engine.Image
+---@field CoverSurface          Engine.SolidRect
 ---@field MapText21Ink_285bbedd Engine.Image
 ---@field MapText21Text         Engine.PlainText
 ---@field RegionName            Engine.PlainText

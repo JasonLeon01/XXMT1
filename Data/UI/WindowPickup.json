@@ -21,20 +21,9 @@
     "editor": {},
     "children": [
       {
-        "name": "PickupFloor",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/Tilesets/Tower.png",
-          "textureRect": [
-            448,
-            224,
-            32,
-            32
-          ],
-          "drawAs": "Tile"
-        },
-        "editor": {},
-        "children": [],
+        "name": "PickupSurface",
+        "controlId": "Project:Parts/Shared/TowerPanel",
+        "properties": {},
         "slot": {
           "anchors": {
             "min": [
@@ -58,40 +47,9 @@
           ],
           "autoSize": false,
           "zOrder": 0
-        }
-      },
-      {
-        "name": "PickupOutline",
-        "controlId": "Engine.Image",
-        "properties": {
-          "texture": "/Game/Assets/System/Flash/PickupOutline.png"
         },
         "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 419,
-            "bottom": 35
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 1
-        }
+        "children": []
       },
       {
         "name": "Obtained",

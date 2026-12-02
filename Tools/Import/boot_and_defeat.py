@@ -6,11 +6,91 @@ from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
 
-from PIL import Image
-from ui import ART, ROOT, button, digest, graphic, node, panel, picture, slot, text_layer, text_node, ui
+from PIL import Image, ImageOps
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.svgLib.path import parse_path
+import vtracer
+from ui import ART, ART_PATH, ROOT, button, digest, graphic, node, panel, picture, slot, stone_panel, text_layer, text_node, ui
 
 
-def loading_digits(tags, swf, work, ffdec):
+def loading_bar(full, empty):
+    # Shapes 9 and 12 use horizontal gradients. The native ProgressBar clips
+    # the fill; the decorative stroke has two curved ends and straight rails.
+    width, height = full.size
+    cap = 16
+    rail_width = width - 2 * cap
+    rail = empty.crop((cap, 2, width - cap, 3)).resize((256, 1))
+    rail.save(ART / "LoadingRimGradient.png")
+    fill = full.crop((5, 12, 547, 13)).resize((256, 1))
+    fill.save(ART / "LoadingGradient.png")
+    children = [node("Progress", "ProgressBar", {
+        "size": [542, 14], "progress": 0, "backgroundColor": [0, 0, 0, 255],
+        "fillColor": [255, 255, 255, 255], "fillTexture": ART_PATH + "LoadingGradient.png",
+    }, slot(5, 5, 542, 14))]
+    for name, y, h in [("TopEdge", 0, 1), ("TopRim", 1, 4), ("BottomRim", 19, 5)]:
+        image = picture(name, "LoadingRimGradient.png", cap, y, rail_width, h, 1)
+        if name == "TopEdge":
+            image["properties"]["colour"] = [255, 255, 255, 128]
+        children.append(image)
+    for name, x in [("LoadingLeftEnd", 0), ("LoadingRightEnd", width - cap)]:
+        edge = empty.crop((x, 0, x + cap, height)).convert("RGBA")
+        # Empty and full reference frames differ only inside the stroke.
+        # Leave those pixels transparent so the live fill shows through.
+        for row in range(height):
+            for column in range(cap):
+                point = (x + column, row)
+                if full.getpixel(point) != empty.getpixel(point):
+                    edge.putpixel((column, row), (0, 0, 0, 0))
+        children.append(graphic(name, edge, x, 0, 1))
+    return panel("LoadBar", children, full.size, slot(10, 323, *full.size))
+
+
+def loading_number_font(frames):
+    """Compile ten outlines for real PlainText fields at the movie's measured advances.
+
+    The Flash edit fields use a device face. Its embedded subset lacks most
+    digits. Trace the ten isolated FFDec reference glyphs at 4x, including
+    counters, so the player's platform does not determine the appearance.
+    Import dependencies: fontTools, Pillow and vtracer 1.x.
+    """
+    font = FontBuilder(960, isTTF=True)
+    cmap = {ord(str(n)): f"digit{n}" for n in range(10)}
+    glyphs = {".notdef": TTGlyphPen(None).glyph()}
+    metrics = {".notdef": (0, 0)}
+    config = vtracer.Config(clustering="binary", filter_speckle=1, path_precision=2)
+    for digit in range(10):
+        frame = Image.open(frames / f"{digit + 1}.png").convert("L")
+        single = frame.crop((276, 220, 408, 484))
+        double = frame.crop((276, 528, 640, 798))
+        advance = double.getbbox()[2] - single.getbbox()[2]
+        mask = ImageOps.invert(single).convert("RGBA")
+        svg = ET.fromstring(vtracer.convert_pixels(mask.tobytes(), *mask.size, config))
+        pen = TTGlyphPen(None)
+        # 4x reference; 960 font units = 60 logical pixels. SVG y points down.
+        outline = TransformPen(Cu2QuPen(pen, max_err=1), (4, 0, 0, -4, 0, 960))
+        for path in svg.findall(".//{*}path"):
+            parse_path(path.attrib["d"], outline)
+        name = cmap[ord(str(digit))]
+        glyphs[name] = pen.glyph()
+        metrics[name] = (advance * 4, min(x for x, _ in glyphs[name].coordinates))
+    font.setupGlyphOrder(list(glyphs))
+    font.setupCharacterMap(cmap)
+    font.setupGlyf(glyphs)
+    font.setupHorizontalMetrics(metrics)
+    font.setupHorizontalHeader(ascent=960, descent=-96)
+    font.setupNameTable({"familyName": "Tower Loading Numbers", "styleName": "Regular",
+                         "psName": "TowerLoadingNumbers", "fullName": "Tower Loading Numbers"})
+    font.setupOS2(sTypoAscender=960, sTypoDescender=-96, usWinAscent=960, usWinDescent=96)
+    font.setupPost()
+    font.font.recalcTimestamp = False
+    font.font["head"].created = font.font["head"].modified = 2082844800
+    font.save(ROOT / "Assets/Fonts/TowerLoadingNumbers.ttf")
+
+
+def build_loading(tags, swf, work, ffdec):
     # Render the dynamic Impact face through the source movie's actual edit
     # fields. Measuring doubled digits also recovers their individual advances.
     document = ET.Element("swf", {**swf.attrib, "frameCount": "12"})
@@ -60,6 +140,9 @@ def loading_digits(tags, swf, work, ffdec):
     binary = fixture.with_suffix(".swf")
     subprocess.run([ffdec, "-xml2swf", fixture, binary], check=True)
     subprocess.run([ffdec, "-export", "frame", work, binary], check=True)
+    outlines = work / "large"
+    subprocess.run([ffdec, "-zoom", "4", "-select", "1-10", "-export", "frame", outlines, binary], check=True)
+    loading_number_font(outlines)
     artwork = Image.open(work / "11.png").convert("RGB")
     bg = Image.new("RGB", artwork.size)
     nodes = []
@@ -71,26 +154,14 @@ def loading_digits(tags, swf, work, ffdec):
     ]:
         nodes.extend(text_layer(name, symbol, box, artwork, bg, 60, value=value))
     bar_box = (10, 323, 563, 348)
-    nodes.append(graphic("LoadingTrack", Image.open(work / "12.png").crop(bar_box), *bar_box[:2]))
-    nodes.append(graphic("LoadingFill", artwork.crop(bar_box), *bar_box[:2], z=1))
-    atlas = Image.new("RGBA", (330, 66))
-    advance = []
-    for digit in range(10):
-        frame = Image.open(work / f"{digit + 1}.png").convert("L")
-        first = frame.crop((69, 55, 102, 121))
-        second = frame.crop((69, 132, 160, 198))
-        advance.append(second.getbbox()[2] - first.getbbox()[2])
-        ink = Image.new("RGBA", first.size, "white")
-        ink.putalpha(first)
-        atlas.paste(ink, (33 * digit, 0))
-    atlas.save(ART / "LoadingDigits.png")
-    for row, y, count in [("Loaded", 55, 7), ("Total", 132, 7), ("Percent", 206, 3)]:
-        for i in range(1, count + 1):
-            item = picture(f"{row}{i}", "LoadingDigits.png", 69, y, 33, 66, 2)
-            item["properties"]["textureRect"] = [0, 0, 33, 66]
-            nodes.append(item)
+    empty = Image.open(work / "12.png").convert("RGB")
+    nodes.append(loading_bar(artwork.crop(bar_box), empty.crop(bar_box)))
+    # PlainText anchors its ink bounds; these are the measured first ink pixels.
+    for row, x, y in [("Loaded", 71, 67), ("Total", 70, 144), ("Percent", 71, 218)]:
+        field = text_node(row, x, y, 60)
+        field["properties"]["font"] = "/Game/Assets/Fonts/TowerLoadingNumbers.ttf"
+        nodes.append(field)
     ui("Init", nodes)
-    return advance
 
 
 def placement_track(sprite, depth, first, end, offset):
@@ -139,7 +210,7 @@ def build_defeat(source, tags):
         opacity = round(255 * (ink[channel] - background[channel]) / max(1, 255 - background[channel]))
         pixels.append((255, 255, 255, max(0, min(opacity, 255))))
     arrow.putdata(pixels)
-    prompt = [graphic("DefeatPanel", plain, 0, 2)]
+    prompt = [stone_panel("PromptSurface", 0, 2, *plain.size)]
     # Match the zh_CN catalogue to the authored bitmap; edits use the native text control.
     prompt.extend(text_layer("Defeat", 1606, (0, 0, 259, 133), clean, bg, 18, value="要载入进度吗?\n是\n否"))
     prompt += [graphic("DefeatCursor", arrow, 87, 60, 4), button("Load", 76, 43, 105, 39),
@@ -165,7 +236,7 @@ if __name__ == "__main__":
     doc = ET.parse(args.xml).getroot()
     tags = doc.find("tags")
     data = build_defeat(args.export, tags)
-    data["digitAdvance"] = loading_digits(tags, doc, ROOT / "build/flash/digits", args.ffdec)
+    build_loading(tags, doc, ROOT / "build/flash/digits", args.ffdec)
     data["sourceBytes"] = args.swf.stat().st_size
     output = ROOT / "Data/Flash/Presentation.json"
     output.parent.mkdir(exist_ok=True)

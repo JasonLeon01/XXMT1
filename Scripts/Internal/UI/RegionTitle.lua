@@ -11,7 +11,7 @@ function View:init(instance)
     UiView.init(self, instance)
     local controls = {
         Cover = assert(self.instance:requireControl("Cover")),
-        MapCoverBackdrop = assert(self.instance:requireControl("MapCoverBackdrop")),
+        CoverSurface = assert(self.instance:requireControl("CoverSurface")),
         MapText21Ink_285bbedd = assert(self.instance:requireControl("MapText21Ink_285bbedd")),
         MapText21Text = assert(self.instance:requireControl("MapText21Text")),
         RegionName = assert(self.instance:requireControl("RegionName")),

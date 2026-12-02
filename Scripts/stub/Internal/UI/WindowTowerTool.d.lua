@@ -3,8 +3,14 @@
 
 ---@class Internal.UIBase.GeneratedControls.WindowTowerTool
 ---@field Door                      Engine.Canvas
----@field DoorBackground            Engine.Image
 ---@field DoorCount                 Engine.PlainText
+---@field DoorCursor                Engine.Image
+---@field DoorIcon                  Engine.Image
+---@field DoorIconFrame             Engine.Canvas
+---@field DoorIconFrameBottom       Engine.SolidRect
+---@field DoorIconFrameLeft         Engine.SolidRect
+---@field DoorIconFrameRight        Engine.SolidRect
+---@field DoorIconFrameTop          Engine.SolidRect
 ---@field DoorQuit                  Engine.Button
 ---@field DoorText1639Ink_510e1550  Engine.Image
 ---@field DoorText1639Text          Engine.PlainText
@@ -18,8 +24,14 @@
 ---@field Return                    Engine.Button
 ---@field Root                      Engine.Canvas
 ---@field Sword                     Engine.Canvas
----@field SwordBackground           Engine.Image
 ---@field SwordCount                Engine.PlainText
+---@field SwordCursor               Engine.Image
+---@field SwordIcon                 Engine.Image
+---@field SwordIconFrame            Engine.Canvas
+---@field SwordIconFrameBottom      Engine.SolidRect
+---@field SwordIconFrameLeft        Engine.SolidRect
+---@field SwordIconFrameRight       Engine.SolidRect
+---@field SwordIconFrameTop         Engine.SolidRect
 ---@field SwordQuit                 Engine.Button
 ---@field SwordText1641Ink_e667c1e4 Engine.Image
 ---@field SwordText1641Text         Engine.PlainText
@@ -32,6 +44,8 @@
 ---@field SwordUse                  Engine.Button
 
 ---@class Internal.UIBase.GeneratedAssets.WindowTowerTool
+---@field DoorSurface  Internal.UI.Parts.Shared.TowerPanel
+---@field SwordSurface Internal.UI.Parts.Shared.TowerPanel
 
 ---@class Internal.UI.WindowTowerTool: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

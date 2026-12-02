@@ -6,7 +6,10 @@
 ---@field ClassPortrait2          Engine.Image
 ---@field ClassPortrait3          Engine.Image
 ---@field ClassPortrait4          Engine.Image
----@field HudText135Ink_4148bced  Engine.Image
+---@field HudBlueKeyTimes         Engine.Image
+---@field HudGoldTimes            Engine.Image
+---@field HudRedKeyTimes          Engine.Image
+---@field HudText135Ink_4148bced  Engine.Canvas
 ---@field HudText135Text          Engine.PlainText
 ---@field HudText154Ink_6280b7da  Engine.Image
 ---@field HudText154Text          Engine.PlainText
@@ -24,11 +27,11 @@
 ---@field HudText160Text          Engine.PlainText
 ---@field HudText1691Ink_4aca3d64 Engine.Image
 ---@field HudText1691Text         Engine.PlainText
+---@field HudYellowKeyTimes       Engine.Image
 ---@field KeyList                 Engine.Button
 ---@field Menu                    Engine.Button
 ---@field RemoteShop              Engine.Button
 ---@field Root                    Engine.Canvas
----@field TowerFrame              Engine.Image
 ---@field at                      Engine.PlainText
 ---@field bluekey                 Engine.PlainText
 ---@field currentfloor            Engine.PlainText
@@ -44,6 +47,7 @@
 ---@field yellowkey               Engine.PlainText
 
 ---@class Internal.UIBase.GeneratedAssets.PlayerAttrHUD
+---@field TowerHUDFrame Internal.UI.Parts.Shared.TowerHUDFrame
 
 ---@class Internal.UI.PlayerAttrHUD: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

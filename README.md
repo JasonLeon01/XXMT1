@@ -30,7 +30,7 @@ Ludork 源码项目。第一阶段包含主塔入口及地上 1–10 层。游�
 - `Data/Maps/Main_00.json` 至 `Main_10.json` 是本阶段地图。区域顺序见 `Scripts/Source/Configs/RegionDict.lua`。
 - 人物消息的布局在 `Data/UI/WindowMessage.json`，NPC 事件在 `Scripts/Source/MapActors/TowerNPC.lua`。名字、正文和选项在工作簿的「楼层」工作表编辑，窗口负责排版和选择。
 - 怪物特性定义在 `Data/General/Special.json`，`Data/General/Enemy.json` 将特性分配给怪物。手册使用短名称，详情显示说明。
-- `Data/UI` 保存声明式界面。相应的手写控制器位于 `Scripts/Source`。更改 UI 后应使用 Ludork 导出以更新视图和类型声明。
+- `Data/UI` 保存声明式界面。标题、HUD、战斗、消息、拾取与败北提示由独立控件组合，共享石纹面板和 HUD 框架位于 `Data/UI/Parts/Shared`。相应的手写控制器位于 `Scripts/Source`。更改 UI 后应使用 Ludork 导出以更新视图和类型声明。
 - `Data/Locale/Locale.xlsx` 是游戏文本的编辑入口，仅有 `zh_CN` 一种语言。文本控件使用简体中文。原本画在图里的字保留原版字形和位置，包括图片上的繁体字和英文标识。
-- `Tools/Import` 包含从 FFDec 导出物重新提取素材和数据的脚本。原始比对文件为 `Reference/新新魔塔.swf`。运行游戏和构建现有项目均无需 Flash 播放器或 FFDec。脚本文本从 SWF 以 Big5 解码，静态文本的双字节字形编号按 CP950 转为 Unicode，再将原稿转为简体中文。
+- `Tools/Import` 包含从 FFDec 导出物重新提取素材和数据的脚本。原始比对文件为 `Reference/新新魔塔.swf`。运行游戏和构建现有项目均无需 Flash 播放器或 FFDec。脚本文本从 SWF 以 Big5 解码，静态文本的双字节字形编号按 CP950 转为 Unicode，再将原稿转为简体中文。加载界面的三个数值使用原生文本控件，数字字体由 `boot_and_defeat.py` 使用 fontTools 和 VTracer 1.x 从原版字样生成。
 - 源素材使用《新新魔塔》Flash 版本。引擎和引擎随附资产的许可见项目内的 `LICENSE.md`、`Licenses` 及各资产目录。

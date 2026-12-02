@@ -244,9 +244,65 @@ function Controller:showReward()
 end
 
 function Controller:setTimingVisible(visible)
-    for _, name in ipairs({ "TimingTarget", "TimingRing", "TimingPrompt", "TimingPromptIcon", "TimingTouch" }) do
+    for _, name in ipairs({ "TimingTarget", "TimingRing", "TimingGuide", "TimingTouch" }) do
         self.ui.controls[name]:setVisible(visible)
     end
+    if not visible then
+        self.ui.controls.TimingPrompt:setVisible(false)
+        self.ui.controls.TimingFlash:setVisible(false)
+        self:stopAnimation("Matched", "TimingFlash")
+    end
+end
+
+-- The four outline strokes in MovieClip 1221 reach full length on frames 5–8.
+local function setEdge(control, frame, frames, vertical, reverse, red)
+    local fraction = math.min((frame - 1) / frames, 1)
+    local length = 12 + 90 * fraction
+    local start = reverse and 102 - length or 0
+    if vertical then
+        control:setSize(sf.Vector2f.new(2, length))
+        control:setPosition(sf.Vector2f.new(reverse and 0 or 100, start))
+    else
+        control:setSize(sf.Vector2f.new(length, 2))
+        control:setPosition(sf.Vector2f.new(start, reverse and 100 or 0))
+    end
+    control:setFillColor(
+        sf.Color.new(math.floor(red + (255 - red) * fraction + 0.5), math.floor(255 - 51 * fraction + 0.5), 0, 255)
+    )
+end
+
+local function showRing(ui, frame)
+    setEdge(ui.controls.RingTop, frame, 4, false, false, 0)
+    setEdge(ui.controls.RingRight, frame, 5, true, false, 51)
+    setEdge(ui.controls.RingLeft, frame, 6, true, true, 51)
+    setEdge(ui.controls.RingBottom, frame, 7, false, true, 51)
+    local amber = frame >= 9 and frame % 2 == 1 and frame <= 13
+    ui.controls.RingFill:setFillColor(sf.Color.new(255, amber and 255 or 153, 0, frame < 9 and 0 or 77))
+end
+
+local function showTarget(ui, frame)
+    ui.controls.TimingCircleSmall:setVisible(frame == 1)
+    ui.controls.TimingCircleLarge:setVisible(frame == 2)
+    ui.controls.TimingCurve:setVisible(frame == 3)
+    local box = ui.controls.TimingTargetBox
+    box:setVisible(frame >= 4)
+    if frame >= 4 then
+        local width = frame == 4 and 87 or 68
+        local offset = frame == 4 and 2 or 12
+        local pale = frame <= 10 and frame % 2 == 0 and frame ~= 4 and 138 or 0
+        box:setSize(sf.Vector2f.new(width, width))
+        box:setPosition(sf.Vector2f.new(offset, offset))
+        box:setFillColor(sf.Color.new(255, pale, pale, 77))
+    end
+end
+
+function Controller:animateTimingHand(pressed)
+    local s = self._state
+    if s == nil or (s.phase ~= "timingIntro" and s.phase ~= "timing") then return end
+    self.ui.controls.TimingHandUp:setVisible(not pressed)
+    self.ui.controls.TimingHandDown:setVisible(pressed)
+    self.ui.controls.TimingCaptionInk:setPosition(sf.Vector2f.new(0, pressed and 59 or 58))
+    self:schedule(5, function (controller) controller:animateTimingHand(not pressed) end)
 end
 
 function Controller:startTiming()
@@ -259,23 +315,25 @@ function Controller:startTiming()
     local caption = Locale.GetContent("BATTLE_TIMING")
     self:setText("TimingPrompt", caption)
     local art = localizedArtPath(caption, "Timing_")
-    self._timingArt = Engine.assetExists(art)
-    self.ui.controls.TimingPromptIcon:setVisible(self._timingArt)
-    self.ui.controls.TimingPrompt:setVisible(not self._timingArt)
-    if self._timingArt then
-        self.ui.controls.TimingPromptIcon:setTexture(assert(GlobalCore.TextureManager.load(art, false)), false)
-        self.ui.controls.TimingPromptIcon:setTextureRect(Engine.ToIntRect(0, 0, 73, 73))
+    local hasGlyphs = Engine.assetExists(art)
+    self.ui.controls.TimingCaptionInk:setVisible(hasGlyphs)
+    self.ui.controls.TimingPrompt:setVisible(not hasGlyphs)
+    if hasGlyphs then
+        self.ui.controls.TimingCaptionInk:setTexture(assert(GlobalCore.TextureManager.load(art, false)), true)
     end
+    self.ui.controls.TimingWrong:setVisible(true)
+    self.ui.controls.TimingRight:setVisible(false)
     self:resizeRing("TimingTarget", self._targetSize * 91 / 72, 91)
+    self:animateTimingHand(false)
     self:introFrame(1)
 end
 
 function Controller:introFrame(frame)
     if assert(self._state).phase ~= "timingIntro" then return end
-    self.ui.controls.TimingTarget:setTextureRect(Engine.ToIntRect((math.min(frame, 11) - 1) * 91, 0, 91, 91))
+    showTarget(self.ui, math.min(frame, 11))
     if frame >= 5 then
         self.ui.controls.TimingRing:setVisible(true)
-        self.ui.controls.TimingRing:setTextureRect(Engine.ToIntRect((math.min(frame - 4, 14) - 1) * 102, 0, 102, 102))
+        showRing(self.ui, math.min(frame - 4, 14))
         self:resizeRing("TimingRing", 102, 102)
     end
     if frame == 19 then
@@ -288,7 +346,7 @@ end
 
 function Controller:resizeRing(name, size, nativeSize)
     local control = assert(self.ui.controls[name])
-    ---@cast control Engine.Image
+    ---@cast control Engine.Canvas
     control:setScale(sf.Vector2f.new(size / nativeSize, size / nativeSize))
     control:setPosition(sf.Vector2f.new(511 - size / 2, 175 - size / 2))
 end
@@ -298,9 +356,21 @@ function Controller:shrinkRing()
     self._ringSize = self._ringSize - 5
     self:resizeRing("TimingRing", self._ringSize, 102)
     local match = math.abs(self._ringSize - self._targetSize) <= 5
-    self.ui.controls.TimingRing:setTextureRect(Engine.ToIntRect((match and 14 or 13) * 102, 0, 102, 102))
-    self.ui.controls.TimingPromptIcon:setTextureRect(Engine.ToIntRect(match and 73 or 0, 0, 73, 73))
-    if match then self:playEffect("TimingMatch", 2, true) end
+    self.ui.controls.TimingWrong:setVisible(not match)
+    self.ui.controls.TimingRight:setVisible(match)
+    self.ui.controls.RingFill:setFillColor(sf.Color.new(255, 153, 0, 77))
+    if match then
+        -- MovieClip 1220 alternates its orange and white fills while aligned.
+        self:schedule(1, function (controller)
+            if assert(controller._state).phase == "timing" then
+                controller.ui.controls.RingFill:setFillColor(sf.Color.new(255, 255, 255, 77))
+            end
+        end)
+        self.ui.controls.TimingFlash:setVisible(true)
+        self:playAnimation("Matched", "TimingFlash", function ()
+            self.ui.controls.TimingFlash:setVisible(false)
+        end)
+    end
     if self._ringSize <= 5 then
         self:resolveTiming(false)
     else

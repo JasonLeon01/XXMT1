@@ -1,13 +1,20 @@
-"""Import the SWF combat panel, localized labels and frame-timed Ludork animations."""
+"""Build the native Ludork combat UI from FFDec symbols, plus the original attack animation clips.
+
+The export directory supplies original sprite frames. The blank directory holds
+a generated text-free rendering for glyph extraction. Use --panel-only when
+updating just the battle and timing windows.
+"""
 import argparse
 import json
 import re
+import shutil
+import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image
 
-from ui import digest
+from ui import digest, isolate_ink, outline_rect, remove_text, solid_rect, tiled_floor
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,10 +46,55 @@ def original_captions():
     return json.loads((ROOT / "Tools/Locale/combat.json").read_text())
 
 
-def import_panel(export, blank):
+def timing_controls(export, symbols, locale):
+    # Shape registration points are relative to the centre of the SWF timing ring.
+    # Only the three curved opening shapes and the illustrated hand/check/cross use textures.
+    def shape(name, symbol, x, y, order=0, visible=True):
+        source = symbols / f"{symbol}.png"
+        filename = name + ".png"
+        shutil.copyfile(source, ART / filename)
+        with Image.open(source) as art:
+            w, h = art.size
+        return node(name, "Image", {"texture": ART_PATH + filename, "visible": visible}, slot(x, y, w, h, order))
+
+    target = node("TimingTarget", "Canvas", {"size": [91, 91], "visible": False}, slot(465.5, 129.5, 91, 91, 4))
+    target["children"] = [
+        shape("TimingCircleSmall", 1190, 30, 30), shape("TimingCircleLarge", 1192, 21, 21, visible=False),
+        shape("TimingCurve", 1193, 8, 12, visible=False),
+        node("TimingTargetBox", "SolidRect", {"size": [68, 68], "fillColor": [255, 0, 0, 77],
+             "outlineColor": [51, 255, 0, 255], "outlineThickness": 2, "visible": False}, slot(12, 12, 68, 68))
+    ]
+    ring = node("TimingRing", "Canvas", {"size": [102, 102], "visible": False}, slot(460, 124, 102, 102, 5))
+    ring["children"] = [
+        solid_rect("RingFill", 1, 1, 100, 100, (255, 153, 0, 0)),
+        solid_rect("RingTop", 0, 0, 12, 2, (0, 255, 0, 255), 1),
+        solid_rect("RingRight", 100, 0, 2, 12, (51, 255, 0, 255), 1),
+        solid_rect("RingLeft", 0, 90, 2, 12, (51, 255, 0, 255), 1),
+        solid_rect("RingBottom", 90, 100, 12, 2, (51, 255, 0, 255), 1),
+    ]
+    guide = node("TimingGuide", "Canvas", {"size": [73, 74], "visible": False}, slot(468, 52, 73, 74, 6))
+    glyph = Image.open(export / "sprites/DefineSprite_1205/1.png").convert("RGBA").crop((0, 58, 73, 72))
+    filename = "Timing_" + locale["BATTLE_TIMING"].encode().hex() + ".png"
+    glyph.save(ART / filename)
+    guide["children"] = [
+        shape("TimingHandUp", 1198, 13, 7),
+        shape("TimingHandDown", 1201, 6, 14, visible=False),
+        node("TimingCaptionInk", "Image", {"texture": ART_PATH + filename}, slot(0, 58, 73, 14, 1)),
+        shape("TimingWrong", 1203, 9, 6, 2), shape("TimingRight", 1204, 0, 0, 2, visible=False),
+    ]
+    flash = solid_rect("TimingFlash", 461.5, 125.5, 99, 99, (255, 255, 255, 255), 6)
+    flash["properties"]["visible"] = False
+    return [target, ring, flash, guide,
+            node("TimingPrompt", "PlainText", {"text": "", "characterSize": 15, "visible": False},
+                 slot(504, 105, 0, 0, 7, 0.5, True)),
+            node("TimingTouch", "Button", {"texture": ART_PATH + "Transparent.png", "visible": False},
+                 slot(420, 72, 150, 198, 8))]
+
+
+def import_panel(export, blank, symbols):
     ART.mkdir(exist_ok=True, parents=True)
     Image.new("RGBA", (1, 1)).save(ART / "Transparent.png")
-    panel = node("Panel", "Canvas", {"size": [387, 163]}, slot(174, 126, 387, 163))
+    panel = node("Panel", "Canvas", {"size": [387, 165]}, slot(174, 126, 387, 165))
     parts = panel["children"]
 
     def image(name, filename, x, y, w, h, z=0, visible=True):
@@ -56,15 +108,14 @@ def import_panel(export, blank):
     for i in (2, 36):
         original[i] = Image.open(export / f"sprites/DefineSprite_1408/{i}.png").convert("RGBA").crop((451, 151, 838, 314))
         stripped[i] = Image.open(blank / f"DefineSprite_1408/{i}.png").convert("RGBA").crop((451, 151, 838, 314))
-    back = stripped[2].crop((0, 0, 387, 131))
-    # The source is a repeated 32 x 32 tile. Clear just the two actor interiors.
-    for x in (34, 322):
-        back.paste(back.crop((130, 34, 161, 65)), (x, 34))
-    back.save(ART / "Panel.png")
-    image("Background", "Panel.png", 0, 0, 387, 131)
-    reward = stripped[36].crop((0, 130, 387, 163))
-    reward.save(ART / "Rewards.png")
-    image("Rewards", "Rewards.png", 0, 130, 387, 33, 1, False)
+    # Shapes 881 and 1362 repeat bitmap 27. Shapes 899 and 1363 draw their
+    # blue 3 px outline about the 384 x 128 field and the 32 px reward row.
+    parts.append(tiled_floor("FightStone", (384, 128), origin=(1, 1)))
+    parts.append(outline_rect("FightBorder", 0, 0, 387, 131))
+    rewards = node("Rewards", "Canvas", {"size": [387, 37], "visible": False}, slot(0, 128, 387, 37, 1))
+    rewards["children"] = [tiled_floor("RewardStone", (384, 32), origin=(1, 2)),
+                           outline_rect("RewardBorder", 0, 0, 387, 37)]
+    parts.append(rewards)
     portraits = Image.new("RGBA", (8 * 32, 6 * 32))
     for i in range(1, 49):
         im = Image.open(export / f"sprites/DefineSprite_875/{i}.png").crop((14, 13, 46, 45))
@@ -78,6 +129,8 @@ def import_panel(export, blank):
     heroes.save(ART / "Hero.png")
     parts.append(node("HeroPortrait", "Image", {"texture": ART_PATH + "Hero.png", "textureRect": [0, 0, 32, 32]},
                       slot(321, 33, 32, 32, 2)))
+    parts.append(outline_rect("MonsterPortraitBorder", 32, 32, 34, 34, thickness=2, z=3))
+    parts.append(outline_rect("HeroPortraitBorder", 320, 32, 34, 34, thickness=2, z=3))
     texts = {
         "BATTLE_VS": (2, (170, 4, 212, 31)),
         "BATTLE_RETREAT": (2, (314, 99, 385, 128)),
@@ -92,11 +145,12 @@ def import_panel(export, blank):
     locale = original_captions()
     obsolete = {p.name for p in ART.glob("*.png") if re.fullmatch(r"[0-9a-f]+", p.stem)}
     for key, (i, region) in texts.items():
-        ref = original[i].crop(region)
-        mask = ImageChops.difference(ref.convert("RGB"), stripped[i].crop(region).convert("RGB")).getbbox()
+        colour = (255, 255, 0) if key == "BATTLE_RETREAT" else (255, 255, 255)
+        ink = isolate_ink(original[i], stripped[i], region, colour)
+        mask = ink.getbbox()
         assert mask
         x, y = region[0] + mask[0], region[1] + mask[1]
-        artwork = ref.crop(mask)
+        artwork = ink.crop(mask)
         filename = locale[key].encode().hex() + ".png"
         artwork.save(ART / filename)
         obsolete.discard(filename)
@@ -120,25 +174,14 @@ def import_panel(export, blank):
     root = node("Root", "Canvas", {"size": [570, 410]})
     root["children"].append(panel)
     root["children"].append(node("Effects", "Canvas", {"size": [570, 410]}, slot(0, 0, 570, 410, 3)))
-    for name, sprite, count, size in (("TimingTarget", 1197, 11, 91), ("TimingRing", 1221, 15, 102)):
-        atlas = Image.new("RGBA", (size * count, size))
-        for i in range(1, count + 1):
-            atlas.paste(Image.open(export / f"sprites/DefineSprite_{sprite}/{i}.png"), (size * (i - 1), 0))
-        atlas.save(ART / (name + ".png"))
-        root["children"].append(node(name, "Image", {"texture": ART_PATH + name + ".png", "visible": False,
-                                    "textureRect": [0, 0, size, size]}, slot(511 - size / 2, 175 - size / 2, size, size, 4)))
-    prompt_name = "Timing_" + locale["BATTLE_TIMING"].encode().hex() + ".png"
-    prompt = Image.new("RGBA", (146, 73))
-    for i in (1, 2):
-        prompt.paste(Image.open(export / f"sprites/DefineSprite_1205/{i}.png"), (73 * (i - 1), 0))
-    prompt.save(ART / prompt_name)
-    root["children"].append(node("TimingPromptIcon", "Image", {"visible": False, "texture": ART_PATH + prompt_name,
-                                "textureRect": [0, 0, 73, 73]}, slot(468, 52, 73, 73, 5)))
-    root["children"].append(node("TimingPrompt", "PlainText", {"text": "", "characterSize": 15, "visible": False},
-                                slot(504, 105, 0, 0, 5, 0.5, True)))
-    root["children"].append(node("TimingTouch", "Button", {"texture": ART_PATH + "Transparent.png", "visible": False}, slot(420, 72, 150, 198, 6)))
+    root["children"].extend(timing_controls(export, symbols, locale))
+    flash = {"name": "Matched", "target": "TimingFlash", "duration": 7 / 26, "pivot": [0.5, 0.5],
+             "tracks": {"scale": [{"time": 0, "value": [42 / 99, 42 / 99]}, {"time": 7 / 26, "value": [1, 1]}],
+                        "colour": [{"time": 0, "value": [255, 255, 0, 128]},
+                                   {"time": 7 / 26, "value": [255, 255, 255, 0]}]}}
     write(ROOT / "Data/UI/WindowBattle.json", {"type": "uiAsset", "designSize": {"width": 570, "height": 410},
-          "palette": {"exposed": True, "displayName": "Window Battle", "category": "Windows"}, "root": root})
+          "palette": {"exposed": True, "displayName": "Window Battle", "category": "Windows"},
+          "animations": [flash], "root": root})
 
 
 # Sprite registration bounds (twips) from FFDec DefineSpriteTag.getRect().
@@ -154,7 +197,6 @@ CLIPS = {
     "ComboEnd": (1297, (-1926, -1379), [(1, 45)]),
     "Combo": (1296, (-2943, -3232), [(1, 68)]), "GuardCombo": (1319, (-8280, -2380), [(1, 46)]),
     "SageCombo": (1326, (-3945, -3908), [(1, 117)]), "HeroCombo": (1347, (-2134, -1339), [(1, 86)]),
-    "TimingMatch": (1208, (-990, -990), [(2, 10)]),
     "TimingCounter": (1249, (-3487, -1467), [(1, 27)]),
 }
 
@@ -228,8 +270,26 @@ def import_effects(export, xml):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("export", type=Path)
-    parser.add_argument("blank", type=Path, help="FFDec sprite export of the text-stripped SWF")
-    parser.add_argument("xml", type=Path, help="FFDec -swf2xml output")
+    parser.add_argument("blank", type=Path, help="Intermediate directory for the text-free battle rendering")
+    parser.add_argument("xml", type=Path, nargs="?", help="Existing FFDec -swf2xml output for attack animations")
+    parser.add_argument("--ffdec", type=Path, required=True, help="Path to ffdec.jar")
+    parser.add_argument("--swf", type=Path, default=ROOT / "Reference/新新魔塔.swf")
+    parser.add_argument("--panel-only", action="store_true", help="Import the panel and timing controls without attack animations")
     args = parser.parse_args()
-    import_panel(args.export, args.blank)
-    import_effects(args.export, args.xml)
+    work = ROOT / "build/flash"
+    work.mkdir(parents=True, exist_ok=True)
+    symbols = work / "battle-symbols"
+    args.blank.mkdir(parents=True, exist_ok=True)
+    blank_swf = work / "battle-text-free.swf"
+    remove_text(args.swf, blank_swf)
+    ffdec = ["java", "-Djava.awt.headless=true", "-jar", str(args.ffdec)]
+    subprocess.run([*ffdec, "-selectid", "1408", "-export", "sprite", str(args.blank), str(blank_swf)], check=True)
+    subprocess.run([*ffdec, "-selectid", "1190,1192,1193,1198,1201,1203,1204", "-format", "shape:png",
+                    "-export", "shape", str(symbols), str(args.swf)], check=True)
+    import_panel(args.export, args.blank, symbols)
+    if not args.panel_only:
+        xml = args.xml
+        if xml is None:
+            xml = work / "battle.xml"
+            subprocess.run([*ffdec, "-swf2xml", str(args.swf), str(xml)], check=True)
+        import_effects(args.export, xml)

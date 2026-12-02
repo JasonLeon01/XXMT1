@@ -147,7 +147,7 @@ function Controller:_setContent(name, message)
     local portrait = self:requireControl(group .. "Portrait")
     ---@cast portrait Engine.CharacterView
     local texture = self._presentation.texture
-    self:requireControl(group .. "PortraitMount"):setVisible(texture ~= nil)
+    self:requireControl(group .. "PortraitBorder"):setVisible(texture ~= nil)
     portrait:setVisible(texture ~= nil)
     if texture ~= nil then
         portrait:setCharacter(

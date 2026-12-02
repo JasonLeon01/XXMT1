@@ -81,20 +81,9 @@
             "editor": {},
             "children": [
               {
-                "name": "SpeechFloor",
-                "controlId": "Engine.Image",
-                "properties": {
-                  "texture": "/Game/Assets/Tilesets/Tower.png",
-                  "textureRect": [
-                    448,
-                    224,
-                    32,
-                    32
-                  ],
-                  "drawAs": "Tile"
-                },
-                "editor": {},
-                "children": [],
+                "name": "SpeechPanel",
+                "controlId": "Project:Parts/Shared/TowerPanel",
+                "properties": {},
                 "slot": {
                   "anchors": {
                     "min": [
@@ -118,40 +107,9 @@
                   ],
                   "autoSize": false,
                   "zOrder": 0
-                }
-              },
-              {
-                "name": "SpeechOutline",
-                "controlId": "Engine.Image",
-                "properties": {
-                  "texture": "/Game/Assets/System/Flash/SpeechOutline.png"
                 },
                 "editor": {},
-                "children": [],
-                "slot": {
-                  "anchors": {
-                    "min": [
-                      0,
-                      0
-                    ],
-                    "max": [
-                      0,
-                      0
-                    ]
-                  },
-                  "offsets": {
-                    "left": 0,
-                    "top": 0,
-                    "right": 259,
-                    "bottom": 131
-                  },
-                  "alignment": [
-                    0,
-                    0
-                  ],
-                  "autoSize": false,
-                  "zOrder": 1
-                }
+                "children": []
               },
               {
                 "name": "SpeechPortrait",
@@ -192,13 +150,185 @@
                 }
               },
               {
-                "name": "SpeechPortraitMount",
-                "controlId": "Engine.Image",
+                "name": "SpeechPortraitBorder",
+                "controlId": "Engine.Canvas",
                 "properties": {
-                  "texture": "/Game/Assets/System/Flash/SpeechPortraitMount.png"
+                  "size": [
+                    35,
+                    35
+                  ]
                 },
                 "editor": {},
-                "children": [],
+                "children": [
+                  {
+                    "name": "SpeechPortraitBorderTop",
+                    "controlId": "Engine.SolidRect",
+                    "properties": {
+                      "size": [
+                        35,
+                        3
+                      ],
+                      "fillColor": [
+                        0,
+                        153,
+                        204,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          0
+                        ],
+                        "max": [
+                          1,
+                          0
+                        ]
+                      },
+                      "offsets": {
+                        "left": 0,
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 3
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "SpeechPortraitBorderBottom",
+                    "controlId": "Engine.SolidRect",
+                    "properties": {
+                      "size": [
+                        35,
+                        3
+                      ],
+                      "fillColor": [
+                        0,
+                        153,
+                        204,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          1
+                        ],
+                        "max": [
+                          1,
+                          1
+                        ]
+                      },
+                      "offsets": {
+                        "left": 0,
+                        "top": -3,
+                        "right": 0,
+                        "bottom": 3
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "SpeechPortraitBorderLeft",
+                    "controlId": "Engine.SolidRect",
+                    "properties": {
+                      "size": [
+                        3,
+                        29
+                      ],
+                      "fillColor": [
+                        0,
+                        153,
+                        204,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          0
+                        ],
+                        "max": [
+                          0,
+                          1
+                        ]
+                      },
+                      "offsets": {
+                        "left": 0,
+                        "top": 3,
+                        "right": 3,
+                        "bottom": 3
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "SpeechPortraitBorderRight",
+                    "controlId": "Engine.SolidRect",
+                    "properties": {
+                      "size": [
+                        3,
+                        29
+                      ],
+                      "fillColor": [
+                        0,
+                        153,
+                        204,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          1,
+                          0
+                        ],
+                        "max": [
+                          1,
+                          1
+                        ]
+                      },
+                      "offsets": {
+                        "left": -3,
+                        "top": 3,
+                        "right": 3,
+                        "bottom": 3
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  }
+                ],
                 "slot": {
                   "anchors": {
                     "min": [
@@ -540,20 +670,9 @@
             "editor": {},
             "children": [
               {
-                "name": "ChoiceFloor",
-                "controlId": "Engine.Image",
-                "properties": {
-                  "texture": "/Game/Assets/Tilesets/Tower.png",
-                  "textureRect": [
-                    448,
-                    224,
-                    32,
-                    32
-                  ],
-                  "drawAs": "Tile"
-                },
-                "editor": {},
-                "children": [],
+                "name": "ChoicePanel",
+                "controlId": "Project:Parts/Shared/TowerPanel",
+                "properties": {},
                 "slot": {
                   "anchors": {
                     "min": [
@@ -577,40 +696,9 @@
                   ],
                   "autoSize": false,
                   "zOrder": 0
-                }
-              },
-              {
-                "name": "ChoiceOutline",
-                "controlId": "Engine.Image",
-                "properties": {
-                  "texture": "/Game/Assets/System/Flash/ChoiceOutline.png"
                 },
                 "editor": {},
-                "children": [],
-                "slot": {
-                  "anchors": {
-                    "min": [
-                      0,
-                      0
-                    ],
-                    "max": [
-                      0,
-                      0
-                    ]
-                  },
-                  "offsets": {
-                    "left": 0,
-                    "top": 0,
-                    "right": 227,
-                    "bottom": 259
-                  },
-                  "alignment": [
-                    0,
-                    0
-                  ],
-                  "autoSize": false,
-                  "zOrder": 1
-                }
+                "children": []
               },
               {
                 "name": "ChoicePortrait",
@@ -651,10 +739,224 @@
                 }
               },
               {
-                "name": "ChoicePortraitMount",
-                "controlId": "Engine.Image",
+                "name": "ChoicePortraitBorder",
+                "controlId": "Engine.Canvas",
                 "properties": {
-                  "texture": "/Game/Assets/System/Flash/ChoicePortraitMount.png"
+                  "size": [
+                    35,
+                    35
+                  ]
+                },
+                "editor": {},
+                "children": [
+                  {
+                    "name": "ChoicePortraitBorderTop",
+                    "controlId": "Engine.SolidRect",
+                    "properties": {
+                      "size": [
+                        35,
+                        3
+                      ],
+                      "fillColor": [
+                        0,
+                        153,
+                        204,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          0
+                        ],
+                        "max": [
+                          1,
+                          0
+                        ]
+                      },
+                      "offsets": {
+                        "left": 0,
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 3
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "ChoicePortraitBorderBottom",
+                    "controlId": "Engine.SolidRect",
+                    "properties": {
+                      "size": [
+                        35,
+                        3
+                      ],
+                      "fillColor": [
+                        0,
+                        153,
+                        204,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          1
+                        ],
+                        "max": [
+                          1,
+                          1
+                        ]
+                      },
+                      "offsets": {
+                        "left": 0,
+                        "top": -3,
+                        "right": 0,
+                        "bottom": 3
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "ChoicePortraitBorderLeft",
+                    "controlId": "Engine.SolidRect",
+                    "properties": {
+                      "size": [
+                        3,
+                        29
+                      ],
+                      "fillColor": [
+                        0,
+                        153,
+                        204,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          0
+                        ],
+                        "max": [
+                          0,
+                          1
+                        ]
+                      },
+                      "offsets": {
+                        "left": 0,
+                        "top": 3,
+                        "right": 3,
+                        "bottom": 3
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "ChoicePortraitBorderRight",
+                    "controlId": "Engine.SolidRect",
+                    "properties": {
+                      "size": [
+                        3,
+                        29
+                      ],
+                      "fillColor": [
+                        0,
+                        153,
+                        204,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          1,
+                          0
+                        ],
+                        "max": [
+                          1,
+                          1
+                        ]
+                      },
+                      "offsets": {
+                        "left": -3,
+                        "top": 3,
+                        "right": 3,
+                        "bottom": 3
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  }
+                ],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 32,
+                    "top": 31,
+                    "right": 35,
+                    "bottom": 35
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 3
+                }
+              },
+              {
+                "name": "ChoiceDivider",
+                "controlId": "Engine.SolidRect",
+                "properties": {
+                  "size": [
+                    223,
+                    3
+                  ],
+                  "fillColor": [
+                    0,
+                    153,
+                    204,
+                    255
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -670,17 +972,17 @@
                     ]
                   },
                   "offsets": {
-                    "left": 0,
-                    "top": 31,
-                    "right": 226,
-                    "bottom": 84
+                    "left": 2,
+                    "top": 112,
+                    "right": 223,
+                    "bottom": 3
                   },
                   "alignment": [
                     0,
                     0
                   ],
                   "autoSize": false,
-                  "zOrder": 3
+                  "zOrder": 1
                 }
               },
               {

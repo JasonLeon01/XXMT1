@@ -36,6 +36,13 @@ function Controller:bind()
                         end
                     end
                 end))
+            control:addMouseButtonDownCallback(self:bindCallback(function (owner, _, event)
+                    if owner.page == page and event.button == sf.Mouse.Button.Left then
+                        owner.index = index
+                        owner:highlight(true, true)
+                    end
+                    return false
+                end))
             control:addUnHoverCallback(self:bindCallback(function (owner)
                     if owner.page == page then
                         owner._pointer:track(nil)
@@ -58,21 +65,32 @@ function Controller:setPage(page)
     self._pointer:track(nil)
     self.page = page
     self.index = 1
-    for _, name in ipairs({ "Opening", "Home", "Guide", "GuideEnd", "Bestiary", "Passage", "Story" }) do
+    for _, name in ipairs({ "Opening", "Home", "Guide", "GuideEnd", "Bestiary", "Story" }) do
         self.ui.controls[name]:setVisible(name == page)
         self.ui.controls[name]:setActive(name == page)
     end
+    self.ui.controls.TitleBricks:setVisible(page ~= "Story")
+    self.ui.controls.Vignette:setVisible(page ~= "Story")
     self:highlight(false)
 end
 
-function Controller:highlight(show)
+function Controller:highlight(show, pressed)
     for index, action in ipairs(pages[self.page] or {}) do
         local number = titles[action]
         if number ~= nil then
-            local prefix = self.page .. "Text" .. number .. "Ink_"
-            for key, control in pairs(self.ui.controls) do
-                if key:sub(1, #prefix) == prefix then
-                    control:setColour(show and self.index == index and sf.Color.Green or sf.Color.White)
+            local stem = self.page .. "Text" .. number
+            local ink = stem .. "Ink_"
+            local colour = sf.Color.White
+            if show and self.index == index then
+                colour = pressed and sf.Color.Cyan or sf.Color.Green
+            end
+            local label = self:requireControl(stem .. "Text")
+            ---@cast label Engine.PlainText
+            label:setColour(colour)
+            for key in pairs(self.ui.controls) do
+                if key:sub(1, #ink) == ink then
+                    self:setProperty(key, "colour", colour)
+                    break
                 end
             end
         end
@@ -85,7 +103,7 @@ function Controller:choose(action)
     end
     if action == "Start" then
         self:setPage("Passage")
-        self:playAnimation("LiftShade", "Shade", function ()
+        self:playAnimation("LiftShade", "Vignette", function ()
             self:startStory()
         end)
     elseif action == "Help" then

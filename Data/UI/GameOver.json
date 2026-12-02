@@ -142,13 +142,9 @@
         "editor": {},
         "children": [
           {
-            "name": "DefeatPanel",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/DefeatPanel.png"
-            },
-            "editor": {},
-            "children": [],
+            "name": "PromptSurface",
+            "controlId": "Project:Parts/Shared/TowerPanel",
+            "properties": {},
             "slot": {
               "anchors": {
                 "min": [
@@ -172,7 +168,9 @@
               ],
               "autoSize": false,
               "zOrder": 0
-            }
+            },
+            "editor": {},
+            "children": []
           },
           {
             "name": "DefeatText1606Ink_5cb29d7d",

@@ -32,10 +32,19 @@
         "editor": {},
         "children": [
           {
-            "name": "MapCoverBackdrop",
-            "controlId": "Engine.Image",
+            "name": "CoverSurface",
+            "controlId": "Engine.SolidRect",
             "properties": {
-              "texture": "/Game/Assets/System/Flash/MapCoverBackdrop.png"
+              "size": [
+                352,
+                352
+              ],
+              "fillColor": [
+                0,
+                0,
+                0,
+                255
+              ]
             },
             "editor": {},
             "children": [],

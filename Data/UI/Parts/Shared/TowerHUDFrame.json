@@ -1,0 +1,2027 @@
+{
+  "type": "uiAsset",
+  "designSize": {
+    "width": 570,
+    "height": 410
+  },
+  "palette": {
+    "exposed": true,
+    "displayName": "Tower HUD Frame",
+    "category": "Parts / Shared"
+  },
+  "root": {
+    "name": "Root",
+    "controlId": "Engine.Canvas",
+    "properties": {
+      "size": [
+        570,
+        410
+      ]
+    },
+    "editor": {},
+    "children": [
+      {
+        "name": "TopWall",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/Tilesets/Tower.png",
+          "textureRect": [
+            416,
+            160,
+            32,
+            32
+          ],
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "LeftWall",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/Tilesets/Tower.png",
+          "textureRect": [
+            416,
+            160,
+            32,
+            32
+          ],
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 32,
+            "right": 192,
+            "bottom": 352
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "RightWall",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/Tilesets/Tower.png",
+          "textureRect": [
+            416,
+            160,
+            32,
+            32
+          ],
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 544,
+            "top": 32,
+            "right": 26,
+            "bottom": 352
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "BottomWall",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/Tilesets/Tower.png",
+          "textureRect": [
+            416,
+            160,
+            32,
+            32
+          ],
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 384,
+            "right": 570,
+            "bottom": 26
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "FloorIndicatorStone",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/Tilesets/Tower.png",
+          "textureRect": [
+            448,
+            224,
+            32,
+            32
+          ],
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 320,
+            "top": 0,
+            "right": 96,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "AttributeStone",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/Tilesets/Tower.png",
+          "textureRect": [
+            448,
+            224,
+            32,
+            32
+          ],
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 32,
+            "top": 32,
+            "right": 128,
+            "bottom": 192
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "ResourceIconBackground",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            32,
+            128
+          ],
+          "fillColor": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 32,
+            "top": 256,
+            "right": 32,
+            "bottom": 128
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "UpperCounterStone",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ResourceStoneTop.png",
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 64,
+            "top": 256,
+            "right": 32,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "LowerCounterStone",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ResourceStone.png",
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 64,
+            "top": 288,
+            "right": 32,
+            "bottom": 96
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "QuantityStone",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ResourceStone.png",
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 96,
+            "top": 256,
+            "right": 64,
+            "bottom": 128
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "YellowKeyIcon",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ResourceYellowKey.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 33,
+            "top": 257,
+            "right": 32,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "BlueKeyIcon",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ResourceBlueKey.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 33,
+            "top": 288,
+            "right": 32,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "RedKeyIcon",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ResourceRedKey.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 33,
+            "top": 320,
+            "right": 32,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "CoinIcon",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/ResourceCoin.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 33,
+            "top": 351,
+            "right": 32,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "AttributeBorder",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            131,
+            195
+          ]
+        },
+        "editor": {},
+        "children": [
+          {
+            "name": "AttributeBorderTop",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                125,
+                3
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 0,
+                "right": 125,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "AttributeBorderBottom",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                125,
+                3
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 192,
+                "right": 125,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "AttributeBorderLeft",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                3,
+                189
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 3,
+                "right": 3,
+                "bottom": 189
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "AttributeBorderRight",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                3,
+                189
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 128,
+                "top": 3,
+                "right": 3,
+                "bottom": 189
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "AttributeBorderTopLeft",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "AttributeBorderTopRight",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                8,
+                0,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 128,
+                "top": 0,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "AttributeBorderBottomLeft",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                16,
+                0,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 192,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "AttributeBorderBottomRight",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                24,
+                0,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 128,
+                "top": 192,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          }
+        ],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 31,
+            "top": 31,
+            "right": 131,
+            "bottom": 195
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "ResourceBorderPenEnd",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            1,
+            1
+          ],
+          "fillColor": [
+            0,
+            153,
+            204,
+            90
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 31,
+            "top": 353,
+            "right": 1,
+            "bottom": 1
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "ResourceBorder",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            131,
+            131
+          ]
+        },
+        "editor": {},
+        "children": [
+          {
+            "name": "ResourceBorderTop",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                125,
+                3
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 0,
+                "right": 125,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ResourceBorderBottom",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                125,
+                3
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 128,
+                "right": 125,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ResourceBorderLeft",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                3,
+                125
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 3,
+                "right": 3,
+                "bottom": 125
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ResourceBorderRight",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                3,
+                125
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 128,
+                "top": 3,
+                "right": 3,
+                "bottom": 125
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ResourceBorderTopLeft",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                0,
+                8,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ResourceBorderTopRight",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                8,
+                8,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 128,
+                "top": 0,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ResourceBorderBottomLeft",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                16,
+                8,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 128,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ResourceBorderBottomRight",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                24,
+                8,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 128,
+                "top": 128,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          }
+        ],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 32,
+            "top": 255,
+            "right": 131,
+            "bottom": 131
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "StatusBorder",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            81,
+            27
+          ]
+        },
+        "editor": {},
+        "children": [
+          {
+            "name": "StatusBorderTop",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                67,
+                1
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 7,
+                "top": 0,
+                "right": 67,
+                "bottom": 1
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "StatusBorderBottom",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                67,
+                1
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 7,
+                "top": 26,
+                "right": 67,
+                "bottom": 1
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "StatusBorderLeft",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                1,
+                13
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 1,
+                "top": 7,
+                "right": 1,
+                "bottom": 13
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "StatusBorderRight",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                1,
+                13
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 80,
+                "top": 7,
+                "right": 1,
+                "bottom": 13
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "StatusBorderTopLeft",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                0,
+                16,
+                7,
+                7
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 7,
+                "bottom": 7
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "StatusBorderTopRight",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                8,
+                16,
+                7,
+                7
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 74,
+                "top": 0,
+                "right": 7,
+                "bottom": 7
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "StatusBorderBottomLeft",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                16,
+                16,
+                7,
+                7
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 20,
+                "right": 7,
+                "bottom": 7
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "StatusBorderBottomRight",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                24,
+                16,
+                7,
+                7
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 74,
+                "top": 20,
+                "right": 7,
+                "bottom": 7
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          }
+        ],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 76,
+            "top": 51,
+            "right": 81,
+            "bottom": 27
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      },
+      {
+        "name": "MapFrame",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            355,
+            355
+          ]
+        },
+        "editor": {},
+        "children": [
+          {
+            "name": "MapFrameTop",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                349,
+                2
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 0,
+                "right": 349,
+                "bottom": 2
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "MapFrameBottom",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                349,
+                1
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 354,
+                "right": 349,
+                "bottom": 1
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "MapFrameLeft",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                1,
+                349
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 3,
+                "right": 1,
+                "bottom": 349
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "MapFrameRight",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                2,
+                349
+              ],
+              "fillColor": [
+                0,
+                153,
+                204,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 353,
+                "top": 3,
+                "right": 2,
+                "bottom": 349
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "MapFrameTopLeft",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                0,
+                24,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "MapFrameTopRight",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                8,
+                24,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 352,
+                "top": 0,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "MapFrameBottomLeft",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                16,
+                24,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 352,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "MapFrameBottomRight",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/HUDStrokeCorners.png",
+              "textureRect": [
+                24,
+                24,
+                3,
+                3
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 352,
+                "top": 352,
+                "right": 3,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          }
+        ],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 191,
+            "top": 30,
+            "right": 355,
+            "bottom": 355
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 2
+        }
+      }
+    ]
+  }
+}

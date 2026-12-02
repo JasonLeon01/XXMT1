@@ -20,8 +20,9 @@ function Controller:updatePointer(deltaTime) end
 function Controller:handleInput() end
 ---@param page string
 function Controller:setPage(page) end
----@param show boolean
-function Controller:highlight(show) end
+---@param show    boolean
+---@param pressed boolean?
+function Controller:highlight(show, pressed) end
 ---@param action string
 function Controller:choose(action) end
 function Controller:back() end

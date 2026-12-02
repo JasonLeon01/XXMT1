@@ -32,10 +32,19 @@
         "editor": {},
         "children": [
           {
-            "name": "CommandBackdrop",
-            "controlId": "Engine.Image",
+            "name": "CommandSurface",
+            "controlId": "Engine.SolidRect",
             "properties": {
-              "texture": "/Game/Assets/System/Flash/CommandBackdrop.png"
+              "size": [
+                353,
+                353
+              ],
+              "fillColor": [
+                0,
+                0,
+                0,
+                255
+              ]
             },
             "editor": {},
             "children": [],
@@ -62,6 +71,72 @@
               ],
               "autoSize": false,
               "zOrder": 0
+            }
+          },
+          {
+            "name": "CommandFlourish",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/CommandFlourish.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 19,
+                "right": 75,
+                "bottom": 10
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "ItemFlourish",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/CommandFlourish.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 190,
+                "top": 18,
+                "right": 75,
+                "bottom": 10
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
             }
           },
           {
@@ -983,13 +1058,9 @@
         "editor": {},
         "children": [
           {
-            "name": "RestartBackdrop",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Flash/RestartBackdrop.png"
-            },
-            "editor": {},
-            "children": [],
+            "name": "RestartSurface",
+            "controlId": "Project:Parts/Shared/TowerPanel",
+            "properties": {},
             "slot": {
               "anchors": {
                 "min": [
@@ -1013,7 +1084,9 @@
               ],
               "autoSize": false,
               "zOrder": 0
-            }
+            },
+            "editor": {},
+            "children": []
           },
           {
             "name": "RestartText1591Ink_7afe02fe",

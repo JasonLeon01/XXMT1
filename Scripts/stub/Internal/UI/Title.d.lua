@@ -4,7 +4,15 @@
 ---@class Internal.UIBase.GeneratedControls.Title
 ---@field Bestiary                    Engine.Canvas
 ---@field BestiaryBack                Engine.Button
----@field BestiaryBackground          Engine.Image
+---@field BestiaryBackDot             Engine.Image
+---@field BestiaryMonster04           Engine.CharacterView
+---@field BestiaryMonster09           Engine.CharacterView
+---@field BestiaryMonster14           Engine.CharacterView
+---@field BestiaryMonster16           Engine.CharacterView
+---@field BestiaryMonster21           Engine.CharacterView
+---@field BestiaryMonster25           Engine.CharacterView
+---@field BestiaryMonster29           Engine.CharacterView
+---@field BestiaryMonster38           Engine.CharacterView
 ---@field BestiaryReturn              Engine.Button
 ---@field BestiaryText123Ink_a936fa61 Engine.Image
 ---@field BestiaryText123Text         Engine.PlainText
@@ -32,10 +40,10 @@
 ---@field Continue                    Engine.Button
 ---@field Guide                       Engine.Canvas
 ---@field GuideBack                   Engine.Button
----@field GuideBackground             Engine.Image
+---@field GuideBackDot                Engine.Image
 ---@field GuideEnd                    Engine.Canvas
 ---@field GuideEndBack                Engine.Button
----@field GuideEndBackground          Engine.Image
+---@field GuideEndBackDot             Engine.Image
 ---@field GuideEndReturn              Engine.Button
 ---@field GuideEndText70Ink_1c62a1f7  Engine.Image
 ---@field GuideEndText70Text          Engine.PlainText
@@ -49,8 +57,8 @@
 ---@field GuideText70Ink_1c62a1f7     Engine.Image
 ---@field GuideText70Text             Engine.PlainText
 ---@field Help                        Engine.Button
+---@field HelpSurface                 Engine.Image
 ---@field Home                        Engine.Canvas
----@field HomeBackground              Engine.Image
 ---@field HomeText21Ink_285bbedd      Engine.Image
 ---@field HomeText21Text              Engine.PlainText
 ---@field HomeText23Ink_78fed810      Engine.Image
@@ -65,14 +73,14 @@
 ---@field HomeText42Text              Engine.PlainText
 ---@field Logo                        Engine.Canvas
 ---@field Monsters                    Engine.Button
+---@field MonstersSurface             Engine.Image
 ---@field Next                        Engine.Button
+---@field NextDot                     Engine.Image
 ---@field Opening                     Engine.Canvas
----@field OpeningBricks               Engine.Image
 ---@field OpeningText21Ink_285bbedd   Engine.Image
 ---@field OpeningText21Text           Engine.PlainText
 ---@field OpeningText23Ink_78fed810   Engine.Image
 ---@field OpeningText23Text           Engine.PlainText
----@field Passage                     Engine.Canvas
 ---@field Pointer                     Engine.Canvas
 ---@field PointerCorner1              Engine.Image
 ---@field PointerCorner2              Engine.Image
@@ -81,13 +89,17 @@
 ---@field PointerCross                Engine.Image
 ---@field PointerFill                 Engine.Image
 ---@field Root                        Engine.Canvas
----@field Shade                       Engine.Image
 ---@field Start                       Engine.Button
+---@field StartSurface                Engine.Image
 ---@field Story                       Engine.Canvas
----@field StoryBackground             Engine.Image
+---@field StoryBlueKeyTimes           Engine.Image
 ---@field StoryBody                   Engine.Canvas
+---@field StoryGoldTimes              Engine.Image
+---@field StoryMapBlack               Engine.SolidRect
+---@field StoryMapRim                 Engine.SolidRect
 ---@field StoryPrompt                 Engine.Canvas
----@field StoryText135Ink_4148bced    Engine.Image
+---@field StoryRedKeyTimes            Engine.Image
+---@field StoryText135Ink_4148bced    Engine.Canvas
 ---@field StoryText135Text            Engine.PlainText
 ---@field StoryText154Ink_6280b7da    Engine.Image
 ---@field StoryText154Text            Engine.PlainText
@@ -107,10 +119,16 @@
 ---@field StoryText246Text            Engine.PlainText
 ---@field StoryText250Ink_ee3acd89    Engine.Image
 ---@field StoryText250Text            Engine.PlainText
----@field TowerBricks                 Engine.Image
+---@field StoryYellowKeyTimes         Engine.Image
+---@field TitleBricks                 Engine.Image
 ---@field Version                     Engine.Canvas
+---@field Vignette                    Engine.Image
 
 ---@class Internal.UIBase.GeneratedAssets.Title
+---@field BestiaryFrame   Internal.UI.Parts.Title.HelpFrame
+---@field GuideEndFrame   Internal.UI.Parts.Title.HelpFrame
+---@field GuideFrame      Internal.UI.Parts.Title.HelpFrame
+---@field StoryTowerFrame Internal.UI.Parts.Shared.TowerHUDFrame
 
 ---@class Internal.UI.Title: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

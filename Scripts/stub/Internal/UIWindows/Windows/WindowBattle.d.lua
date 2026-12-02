@@ -18,6 +18,9 @@ function Window:afterStrike() end
 
 function Window:afterTiming() end
 
+---@param pressed boolean
+function Window:animateTimingHand(pressed) end
+
 --- Tests the timing rings during a silver or gold slime fight.
 function Window:confirm() end
 

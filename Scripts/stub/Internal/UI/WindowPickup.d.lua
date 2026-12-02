@@ -2,14 +2,13 @@
 ---@meta Internal.UI.WindowPickup
 
 ---@class Internal.UIBase.GeneratedControls.WindowPickup
----@field Advance       Engine.Button
----@field ItemName      Engine.PlainText
----@field Obtained      Engine.PlainText
----@field PickupFloor   Engine.Image
----@field PickupOutline Engine.Image
----@field Root          Engine.Canvas
+---@field Advance  Engine.Button
+---@field ItemName Engine.PlainText
+---@field Obtained Engine.PlainText
+---@field Root     Engine.Canvas
 
 ---@class Internal.UIBase.GeneratedAssets.WindowPickup
+---@field PickupSurface Internal.UI.Parts.Shared.TowerPanel
 
 ---@class Internal.UI.WindowPickup: Internal.UIBase.UiView
 ---@field root     Engine.Canvas
