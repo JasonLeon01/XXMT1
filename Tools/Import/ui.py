@@ -570,6 +570,12 @@ def build_hud():
     parts=[write_frame(args.export, work, args.ffdec), *class_portraits()]
     for n,box,size,ink in walk_text([dict(id=172)]):
         parts.extend(text_layer(group,n,box,fg,bg,size,ink))
+    # Align 15px stat digits with their label baselines and center the larger
+    # resource counts on their multiplication signs in the 32px rows.
+    number_y_adjustment = {
+        'lv': 2, 'hp': 2, 'at': 2, 'df': 3, 'miss': 3, 'exp': 2,
+        'yellowkey': 6, 'bluekey': 5, 'redkey': 6, 'gold': 7,
+    }
     for obj in timeline(tags,181).values():
         n=obj.get('id')
         if n not in [174,176,177,178,179,180,181,183,184,185,186,187,188]:
@@ -578,9 +584,10 @@ def build_hud():
         x=m[0]/20+int(r.get('Xmin'))/20
         if center:
             x+=(int(r.get('Xmax'))-int(r.get('Xmin')))/40
-        y=(m[1]+int(r.get('Ymin')))/20+2
+        name=t.get('variableName')
+        y=(m[1]+int(r.get('Ymin')))/20+2+number_y_adjustment.get(name,0)
         c=t.find('textColor')
-        field=text_node(t.get('variableName'),x,y,int(t.get('fontHeight'))//20,
+        field=text_node(name,x,y,int(t.get('fontHeight'))//20,
                         tuple(int(c.get(k,'255')) for k in ('red','green','blue','alpha')),0.5 if center else 0)
         font=definitions[int(t.get('fontId'))]
         field['properties']['bold']=font.get('fontFlagsBold')=='true'
