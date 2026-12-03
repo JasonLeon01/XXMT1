@@ -3,6 +3,7 @@
 
 ---@class Internal.UIBase.GeneratedControls.Ending
 ---@field Backdrop          Engine.SolidRect
+---@field Continue          Engine.Button
 ---@field CreditLine01      Engine.PlainText
 ---@field CreditLine03      Engine.PlainText
 ---@field CreditLine06      Engine.PlainText

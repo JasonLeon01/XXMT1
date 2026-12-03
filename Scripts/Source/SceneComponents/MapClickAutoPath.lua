@@ -2,6 +2,7 @@ local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local ComponentBase = require("Global.Components.ComponentBase")
 local Pool = require("Global.Pool")
+local TowerFieldEffects = require("Source.Gameplay.TowerFieldEffects")
 local MovementSpecials = require("Source.Utils.MovementSpecials")
 local MapClickAutoPathRuntime = require("Source.SceneComponents.MapClickAutoPathRuntime")
 
@@ -222,17 +223,18 @@ function MapClickAutoPath:_finishAutoPathImmediately(player, start)
     local goal = route[#route]
     local goalPassable = self._parent:isPassable(player, goal)
     local destination = goalPassable and goal or (#route >= 2 and route[#route - 1] or start)
-    local walkCount = MapClickAutoPathRuntime.GetInstantWalkCount(route, destination)
     local teleportPath = MapClickAutoPathRuntime.GetTeleportPathPositions(route, destination)
-    local destinationPosition = Pool.Get("sf.Vector2u", sf.Vector2u, {
-        x = destination.x,
-        y = destination.y
-    })
-    player:setMapPosition(destinationPosition)
-    Pool.Put("sf.Vector2u", destinationPosition)
+    -- The normal arrival callback has already settled walkedPath. Replay only
+    -- the remaining cells, so revivals and fatal hits occur at the same tile as walking.
+    for _, point in ipairs(teleportPath) do
+        player:setMapPosition(point)
+        TowerFieldEffects.OnArrive(player, point)
+        if player.attributes.HP <= 0 then break end
+    end
     self._parent:updateActorOccupancy(player)
+    if player.attributes.HP <= 0 then return end
     self:_dispatchInstantMoveOverlaps(player)
-    MapClickAutoPathRuntime.TriggerInstantWalkStates(player, walkCount)
+    MapClickAutoPathRuntime.TriggerInstantWalkStates(player, #teleportPath)
     local fromPos = #route >= 2 and route[#route - 1] or start
     MapClickAutoPathRuntime.SetActorDirection(player, fromPos, goal, start == goal)
     if not goalPassable and destination ~= goal then

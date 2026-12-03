@@ -1,5 +1,6 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
+local FlashUI = require("Source.Windows.FlashUI")
 local Controller = require("Source.Scenes.SceneEnding.Controller")
 
 ---@class Source.Scenes.SceneEnding: GlobalCore.SceneBase
@@ -49,8 +50,24 @@ function Scene:onTick(dt)
     end
     if self._phase == "credits" and frame == phase.frames then
         self._ended = true
+        self._view.ui.controls.Continue:setVisible(true)
+        self._view.ui.controls.Continue:setActive(true)
         GlobalCore.AudioManager.stopMusic("BGM")
     end
+end
+
+function Scene:onInput()
+    if self._ended and (Engine.Input.isActionTriggered(Engine.Input.getConfirmKeys(), true) or FlashUI.Confirm()) then
+        self:returnToTitle()
+    end
+end
+
+function Scene:returnToTitle()
+    if not self._ended or self._returning then return end
+    self._returning = true
+    FlashUI.PlayDecision()
+    local SceneTitle = require("Source.Scenes.SceneTitle")
+    GlobalCore.SceneManager.setScene(SceneTitle.new())
 end
 
 function Scene:onDestroy()

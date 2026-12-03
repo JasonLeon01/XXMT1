@@ -11,6 +11,7 @@ function View:init(instance)
     UiView.init(self, instance)
     local controls = {
         Backdrop = assert(self.instance:requireControl("Backdrop")),
+        Continue = assert(self.instance:requireControl("Continue")),
         CreditLine01 = assert(self.instance:requireControl("CreditLine01")),
         CreditLine03 = assert(self.instance:requireControl("CreditLine03")),
         CreditLine06 = assert(self.instance:requireControl("CreditLine06")),

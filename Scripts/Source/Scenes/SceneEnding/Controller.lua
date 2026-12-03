@@ -11,6 +11,10 @@ local getText = Locale.GetContent
 local Controller = {}
 
 function Controller:bind()
+    self.ui.controls.Continue:setActive(false)
+    FlashUI.Bind(self, "Continue", function (owner)
+        owner.model:returnToTitle()
+    end)
     local links = assert(self.model._timeline.credits.links)
     for name, url in pairs(links) do
         FlashUI.Bind(self, name .. "Link", function ()

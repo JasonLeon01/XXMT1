@@ -2655,6 +2655,40 @@
           "autoSize": true,
           "zOrder": 4
         }
+      },
+      {
+        "name": "Continue",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/Flash/Hit.png",
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 410
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 20
+        }
       }
     ]
   }

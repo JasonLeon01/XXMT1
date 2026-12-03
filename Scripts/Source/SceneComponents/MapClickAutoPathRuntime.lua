@@ -41,11 +41,10 @@ end
 
 function MapClickAutoPathRuntime.GetTeleportPathPositions(route, destination)
     local path = {}
-    for _, point in ipairs(route) do
-        path[#path + 1] = point:copy()
-        if point == destination then
-            break
-        end
+    -- A blocked goal may be adjacent to the start, with no cells left to enter.
+    local count = MapClickAutoPathRuntime.GetInstantWalkCount(route, destination)
+    for i = 1, count do
+        path[i] = route[i]:copy()
     end
     return path
 end

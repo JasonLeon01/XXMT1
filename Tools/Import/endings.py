@@ -425,6 +425,10 @@ def main(xml, export, jar):
                 if track is not None:
                     track["locale"] = f"FLASH_TEXT_{sid}"
                     track["digest"] = digest(original)
+    finish = button("Continue", 0, 0, 570, 410)
+    finish["properties"]["visible"] = False
+    finish["slot"]["zOrder"] = 20
+    children.append(finish)
     data_file(
         ROOT / "Data/UI/Ending.json",
         dict(

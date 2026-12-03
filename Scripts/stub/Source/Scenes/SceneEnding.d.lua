@@ -22,6 +22,7 @@
 ---@field _frame    integer
 ---@field _elapsed  number
 ---@field _ended    boolean?
+---@field _returning boolean?
 ---@field _timeline table<string, Source.Scenes.SceneEnding.Phase>
 ---@field _view     Source.Scenes.SceneEnding.Controller
 ---@field _music    sf.Music?
@@ -29,5 +30,7 @@ local Scene = {}
 
 ---@param rootFrame integer
 function Scene.Play(rootFrame) end
+
+function Scene:returnToTitle() end
 
 return Scene
