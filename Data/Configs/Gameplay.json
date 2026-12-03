@@ -36,6 +36,10 @@
     },
     "value": null
   },
+  "playtestFastForward": {
+    "type": "bool",
+    "value": true
+  },
   "maxSaveSlots": {
     "type": "int",
     "nullable": true,

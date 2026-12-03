@@ -56,6 +56,7 @@ function GameplayConfig.Apply()
     local enableShopRecord = readBoolean(data, "enableShopRecord")
     local maxSaveSlots = readPositiveNumber(data, "maxSaveSlots", true)
     local tutorialShrinkDuration = readPositiveNumber(data, "tutorialShrinkDuration", false)
+    local playtestFastForward = readBoolean(data, "playtestFastForward")
     if damageHintLevel ~= nil then
         assert(Class.isInstance(damageHintLevel, "number"), "Gameplay enemyDamageHintLevel must be an integer")
         ---@cast damageHintLevel number
@@ -101,6 +102,7 @@ function GameplayConfig.Apply()
 
         WindowTutorial.SHRINK_DURATION = tutorialShrinkDuration
     end
+    require("Source.Gameplay.PlaytestFastForward").SetEnabled(playtestFastForward == true)
 end
 
 return GameplayConfig
