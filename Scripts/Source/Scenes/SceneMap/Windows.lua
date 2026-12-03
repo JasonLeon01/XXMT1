@@ -629,7 +629,7 @@ function Windows:showShopRecords()
         return false
     end
     local instance = self._scene:getGameInstance()
-    if not TowerFlight.CanDepart(assert(instance:getCurrentMapPath())) then
+    if not TowerFlight.CanDepart(instance) then
         AudioManager.playSound(GameSystem.GetBuzzerSE())
         return false
     end
@@ -655,9 +655,8 @@ end
 
 function Windows:onShopRecordConfirm(mapPath, tag)
     if not GameInstance.EnableShopRecord or self._remoteShopActor ~= nil
-        or not self._scene:getPlayer():hasItem(Item.Teleport) or not TowerFlight.CanDepart(
-            assert(self._scene:getGameInstance():getCurrentMapPath())
-        ) then
+        or not self._scene:getPlayer():hasItem(Item.Teleport)
+        or not TowerFlight.CanDepart(self._scene:getGameInstance()) then
         AudioManager.playSound(GameSystem.GetBuzzerSE())
         return
     end

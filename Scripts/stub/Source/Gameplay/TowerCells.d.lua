@@ -23,6 +23,11 @@ function TowerCells.ClearHotLava(scene, position) end
 ---@param tile   integer
 function TowerCells.ChooseBadge(scene, player, tile) end
 
+---@param instance Source.GameInstance.GameInstance
+---@param mapPath string
+---@return boolean
+function TowerCells.HasUnbeatenMirror(instance, mapPath) end
+
 ---@param scene  Source.Scenes.SceneMap.SceneMap
 ---@param enemy  Source.MapActors.Enemy
 ---@param player Source.MapActors.Player.Player

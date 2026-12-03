@@ -2,6 +2,7 @@ local Engine = require("Engine")
 local Data = require("Global.Data")
 
 local TowerCells = {}
+local MIRROR_BLUEPRINT = "Data.Blueprints.Tower.Monsters.BP_Monster48"
 
 -- The Flash cell's timeline contained both terrain and occupants. Ludork
 -- stores them separately; each replacement must survive map reloads in both.
@@ -62,11 +63,29 @@ function TowerCells.ChooseBadge(scene, player, tile)
     if form then
         overrides = { texturePath = "/Game/Assets/Characters/Tower/" .. form .. ".png", animatable = false }
     end
-    local mirror = assert(Data.GenActorFromClassPath("Data.Blueprints.Tower.Monsters.BP_Monster48", nil, overrides))
+    local mirror = assert(Data.GenActorFromClassPath(MIRROR_BLUEPRINT, nil, overrides))
     mirror:setMapPosition(position)
     mirror:setMapTag("TowerBadge" .. tile .. "_Mirror")
-    scene:getGameMap():spawnActor(mirror, "default")
-    scene:recordAddedActor(mirror)
+    local map = scene:getGameMap()
+    local instance = scene:getGameInstance()
+    -- Persist the trial immediately. Spawning inside the pickup collision would
+    -- rebuild the list of actors while the native fixed update is iterating it.
+    instance:recordAddedActor(assert(instance:getCurrentMapPath()), mirror, "default")
+    scene:addTimer(0, function ()
+        if scene:getGameMap() == map then
+            map:spawnActor(mirror, "default")
+        end
+    end)
+end
+
+function TowerCells.HasUnbeatenMirror(instance, mapPath)
+    local defeated = instance:getDestroyedActors(mapPath)
+    for _, actor in ipairs(instance:getAddedActors(mapPath)) do
+        if actor.bp == MIRROR_BLUEPRINT and not table.contains(defeated, actor.tag) then
+            return true
+        end
+    end
+    return false
 end
 
 function TowerCells.ClearLargeMonster(scene, enemy, player)

@@ -79,7 +79,7 @@ function Controller:open(inst)
     if inst ~= nil then
         self._inst = inst
     end
-    if not TowerFlight.CanDepart(assert(self:getGameInstance():getCurrentMapPath())) then
+    if not TowerFlight.CanDepart(self:getGameInstance()) then
         AudioManager.playSound(GameSystem.GetBuzzerSE())
         return false
     end
@@ -183,7 +183,7 @@ end
 function Controller:confirmSelectedTelepoint()
     local mapKey = self:getCommandWindow():getCurrentMapKey()
     local telepoint = self:getCurrentTelepoint()
-    if mapKey == nil or telepoint == nil then
+    if mapKey == nil or telepoint == nil or not TowerFlight.CanDepart(self:getGameInstance()) then
         AudioManager.playSound(GameSystem.GetBuzzerSE())
         return
     end
