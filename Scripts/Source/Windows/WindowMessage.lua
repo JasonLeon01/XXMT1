@@ -85,7 +85,7 @@ function Controller:_finish(index)
     end
     if index == -1 or self._presentation.purchase and index == 1 then
         FlashUI.PlayCancel()
-    elseif not self._presentation.purchase then
+    elseif #self._options > 0 and not self._presentation.purchase then
         FlashUI.PlayDecision()
     end
     self._selectionResult = index
