@@ -227,6 +227,7 @@ end
 function Controller:strike()
     local s = assert(self._state)
     local kind, style = TowerBattle.Strike(s)
+    self._scene._playerHUD:setBattleStatus(s.status)
     if s.charge then self:playEffect("Finisher", 2, true, 0, -10) end
     if s.pierce then self:playEffect("Rebound", 11, false) end
     if kind == "timing" then
@@ -509,7 +510,9 @@ function Controller:finish(outcome)
         self.host:setVisible(false)
         player:setMoveEnabled(self._movement)
     end
+    self._scene._playerHUD:setBattleStatus(nil)
     self._scene:blockMapInput(2)
+    if outcome == "retreat" then FlashUI.PlayCancel() end
     callback(outcome)
 end
 

@@ -18,6 +18,8 @@ function Window:bind() end
 
 function Window:close() end
 
+function Window:onReturn() end
+
 ---@param kind string
 function Window:open(kind) end
 

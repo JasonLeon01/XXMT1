@@ -79,11 +79,14 @@ end
 function Controller:_select(index)
     local changed = self._choice ~= index
     self._choice = index
+    if changed then FlashUI.PlayCursor() end
     self.ui.controls.DefeatCursor:setPosition(sf.Vector2f.new(87, index == 1 and 60 or 94))
     return changed
 end
 
 function Controller:_confirmSelected()
+    if self._phase ~= "prompt" then return end
+    FlashUI.PlayDecision()
     if self._choice == 1 then
         self:openLoad()
     else
@@ -93,8 +96,10 @@ end
 
 function Controller:goBack()
     if self._phase == "animation" then
+        FlashUI.PlayCancel()
         self:showPrompt()
     elseif self._phase == "prompt" then
+        FlashUI.PlayCancel()
         self:quit()
     end
 end
@@ -151,7 +156,7 @@ function Controller:onTick(deltaTime)
             self:_select(step > 0 and 2 or 1)
         end
         if FlashUI.Cancel() then
-            self:quit()
+            self:goBack()
         elseif FlashUI.Confirm() then
             self:_confirmSelected()
         end

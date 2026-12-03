@@ -110,7 +110,7 @@ end
 
 local function offerAmulet(actor, scene, player)
     local options = { "TOWER_BUY", "TOWER_DECLINE" }
-    local op = scene:showDialogueChoice(merchant, "DEPTH_SHAPE_1554", options, actor, true, 24)
+    local op = scene:showDialogueChoice(merchant, "DEPTH_SHAPE_1554", options, actor, true, 24, true)
     actor:awaitPage(op, function (index)
         if index ~= 0 then
             return
@@ -122,6 +122,7 @@ local function offerAmulet(actor, scene, player)
             return
         end
         player:getAbilitySystemComponent():setNumericAttributeBases({ GOLD = gold - 700, BETTER_DF = 1 })
+        GlobalCore.AudioManager.playSound(GameSystem.GetGetSE())
         removeFromFloor(actor, scene)
         Pickup.ShowFirstAcquisition(scene, "TowerMagicAmulet", "DEPTH_AMULET")
     end)

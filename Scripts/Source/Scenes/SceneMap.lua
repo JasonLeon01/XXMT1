@@ -417,8 +417,8 @@ function Scene:showSelection(name, options, refActor, allowCancel, localeArgs)
     )
 end
 
-function Scene:showDialogueChoice(name, message, options, speaker, allowCancel, cursorX)
-    return self._dialogue:showSelection(name, options, speaker, allowCancel, nil, {}, message, cursorX)
+function Scene:showDialogueChoice(name, message, options, speaker, allowCancel, cursorX, purchase)
+    return self._dialogue:showSelection(name, options, speaker, allowCancel, nil, {}, message, cursorX, purchase)
 end
 
 function Scene:showSelectionWithContext(name, options, refActor, allowCancel, localeArgs, localVars)

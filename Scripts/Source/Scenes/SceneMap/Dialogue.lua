@@ -187,7 +187,7 @@ function Dialogue:showVoiceMessage(name, message, voiceFileName, refActor, minDi
     return operation
 end
 
-function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX)
+function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX, purchase)
     self:cancel()
     if allowCancel == nil then
         allowCancel = true
@@ -208,8 +208,10 @@ function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs
     self._operation = operation
     self._restoreMovement = restoreMove
     self._localeSource = source
+    local presentation = speakerPresentation(refActor, self._scene:getPlayer(), cursorX)
+    presentation.purchase = purchase
     window:setSelection(
-        speakerPresentation(refActor, self._scene:getPlayer(), cursorX),
+        presentation,
         formattedName,
         formattedQuestion,
         formattedOptions,

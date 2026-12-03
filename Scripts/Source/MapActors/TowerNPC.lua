@@ -86,7 +86,7 @@ local function offer(actor, scene, player, speaker, text, price, changes, tip, p
             options = { "{TOWER_BUY}", "{TOWER_DECLINE}" }
         end
         local operation = scene:showDialogueChoice(
-            "{" .. speaker .. "}", "{" .. text .. "}", options, actor, true, permanent and 24 or nil
+            "{" .. speaker .. "}", "{" .. text .. "}", options, actor, true, permanent and 24 or nil, true
         )
         actor:awaitPage(operation, function (index)
             if index ~= 0 then
@@ -103,6 +103,7 @@ local function offer(actor, scene, player, speaker, text, price, changes, tip, p
                 bases[attr] = player:getAttr(attr, true) + delta
             end
             player:getAbilitySystemComponent():setNumericAttributeBases(bases)
+            GlobalCore.AudioManager.playSound(permanent and GameSystem.GetGetSE() or GameSystem.GetShopSE())
             if not permanent then
                 removeActor(actor, scene)
             end

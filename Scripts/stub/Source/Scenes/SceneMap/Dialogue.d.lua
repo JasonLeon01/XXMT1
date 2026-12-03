@@ -65,7 +65,8 @@ function Dialogue:showVoiceMessage(name, message, voiceFileName, refActor, minDi
 ---@return Engine.AsyncOperation
 ---@param question?   string
 ---@param cursorX?    number
-function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX) end
+---@param purchase? boolean
+function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX, purchase) end
 
 ---@return boolean
 function Dialogue:isBlocking() end

@@ -23,6 +23,8 @@ function Controller:refreshLocale() end
 
 function Controller:close() end
 
+function Controller:onReturn() end
+
 function Controller:useSelectedItem() end
 
 ---@param index integer

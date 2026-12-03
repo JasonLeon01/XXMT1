@@ -7,6 +7,7 @@
 ---@field animated boolean
 ---@field interval number
 ---@field cursorX  number
+---@field purchase boolean?
 
 ---@class Source.Windows.WindowMessage.Controller: Internal.UIBase.UiController
 ---@field host             Source.Windows.WindowMessage

@@ -1,8 +1,23 @@
 local Engine = require("Engine")
+local GlobalCore = require("GlobalCore")
+local GameSystem = require("Source.System")
 local Locale = require("Source.Locale.Core")
 
 local Input = Engine.Input
 local FlashUI = {}
+
+-- The in-game selection cursor is sound sprite 1625, frame 4.
+function FlashUI.PlayCursor()
+    GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/Flash/1618.mp3")
+end
+
+function FlashUI.PlayDecision()
+    GlobalCore.AudioManager.playSound(GameSystem.GetDecisionSE())
+end
+
+function FlashUI.PlayCancel()
+    GlobalCore.AudioManager.playSound(GameSystem.GetCancelSE())
+end
 
 -- Original artwork is associated with its default zh_CN wording. Workbook
 -- edits use a native PlainText control at the same authored location.

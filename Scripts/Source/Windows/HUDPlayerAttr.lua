@@ -31,8 +31,23 @@ function Controller:bind()
 end
 
 function Controller:setInstance(inst)
+    self._battleStatus = nil
     self._inst = inst
     self:refresh()
+end
+
+---@type table<integer, string>
+local statusLabels = { [0] = "TOWER_STATUS_NORMAL", "TOWER_STATUS_POISON", "TOWER_STATUS_WEAK", "TOWER_STATUS_WEAKENING" }
+
+function Controller:_refreshStatus()
+    local status = self._battleStatus or self._inst:getPlayer().attributes.STATUS
+    self:setText("stats", Locale.GetContent(statusLabels[status] or statusLabels[0]))
+end
+
+function Controller:setBattleStatus(status)
+    if status == self._battleStatus then return end
+    self._battleStatus = status
+    self:_refreshStatus()
 end
 
 function Controller:refresh()
@@ -43,9 +58,7 @@ function Controller:refresh()
     for index = 1, 4 do
         self.ui.controls["ClassPortrait" .. index]:setVisible(index == portrait)
     end
-    ---@type table<integer, string>
-    local status = { [0] = "TOWER_STATUS_NORMAL", "TOWER_STATUS_POISON", "TOWER_STATUS_WEAK", "TOWER_STATUS_WEAKENING" }
-    self:setText("stats", Locale.GetContent(status[values.STATUS] or status[0]))
+    self:_refreshStatus()
     self:setText("lv", tostring(values.LEVEL))
     self:setText("hp", tostring(values.HP))
     self:setText("at", tostring(values.ATK))

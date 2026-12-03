@@ -36,6 +36,7 @@ end
 function Controller:_select(index)
     local changed = self._index ~= index
     self._index = index
+    if changed then FlashUI.PlayCursor() end
     self:_moveCursor()
     return changed
 end
@@ -68,6 +69,7 @@ function Controller:close()
 end
 
 function Controller:onReturn()
+    FlashUI.PlayCancel()
     if self._restartPage then
         self._restartPage = false
         self._index = self._previousIndex
@@ -79,6 +81,7 @@ function Controller:onReturn()
 end
 
 function Controller:_restart(yes)
+    if yes then FlashUI.PlayDecision() else FlashUI.PlayCancel() end
     self:close()
     if yes then
         local SceneTitle = require("Source.Scenes.SceneTitle")
@@ -91,6 +94,7 @@ end
 
 function Controller:choose(name)
     if name == "Restart" then
+        FlashUI.PlayDecision()
         self._previousIndex = self._index
         self._restartPage = true
         self._index = 1
@@ -100,15 +104,15 @@ function Controller:choose(name)
     end
     self:close()
     if name == "Music" then
-        self._scene:toggleTowerMusic()
+        if self._scene:toggleTowerMusic() then FlashUI.PlayDecision() end
     elseif name == "Load" then
         self._scene:openLoadUI()
     elseif name == "Save" then
         self._scene:openSaveUI()
     elseif name == "Fly" then
-        self._scene:showFloorTeleporter()
+        if self._scene:showFloorTeleporter() then FlashUI.PlayDecision() end
     elseif name == "Book" then
-        self._scene:showEnemyBook()
+        if self._scene:showEnemyBook() then FlashUI.PlayDecision() end
     elseif name == "Door" or name == "Sword" then
         self._scene:openTowerItem(name)
     end

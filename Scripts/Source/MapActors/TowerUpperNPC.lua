@@ -124,7 +124,7 @@ end
 
 local function crownUpgrade(actor, scene, player)
     local options = { "TOWER_CROWN_DEAL", "TOWER_CROWN_THINK" }
-    local operation = scene:showDialogueChoice(elder, "TOWER_CROWN_MAX_OFFER", options, actor, true, 24)
+    local operation = scene:showDialogueChoice(elder, "TOWER_CROWN_MAX_OFFER", options, actor, true, 24, true)
     actor:awaitPage(operation, function (index)
         if index ~= 0 then
             return
@@ -136,6 +136,7 @@ local function crownUpgrade(actor, scene, player)
             return
         end
         player:getAbilitySystemComponent():setNumericAttributeBases({ EXP = exp - 100, KING = 30 })
+        GlobalCore.AudioManager.playSound(GameSystem.GetGetSE())
         Pickup.ShowFirstAcquisition(scene, "TOWER_CROWN_MAX", "TOWER_CROWN_MAX")
     end)
 end

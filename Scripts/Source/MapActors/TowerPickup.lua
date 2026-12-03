@@ -1,5 +1,6 @@
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local Pickup = require("Source.Utils.Pickup")
+local TowerStatus = require("Source.Gameplay.TowerStatus")
 local TowerCells = require("Source.Gameplay.TowerCells")
 
 ---@class Source.MapActors.TowerPickup
@@ -29,16 +30,10 @@ local function apply(player, tile, scene)
     elseif tile == 61 or tile == 62 then
         player:addAttr("HP", tile == 61 and 150 or 400)
     elseif tile == 63 then
-        if player:getAttr("STATUS") == 2 then
-            for _, pair in ipairs({ { "ATK", "LOST_AT" }, { "DEF", "LOST_DF" }, { "MISS", "LOST_MISS" } }) do
-                player:addAttr(pair[1], player:getAttr(pair[2]))
-                player:setAttr(pair[2], 0)
-            end
-            player:setAttr("STATUS", 0)
-        end
+        TowerStatus.CureWeakness(player)
     elseif tile == 64 then
-        if player:getAttr("STATUS") == 1 then
-            player:setAttr("STATUS", 0)
+        if player:getAttr("STATUS") == TowerStatus.POISON then
+            player:setAttr("STATUS", TowerStatus.NORMAL)
         end
     elseif tile >= 65 and tile <= 69 then
         player:addAttr("ATK", assert(attackGains[tile - 64]))

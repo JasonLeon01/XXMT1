@@ -1,5 +1,6 @@
 -- DefineSprite_1408 uses random(n) in [0,n), inclusive comparisons, and separate
 -- strike and recovery frames. Keep the handbook calculation independent of live rolls.
+local TowerStatus = require("Source.Gameplay.TowerStatus")
 local Special = require("Enums.GeneralData.Special")
 
 local TowerBattle = {}
@@ -223,11 +224,11 @@ local function enemyHit(s, roll)
         return critical and "critical" or "hit", m.style
     end
     local effect, style = enemyPhysical(s, roll)
-    if m.poison >= roll(99) + 1 and s.status == 0 then
-        s.status = 1
+    if m.poison >= roll(99) + 1 and s.status == TowerStatus.NORMAL then
+        s.status = TowerStatus.POISON
     end
-    if m.weak >= roll(99) + 1 and s.status == 0 then
-        s.status = 3
+    if m.weak >= roll(99) + 1 and s.status == TowerStatus.NORMAL then
+        s.status = TowerStatus.WEAKENING
     end
     return effect, style
 end
@@ -266,24 +267,17 @@ function TowerBattle.AfterStrike(s)
 end
 
 function TowerBattle.Settle(s, outcome)
+    if outcome == "retreat" then return end
     local p = s.player
-    p:setAttr("STATUS", s.status)
-    -- Hits, healing, absorbed energy and revival HP belong to this encounter.
-    -- Non-HP results (including statuses and a spent cross) retain their SWF rules.
-    if outcome == "retreat" then
+    if outcome == "dead" then
+        p:getAbilitySystemComponent():setNumericAttributeBases({ HP = 0, STATUS = s.status })
         return
-    elseif outcome == "dead" then
-        p:setAttr("HP", 0)
+    end
+    p:setAttr("HP", s.hp + s.energy)
+    if s.status == TowerStatus.WEAKENING then
+        TowerStatus.ApplyWeakness(p)
     else
-        p:setAttr("HP", s.hp + s.energy)
-        if s.status == 3 then
-            for _, pair in ipairs({ { "ATK", "LOST_AT" }, { "DEF", "LOST_DF" }, { "MISS", "LOST_MISS" } }) do
-                local value = p:getAttr(pair[1])
-                p:addAttr(pair[2], value - round(value / 2))
-                p:addAttr(pair[1], -p:getAttr(pair[2]))
-            end
-            p:setAttr("STATUS", 2)
-        end
+        p:setAttr("STATUS", s.status)
     end
 end
 

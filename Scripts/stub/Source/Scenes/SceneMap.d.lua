@@ -162,8 +162,9 @@ function Scene:showSelection(name, options, refActor, allowCancel, localeArgs) e
 ---@param speaker     Engine.Actor | nil
 ---@param allowCancel boolean
 ---@param cursorX?    number
+---@param purchase? boolean Two-option trade prompt. Accept plays the transaction result, decline plays cancel.
 ---@return Engine.AsyncOperation
-function Scene:showDialogueChoice(name, message, options, speaker, allowCancel, cursorX) end
+function Scene:showDialogueChoice(name, message, options, speaker, allowCancel, cursorX, purchase) end
 
 ---@brief Apply a loaded game instance and force-reload the cached map.
 ---

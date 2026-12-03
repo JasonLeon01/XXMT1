@@ -15,7 +15,7 @@ function Controller:init(scene)
 end
 
 function Controller:bind()
-    FlashUI.Bind(self, "Return", self.close)
+    FlashUI.Bind(self, "Return", self.onReturn)
     for _, kind in ipairs({ "Door", "Sword" }) do
         for index, name in ipairs({ "Use", "Quit" }) do
             FlashUI.BindChoice(self, kind .. name, function (owner)
@@ -52,6 +52,7 @@ end
 function Controller:_select(index)
     local changed = self._index ~= index
     self._index = index
+    if changed then FlashUI.PlayCursor() end
     self.ui.controls[self._kind .. "Cursor"]:setVisible(index == 1)
     self.ui.controls[self._kind .. "QuitCursor"]:setVisible(index == 2)
     return changed
@@ -61,8 +62,13 @@ function Controller:_confirmSelected()
     if self._index == 1 then
         self:useSelectedItem()
     else
-        self:close()
+        self:onReturn()
     end
+end
+
+function Controller:onReturn()
+    FlashUI.PlayCancel()
+    self:close()
 end
 
 function Controller:close()
@@ -88,7 +94,7 @@ function Controller:onTick(_)
     if self._armed then
         if FlashUI.Cancel()
             or Engine.Input.getKeyPressed(self._kind == "Door" and sf.Keyboard.Key.T or sf.Keyboard.Key.W, true) then
-            self:close()
+            self:onReturn()
         else
             local step = FlashUI.Step()
             if step ~= 0 then

@@ -441,6 +441,8 @@ function Windows:openTowerCommands(restart)
     window:open()
     if restart then
         window:choose("Restart")
+    else
+        AudioManager.playSound(GameSystem.GetDecisionSE())
     end
     return true
 end

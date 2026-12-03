@@ -4,6 +4,7 @@
 ---@field host       Source.Windows.PlayerAttrHUD
 ---@field ui         Internal.UI.PlayerAttrHUD
 ---@field _inst      Source.GameInstance.GameInstance
+---@field _battleStatus integer?
 ---@field _openMenu  fun()
 ---@field _shortcuts table<string, fun(): boolean>
 local Controller = {}
@@ -17,6 +18,11 @@ function Controller:init(inst, openMenuCallback, shortcutCallbacks) end
 function Controller:setInstance(inst) end
 
 function Controller:refresh() end
+
+function Controller:_refreshStatus() end
+
+---@param status integer?
+function Controller:setBattleStatus(status) end
 
 function Controller:bind() end
 

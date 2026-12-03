@@ -139,8 +139,12 @@ function Controller:choose(action)
         self.model:openLoad()
         return
     end
+    if action:sub(-4) == "Back" then
+        self:back()
+        return
+    end
     if self.page ~= "Story" then
-        GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/Flash/34.mp3")
+        FlashUI.PlayDecision()
     end
     if action == "Start" then
         self:setPage("Passage")
@@ -156,13 +160,12 @@ function Controller:choose(action)
     elseif action == "Continue" then
         self._entering = true
         self.model:startGame()
-    else
-        self:back()
     end
 end
 
 function Controller:back()
     if self.page ~= "Home" then
+        FlashUI.PlayCancel()
         self._tellingStory = false
         self:stopAnimation("TellStory", "StoryBody")
         self:setPage("Home")
@@ -211,7 +214,9 @@ function Controller:handleInput()
     end
     local step = FlashUI.Step()
     if step ~= 0 then
-        self.index = (self.index - 1 + step) % #pages[self.page] + 1
+        local index = (self.index - 1 + step) % #pages[self.page] + 1
+        if index ~= self.index then GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/Flash/33.mp3") end
+        self.index = index
         self:highlight(true)
     elseif FlashUI.Confirm() then
         self:choose(assert(pages[self.page][self.index]))

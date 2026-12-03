@@ -22,6 +22,9 @@ function Window:bind() end
 
 function Window:refresh() end
 
+---@param status integer?
+function Window:setBattleStatus(status) end
+
 ---@param name string
 function Window:setFloorName(name) end
 

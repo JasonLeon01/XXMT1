@@ -6,6 +6,7 @@ local GlobalData = require("Global.Data")
 local Data = require("Source.Data")
 local Battler = require("Source.Battler")
 local Effects = require("Source.Gameplay.Effects")
+local TowerStatus = require("Source.Gameplay.TowerStatus")
 local TowerFieldEffects = require("Source.Gameplay.TowerFieldEffects")
 local GeneralDataGraphAbility = require("Source.Gameplay.GeneralDataGraphAbility")
 local LocaleCore = require("Source.Locale.Core")
@@ -274,6 +275,10 @@ function Player:restoreFromData(data)
     self:_clearEquipmentEffects()
     Effects.ClearStates(self)
     self:getAbilitySystemComponent():setNumericAttributeBases(data.attr)
+    -- Older saves could retain a pending hit after retreat, before weakness had settled.
+    if data.attr.STATUS == TowerStatus.WEAKENING then
+        TowerStatus.CureWeakness(self)
+    end
     for itemID in pairs(self._items) do
         self:getAbilitySystemComponent():removeAbilitiesBySource("Item." .. itemID)
     end

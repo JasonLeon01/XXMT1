@@ -64,6 +64,7 @@ function Controller:confirmMessage()
         return false
     end
     if self:_moreText() then
+        FlashUI.PlayDecision()
         self._page = self._page + 1
         self:_showPage()
     else
@@ -81,6 +82,11 @@ end
 function Controller:_finish(index)
     if not self._inDialogue then
         return
+    end
+    if index == -1 or self._presentation.purchase and index == 1 then
+        FlashUI.PlayCancel()
+    elseif not self._presentation.purchase then
+        FlashUI.PlayDecision()
     end
     self._selectionResult = index
     local done = self._onFinished
@@ -205,6 +211,7 @@ function Controller:_selectChoice(index)
         return false
     end
     self._index = index
+    FlashUI.PlayCursor()
     self:_moveCursor()
     return true
 end
