@@ -103,6 +103,10 @@
 ---@field setCurrentRegion            fun(self: Source.GameInstance.GameInstance, region: string)
 local GameInstance = {}
 
+--- Discard terrain and actor changes when a story event replaces an authored floor.
+---@param mapPath string
+function GameInstance:clearMapEdits(mapPath) end
+
 ---@param mapKey string
 ---@return Source.GameInstance.TelepointRecord[]
 function GameInstance:getTelepointsForMap(mapKey) end

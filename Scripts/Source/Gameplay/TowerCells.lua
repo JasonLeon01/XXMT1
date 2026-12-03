@@ -31,6 +31,18 @@ function TowerCells.Replace(scene, position, tile, keep)
     end
 end
 
+function TowerCells.ClearHotLava(scene, position)
+    local map = scene:getGameMap()
+    if map:getTerrainTile("floor", position) ~= 123 then return end
+    for _, overlay in ipairs(map:getActorsByPosition(position)) do
+        if map:getActorLayer(overlay) == "floor" and overlay:getMapTag():match("_BP_HotLava$") then
+            scene:recordDestroyedActor(overlay)
+            overlay:destroy()
+        end
+    end
+    scene:recordTerrainDestructions("floor", map:setTerrainTiles("floor", { position }, 126))
+end
+
 function TowerCells.ChooseBadge(scene, player, tile)
     -- SWF 673/676/679, frame 2. Only the acquired emblem changes rank.
     local attribute = ({ [84] = "INTTER", [85] = "KING", [86] = "BRAVE" })[tile]

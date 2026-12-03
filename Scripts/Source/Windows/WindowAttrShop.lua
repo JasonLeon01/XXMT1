@@ -3,6 +3,7 @@ local GlobalCore = require("GlobalCore")
 local GameSystem = require("Source.System")
 local LocaleCore = require("Source.Locale.Core")
 local AttrShopRowController = require("Source.Windows.WindowAttrShop.AttrShopRow.Controller")
+local TowerServiceShop = require("Source.MapActors.TowerServiceShop")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.WindowAttrShop")
 local WindowSelectable = require("Internal.UIBase.WindowSelectable")
@@ -11,6 +12,7 @@ local AudioManager = GlobalCore.AudioManager
 ---@type fun(value: string): string
 local LOC = LocaleCore.ApplyStringLocaleFormat
 
+local BASIC_LEVEL_BONUS = { HP = 250, ATK = 3, DEF = 3 }
 local _ABILITY_ORDER = { "LEVEL", "HP", "ATK", "DEF", "EXP", "GOLD" }
 
 ---@class Source.Windows.WindowAttrShop.Controller
@@ -37,10 +39,13 @@ function Controller:refreshRows()
     self._offers = self:getOffers()
     self._rows:clear()
     local moneyDisplayName = self:getAttributeDisplayName(self:getCurrencyName())
+    local action = self._serviceTerms and self._serviceTerms.action
     for _, offer in ipairs(self._offers) do
-        self:_addRow(self:formatPurchaseText(offer.key, offer.delta, offer.price, moneyDisplayName), offer.available)
+        local text = action and LOC(action.label)
+            or self:formatPurchaseText(offer.key, offer.delta, offer.price, moneyDisplayName)
+        self:_addRow(text, offer.available)
     end
-    self:_addRow(LOC("SHOP_ATTR_LEAVE"), true)
+    self:_addRow(LOC(action and action.leave or "SHOP_ATTR_LEAVE"), true)
     self._rows:layout()
     if self.host.index == nil then
         self.host.index = 0
@@ -83,6 +88,11 @@ function Controller:getAttributeDisplayName(attributeName)
 end
 
 function Controller:open(shopActor, shopName, shopDescription, abilities, priceRef, priceIncrement, moneyName)
+    self._serviceTerms = nil
+    if shopActor ~= nil and Class.isInstance(shopActor, TowerServiceShop) then
+        ---@cast shopActor Source.MapActors.TowerServiceShop
+        self._serviceTerms = shopActor:getTerms()
+    end
     self._abilities = {}
     for key, value in pairs(abilities) do
         self._abilities[tostring(key)] = math.trunc(tonumber(value) or 0)
@@ -341,13 +351,15 @@ function Controller:getOffers()
     local result = {}
     for index, key in ipairs(self._abilityKeys) do
         local price = assert(prices[index])
-        result[index] = {
-            key = key,
-            delta = self._abilities[key],
-            price = price,
+        local action = self._serviceTerms and self._serviceTerms.action
+        local available
+        if action ~= nil then
+            available = action.available(self._player)
+        else
             available = self._player.attributes[self._moneyName] ~= nil and self._player.attributes[key] ~= nil
                 and self._player.attributes[self._moneyName] >= price
-        }
+        end
+        result[index] = { key = key, delta = self._abilities[key], price = price, available = available }
     end
     return result
 end
@@ -356,6 +368,14 @@ function Controller:purchaseAttribute(key)
     local abilityIndex = table.index(self._abilityKeys, key)
     if abilityIndex == nil then
         return false
+    end
+    local action = self._serviceTerms and self._serviceTerms.action
+    if action ~= nil then
+        if not action.available(self._player) then
+            return false
+        end
+        action.perform(self._player)
+        return true
     end
     local price = assert(self:_getPrices()[abilityIndex])
     if self._player.attributes[self._moneyName] == nil or self._player.attributes[self._moneyName] < price
@@ -366,9 +386,10 @@ function Controller:purchaseAttribute(key)
     local changedAttributes = { [self._moneyName] = self._player:getAttr(self._moneyName, true) - price }
     changedAttributes[key] = (changedAttributes[key] or self._player:getAttr(key, true)) + self._abilities[key]
     if key == "LEVEL" and self._moneyName == "EXP" then
-        changedAttributes.HP = self._player:getAttr("HP", true) + 250
-        changedAttributes.ATK = self._player:getAttr("ATK", true) + 3
-        changedAttributes.DEF = self._player:getAttr("DEF", true) + 3
+        local bonuses = self._serviceTerms and self._serviceTerms.levelBonus or BASIC_LEVEL_BONUS
+        for name, gain in pairs(bonuses) do
+            changedAttributes[name] = self._player:getAttr(name, true) + gain
+        end
     end
     abilitySystem:setNumericAttributeBases(changedAttributes)
     self:_increasePrice(abilityIndex)

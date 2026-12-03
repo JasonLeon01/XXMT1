@@ -24,6 +24,11 @@ local ResourceFileConstants = Engine.ResourceFileConstants
 local DAMAGE_TEXT_CONFIG = "Global/DamageText"
 local DAMAGE_TEXT_SPEED_CURVE = "Global/DamageTextSpeed"
 local MAP_ENTRY_WORK_SECONDS = 0.032
+-- Frame 221 rewrites bfloor[24] while the player is still on B25.
+-- Keep the logical map and its travel records when selecting the new resource.
+local ABYSS_MAP = "Basement_24.json"
+local ABYSS_VARIABLE = "TowerAbyssReturnOpen"
+
 ---@class (partial) Source.SceneComponents.SceneMapBuilder
 local SceneMapBuilder = {
     _TELEPOINT_MARKER_FILL_COLOUR = sf.Color.new(0, 255, 0, 64),
@@ -57,6 +62,9 @@ function SceneMapBuilder:getFloorMapPreviewConditionRevision(inst)
     for name, condition in pairs(self._floorMapPreviewConditions) do
         if condition.value ~= variables[name] then
             condition.value = variables[name]
+            if name == ABYSS_VARIABLE then
+                self._floorMapPreviews[ABYSS_MAP] = nil
+            end
             changed = true
         end
     end
@@ -88,7 +96,7 @@ function SceneMapBuilder:resolveMapPath(mapPath, currentMap)
     return MapPath.Normalise(mapPath)
 end
 
-function SceneMapBuilder:loadMapData(mapPath, currentMap)
+function SceneMapBuilder:loadMapData(mapPath, currentMap, instance)
     local resolvedPath = self:resolveMapPath(mapPath, currentMap)
     local _, extension = os.path.splitext(resolvedPath)
     assert(extension:lower() == ResourceFileConstants.DATA_EXTENSION, "Unsupported map data format: " .. resolvedPath)
@@ -96,7 +104,11 @@ function SceneMapBuilder:loadMapData(mapPath, currentMap)
     if isWorldManifest then
         WorldDirectoryValidator.Validate(MapDataParser.DATA_ROOT, resolvedPath)
     end
-    local data = Engine.loadData(SceneMapBuilder.GetMapDataPath(resolvedPath))
+    local resource = SceneMapBuilder.GetMapDataPath(resolvedPath)
+    if resolvedPath == ABYSS_MAP and instance ~= nil and instance:getVariable(ABYSS_VARIABLE) == 1 then
+        resource = "Data/MapStates/Basement_24.json"
+    end
+    local data = Engine.loadData(resource)
     ---@cast data table
     if isWorldManifest then
         assert(data.type == MapConstants.WORLD_MAP_TYPE, "_world.json must declare type as worldMap: " .. resolvedPath)
@@ -279,13 +291,13 @@ function SceneMapBuilder.GenerateActors(data, checkpoint)
 end
 
 ---@async
-function SceneMapBuilder:prepareInitialMap(mapPath)
+function SceneMapBuilder:prepareInitialMap(mapPath, instance)
     local resolved = self:resolveMapPath(mapPath, mapPath)
     if worldManifestForPath(resolved) ~= nil then
         return nil
     end
 
-    local file, data = self:loadMapData(resolved, mapPath)
+    local file, data = self:loadMapData(resolved, mapPath, instance)
     assert(data.type ~= MapConstants.WORLD_MAP_TYPE)
     ---@cast data Global.GameMap.MapData
     local deadline = perfCounter() + MAP_ENTRY_WORK_SECONDS
@@ -384,6 +396,9 @@ function SceneMapBuilder:buildFloorMapPreview(
 )
     self:getFloorMapPreviewConditionRevision(inst)
     local mapPath = self:resolveMapPath(mapKey, currentMap)
+    if mapPath == ABYSS_MAP then
+        self._floorMapPreviewConditions[ABYSS_VARIABLE] = { value = inst:getVariable(ABYSS_VARIABLE) }
+    end
     local isCurrentMap = currentMap ~= nil and mapPath == self:resolveMapPath(currentMap, nil)
     local visibilityRevision = isCurrentMap and activeMap ~= nil and activeMap:getVisibilityRevision() or 0
     local cached = self._floorMapPreviews[mapPath]
@@ -391,7 +406,7 @@ function SceneMapBuilder:buildFloorMapPreview(
         self._floorMapPreviews[mapPath] = nil
     end
     if self._floorMapPreviews[mapPath] == nil then
-        local resolvedPath, mapData = self:loadMapData(mapPath, currentMap)
+        local resolvedPath, mapData = self:loadMapData(mapPath, currentMap, inst)
         mapPath = resolvedPath
         if mapData.type == MapConstants.WORLD_MAP_TYPE then
             ---@cast mapData Global.WorldGameMap.WorldMapData

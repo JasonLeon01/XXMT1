@@ -50,7 +50,7 @@ end
 ---@async
 function Scene:prepareInitialMap()
     local startMap = self.inst:getCurrentMapPath() or GameSystem.GetStartMap()
-    self._preparedEntry = MapBuilder.new():prepareInitialMap(startMap)
+    self._preparedEntry = MapBuilder.new():prepareInitialMap(startMap, self.inst)
 end
 
 function Scene:onCreate()

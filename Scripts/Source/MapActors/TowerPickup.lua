@@ -58,6 +58,8 @@ local function apply(player, tile, scene)
     elseif tile == 78 then
         local instance = scene:getGameInstance()
         instance:setVariable("TowerGemPickaxes", instance:getVariable("TowerGemPickaxes") + 1)
+    elseif tile == 79 then
+        scene:getGameInstance():setVariable("TowerIceCharm", 1)
     elseif tile == 80 then
         scene:getGameInstance():setVariable("towerSwordCharges", 5)
     elseif tile == 81 then
@@ -74,7 +76,7 @@ local function apply(player, tile, scene)
     elseif tile == 87 then
         player:addAttr("HP", player:getAttr("HP"))
     else
-        error("Pickup requires its story Blueprint: " .. tostring(tile))
+        error("Unknown tower pickup frame: " .. tostring(tile))
     end
 end
 

@@ -111,8 +111,9 @@ function SceneMapBuilder:resolveMapPath(mapPath, currentMap) end
 --- - @return Resolved map path and loaded map data.
 ---@param mapPath    string
 ---@param currentMap string | nil
+---@param instance?  Source.GameInstance.GameInstance
 ---@return string, Global.GameMap.MapData | Global.WorldGameMap.WorldMapData
-function SceneMapBuilder:loadMapData(mapPath, currentMap) end
+function SceneMapBuilder:loadMapData(mapPath, currentMap, instance) end
 
 ---@param mapPath    string
 ---@param currentMap string | nil
@@ -154,9 +155,10 @@ function SceneMapBuilder.GenerateActors(data, checkpoint) end
 
 --- Build detached Actors in cooperative slices for a standalone scene entry.
 ---@async
----@param mapPath string
+---@param mapPath   string
+---@param instance? Source.GameInstance.GameInstance
 ---@return Source.SceneComponents.SceneMapBuilder.PreparedEntry | nil
-function SceneMapBuilder:prepareInitialMap(mapPath) end
+function SceneMapBuilder:prepareInitialMap(mapPath, instance) end
 
 ---@brief Generate a game map from serialised map data.
 ---

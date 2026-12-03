@@ -1,0 +1,64 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerPassage",
+  "attrs": {
+    "texturePath": "/Game/Assets/Tilesets/Tower.png",
+    "defaultRect": [
+      [
+        416,
+        224,
+        32,
+        32
+      ]
+    ],
+    "animatable": false,
+    "destinationMap": "Magic_06.json",
+    "landing": [
+      5,
+      10
+    ],
+    "requiredVariable": "",
+    "stairSE": "/Game/Assets/Sounds/Flash/1622.mp3"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [],
+        "links": []
+      },
+      "onCreate": {
+        "nodes": [],
+        "links": []
+      },
+      "onDestroy": {
+        "nodes": [],
+        "links": []
+      },
+      "onFixedTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onLateTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onOverlap": {
+        "nodes": [],
+        "links": []
+      },
+      "onTick": {
+        "nodes": [],
+        "links": []
+      }
+    },
+    "startNodes": {
+      "onCollision": null,
+      "onCreate": null,
+      "onDestroy": null,
+      "onFixedTick": null,
+      "onLateTick": null,
+      "onOverlap": null,
+      "onTick": null
+    }
+  }
+}

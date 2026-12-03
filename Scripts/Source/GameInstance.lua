@@ -262,6 +262,15 @@ function GameInstance:applyMapInfo(mapPath, position)
     end
 end
 
+function GameInstance:clearMapEdits(mapPath)
+    local path = MapPath.Normalise(mapPath)
+    self._cachedAddedActors[path] = nil
+    self._cachedActorPositions[path] = nil
+    self._cachedWorldMovedActors[path] = nil
+    self._cachedDestroyedActors[path] = nil
+    self._cachedTerrainDestructions[path] = nil
+end
+
 function GameInstance:recordAddedActor(mapPath, actor, layerName)
     local actorRecord = GameInstanceRecords.BuildAddedActorRecord(actor, layerName)
     if actorRecord == nil then

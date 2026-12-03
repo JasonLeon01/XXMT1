@@ -249,18 +249,20 @@ function TowerBattle.AfterStrike(s)
     if s.monster.hp == 0 then
         return "victory"
     end
+    local revived = false
     if s.hp <= 0 then
         if s.player:getAttr("LIFE") <= 0 then
             return "dead"
         end
         s.player:addAttr("LIFE", -1)
         s.hp = 2000
+        revived = true
     end
     if s.remaining == 0 then
         s.heroTurn = not s.heroTurn
         s.remaining = s.heroTurn and s.player.attributes.HITS or s.monster.hits
     end
-    return "hit"
+    return "hit", revived
 end
 
 function TowerBattle.Settle(s, outcome)

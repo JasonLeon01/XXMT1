@@ -1,0 +1,2661 @@
+{
+  "type": "uiAsset",
+  "designSize": {
+    "width": 570,
+    "height": 410
+  },
+  "palette": {
+    "exposed": true,
+    "displayName": "Ending",
+    "category": "Scenes"
+  },
+  "root": {
+    "name": "Root",
+    "controlId": "Engine.Canvas",
+    "properties": {
+      "size": [
+        570,
+        410
+      ]
+    },
+    "editor": {},
+    "children": [
+      {
+        "name": "Backdrop",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            570,
+            410
+          ],
+          "fillColor": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 410
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": -1
+        }
+      },
+      {
+        "name": "CreditsCopy",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            370,
+            1120
+          ]
+        },
+        "editor": {},
+        "children": [
+          {
+            "name": "CreditLine01",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_01}",
+              "characterSize": 30,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 2,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine03",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_03}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 66.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine06",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_06}",
+              "characterSize": 30,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 126.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine08",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_08}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 190.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine09",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_09}",
+              "characterSize": 18,
+              "colour": [
+                0,
+                255,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 8,
+                "top": 210.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine09Left",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 210.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine09Right",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 313,
+                "top": 210.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine09Link",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 8,
+                "top": 210.0,
+                "right": 305,
+                "bottom": 20.0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "CreditLine11",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_11}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 250.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine12",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_12}",
+              "characterSize": 18,
+              "colour": [
+                0,
+                255,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 8,
+                "top": 270.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine12Left",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 270.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine12Right",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 122,
+                "top": 270.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine12Link",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 8,
+                "top": 270.0,
+                "right": 114,
+                "bottom": 20.0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "CreditLine15",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_15}",
+              "characterSize": 30,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 330.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine17",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_17}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 394.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine18",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_18}",
+              "characterSize": 18,
+              "colour": [
+                0,
+                255,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 8,
+                "top": 414.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine18Left",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 414.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine18Right",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 122,
+                "top": 414.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine18Link",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 8,
+                "top": 414.0,
+                "right": 114,
+                "bottom": 20.0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "CreditLine20",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_20}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 454.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine22",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_22}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 494.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine23",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_23}",
+              "characterSize": 18,
+              "colour": [
+                0,
+                255,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 514.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine23Link",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 514.0,
+                "right": 298,
+                "bottom": 20.0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "CreditLine26",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_26}",
+              "characterSize": 30,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 574.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine28",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_28}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 638.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine30",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_30}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 678.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine32",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_32}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 718.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine35",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_35}",
+              "characterSize": 30,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 778.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine37",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_37}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 842.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine40",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_40}",
+              "characterSize": 30,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 902.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine42",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_42}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 966.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine44",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_44}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 1006.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "CreditLine46",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "{TOWER_CREDIT_46}",
+              "characterSize": 18,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 2,
+                "top": 1046.0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          }
+        ],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 370,
+            "bottom": 1120
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 5
+        }
+      },
+      {
+        "name": "Symbol1700Page2",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1700Page2.png",
+          "textureRect": [
+            0,
+            0,
+            452,
+            421
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 452,
+            "bottom": 421
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1700",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1700.png",
+          "textureRect": [
+            0,
+            0,
+            452,
+            421
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 452,
+            "bottom": 421
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1700Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 20,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1702Bottom",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1702Bottom.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 100
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "Symbol1702Top",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1702Top.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 100
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "Symbol1705",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1705.png",
+          "textureRect": [
+            0,
+            0,
+            452,
+            301
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 452,
+            "bottom": 301
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1705Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 20,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1708",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1708.png",
+          "textureRect": [
+            0,
+            0,
+            312,
+            80
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 312,
+            "bottom": 80
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1711",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1711.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1713",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1713.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 374,
+            "bottom": 374
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "Symbol1714",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1714.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 134,
+            "bottom": 908
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "Symbol1719",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1719.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1722",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1722.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1725",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1725.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1728",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1728.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1731",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1731.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1734",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1734.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1737",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1737.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1740",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1740.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1743",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1743.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1746",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1746.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1749",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1749.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1752",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1752.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1755",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1755.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1758",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1758.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1761",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1761.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1764",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1764.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1767",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1767.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1770",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1770.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1773",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1773.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 250,
+            "bottom": 180
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1775",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1775.png",
+          "textureRect": [
+            0,
+            0,
+            527,
+            63
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 527,
+            "bottom": 63
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1775Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 20,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Symbol1777",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1777.png",
+          "textureRect": [
+            0,
+            0,
+            99,
+            20
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 99,
+            "bottom": 20
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "Symbol1777Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 20,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "Symbol1778",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/Ending/Symbol1778.png",
+          "textureRect": [
+            0,
+            0,
+            225,
+            16
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 225,
+            "bottom": 16
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 4
+        }
+      },
+      {
+        "name": "Symbol1778Text",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 20,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 4
+        }
+      }
+    ]
+  }
+}

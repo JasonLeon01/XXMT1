@@ -197,6 +197,7 @@ CLIPS = {
     "ComboEnd": (1297, (-1926, -1379), [(1, 45)]),
     "Combo": (1296, (-2943, -3232), [(1, 68)]), "GuardCombo": (1319, (-8280, -2380), [(1, 46)]),
     "SageCombo": (1326, (-3945, -3908), [(1, 117)]), "HeroCombo": (1347, (-2134, -1339), [(1, 86)]),
+    "Vital": (262, (-595, -595), [(2, 9), (11, 14), (16, 19)]),
     "TimingCounter": (1249, (-3487, -1467), [(1, 27)]),
 }
 
@@ -226,13 +227,13 @@ def combo_events(kind):
     return sorted(events, key=lambda event: event["time"])
 
 
-def import_effects(export, xml):
+def import_effects(export, xml, clips=CLIPS):
     EFFECTS.mkdir(parents=True, exist_ok=True)
     locale = original_captions()
     miss_art = "Miss_" + locale["BATTLE_MISSED"].encode().hex() + "_"
     tags = ET.parse(xml).getroot().find("tags")
     sprites = {int(t.get("spriteId")): t for t in tags if t.get("type") == "DefineSpriteTag"}
-    for kind, (sprite, (origin_x, origin_y), spans) in CLIPS.items():
+    for kind, (sprite, (origin_x, origin_y), spans) in clips.items():
         sounds = {}
         f = 1
         for t in sprites[sprite].find("subTags"):
@@ -240,6 +241,10 @@ def import_effects(export, xml):
                 f += 1
             if t.get("type") == "StartSoundTag":
                 sounds[f] = t.get("soundId")
+        if kind == "Vital":
+            # checkpos and battle frame 28 start these sounds in sprite 1625
+            # while the character plays me_eff, a separate child movieclip.
+            sounds.update({2: "1624", 11: "1623", 16: "1623"})
         for start, end in spans:
             assets, picture, audio = [], [], []
             for f in range(start, min(end, int(sprites[sprite].get("frameCount"))) + 1):

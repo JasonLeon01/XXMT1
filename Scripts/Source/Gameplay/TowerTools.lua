@@ -1,5 +1,8 @@
 local Engine = require("Engine")
+local GlobalCore = require("GlobalCore")
 local Data = require("Global.Data")
+local MapPath = require("Global.Utils.MapPath")
+local TowerCells = require("Source.Gameplay.TowerCells")
 local TowerDoorWall = require("Source.MapActors.TowerDoorWall")
 local Enemy = require("Source.MapActors.Enemy")
 
@@ -11,6 +14,10 @@ local offsets = {
     [Engine.Direction.LEFT] = { -1, 0 },
     [Engine.Direction.RIGHT] = { 1, 0 }
 }
+
+local function floorKey(scene)
+    return MapPath.BasenameWithoutExtension(assert(scene:getGameInstance():getCurrentMapPath()))
+end
 
 function TowerTools.Count(scene, kind)
     return scene:getGameInstance():getVariable(chargeKeys[kind]) or -1
@@ -50,12 +57,24 @@ function TowerTools.Target(scene, kind)
         if actor == nil and (tile == 123 or tile == 126) then
             return target
         end
-    elseif actor ~= nil and Class.isInstance(actor, Enemy) then
-        ---@cast actor Source.MapActors.Enemy
-        local id = tonumber(actor.ID:match("^Monster(%d+)$"))
-        if id ~= nil
-            and (id >= 4 and id <= 23 or id >= 25 and id <= 35 or id >= 38 and id <= 40 or id >= 43 and id <= 46) then
-            return target, actor
+    elseif kind == "Sword" then
+        local floor = floorKey(scene)
+        -- W is disabled throughout the true princess's chamber (SWF floor 108).
+        if floor == "Magic_08" then return nil end
+        if floor == "Basement_25" then
+            local princess = map:getActorByTag("TowerDepthPrincess")
+            if princess ~= nil and not princess:isDestroyed()
+                and princess:isVisibleInHierarchy() and princess:getMapPosition() == target then
+                return target, princess
+            end
+        end
+        if actor ~= nil and Class.isInstance(actor, Enemy) then
+            ---@cast actor Source.MapActors.Enemy
+            local id = tonumber(actor.ID:match("^Monster(%d+)$"))
+            if id ~= nil
+                and (id >= 4 and id <= 23 or id >= 25 and id <= 35 or id >= 38 and id <= 40 or id >= 43 and id <= 46) then
+                return target, actor
+            end
         end
     end
     return nil
@@ -64,7 +83,9 @@ end
 function TowerTools.Use(scene, kind)
     local target, previous = TowerTools.Target(scene, kind)
     local count = TowerTools.Count(scene, kind)
-    if target == nil or count <= 0 then
+    -- Button 1652 spends positive charges first. At zero, an owned sword
+    -- still works on Basement 25 without changing its displayed count.
+    if target == nil or count <= 0 and not (count == 0 and kind == "Sword" and floorKey(scene) == "Basement_25") then
         return false
     end
     local path = kind == "Door" and "Data.Blueprints.Tower.Doors.BP_Door50"
@@ -79,13 +100,14 @@ function TowerTools.Use(scene, kind)
     if previous ~= nil then
         scene:recordDestroyedActor(previous)
         previous:destroy()
-    elseif map:getTerrainTile("floor", target) ~= 126 then
-        scene:recordTerrainDestructions("floor", map:setTerrainTiles("floor", { target }, 126))
+    else
+        TowerCells.ClearHotLava(scene, target)
     end
     map:spawnActor(actor, "default")
     scene:recordAddedActor(actor)
     instance:setVariable("towerToolSequence", sequence)
-    instance:setVariable(chargeKeys[kind], count - 1)
+    if count > 0 then instance:setVariable(chargeKeys[kind], count - 1) end
+    GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/Flash/1615.mp3")
     return true
 end
 

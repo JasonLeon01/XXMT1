@@ -1,6 +1,31 @@
 ---@type table<string, string[]>
 local regions = {
     MainTower = {
+        "Basement_25",
+        "Basement_24",
+        "Basement_23",
+        "Basement_22",
+        "Basement_21",
+        "Basement_20",
+        "Basement_19",
+        "Basement_18",
+        "Basement_17",
+        "Basement_16",
+        "Basement_15",
+        "Basement_14",
+        "Basement_13",
+        "Basement_12",
+        "Basement_11",
+        "Basement_10",
+        "Basement_09",
+        "Basement_08",
+        "Basement_07",
+        "Basement_06",
+        "Basement_05",
+        "Basement_04",
+        "Basement_03",
+        "Basement_02",
+        "Basement_01",
         "Main_00",
         "Main_01",
         "Main_02",
@@ -24,6 +49,10 @@ local regions = {
         "Main_20"
     },
     MagicTower = { "Magic_01", "Magic_02", "Magic_03", "Magic_04", "Magic_05" },
+    MagicChamber06 = { "Magic_06" },
+    MagicChamber07 = { "Magic_07" },
+    MagicChamber08 = { "Magic_08" },
+    MagicChamber09 = { "Magic_09" },
     MagicChamber10 = { "Magic_10" }
 }
 

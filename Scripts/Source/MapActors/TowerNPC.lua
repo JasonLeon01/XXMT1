@@ -25,6 +25,31 @@ function TowerNPC:awaitPage(operation, nextPage)
     self:setTickable(true, false)
 end
 
+local function textKey(symbol)
+    if Class.isInstance(symbol, "number") then
+        return "FLASH_TEXT_" .. symbol
+    end
+    return symbol
+end
+
+function TowerNPC:speakPages(scene, pages, speakerActor, complete)
+    ---@param index integer
+    local function page(index)
+        ---@type Source.MapActors.TowerNPC.Page?
+        local entry = pages[index]
+        if entry == nil then
+            if complete ~= nil then
+                complete()
+            end
+            return
+        end
+        local speaker = entry.speaker == "FLASH_TEXT_1475" and scene:getPlayer() or speakerActor
+        local operation = scene:showMessage(entry.speaker, textKey(entry.text), speaker)
+        self:awaitPage(operation, function () page(index + 1) end)
+    end
+    page(1)
+end
+
 function TowerNPC:onTick(_delta)
     if self._operation == nil then
         return

@@ -32,6 +32,7 @@
 ---@field _rows                                  Internal.UIBase.UiCollection<Source.Windows.WindowAttrShop.AttrShopRow.Controller>
 ---@field host                                   Source.Windows.WindowAttrShop
 ---@field private _DEFAULT_AVATAR_FRAME_INTERVAL number
+---@field _serviceTerms                          Source.MapActors.TowerServiceShop.Terms?
 local Controller = {}
 
 ---@private

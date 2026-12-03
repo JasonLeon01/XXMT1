@@ -7,7 +7,7 @@ local TowerFlight = {}
 ---@return boolean
 function TowerFlight.CanDepart(mapPath)
     local current = MapPath.BasenameWithoutExtension(mapPath)
-    if current == "Main_10" or current == "Main_20" then
+    if current == "Main_10" or current == "Main_20" or current == "Basement_24" or current == "Basement_25" then
         return false
     end
     for _, floors in pairs(RegionDict) do

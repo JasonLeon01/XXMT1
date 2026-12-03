@@ -1,4 +1,4 @@
-"""Import the upper tower and its connected chambers from FFDec AS1/PNG exports.
+"""Import the tower, basement, chambers and the rewritten abyss map from FFDec exports.
 
 Usage: python Tools/Import/floors.py PATH_TO_FFDEC_EXPORT
 Map cells are 1-based frame numbers in sprite 875. Each cell occupies 32 px.
@@ -7,6 +7,7 @@ Map cells are 1-based frame numbers in sprite 875. Each cell occupies 32 px.
 import argparse
 import json
 import re
+import shutil
 from pathlib import Path
 
 from PIL import Image
@@ -160,19 +161,26 @@ CELL_SYMBOLS = MONSTERS[:47] + (
     688,
     699,
 )
-NPC_SPRITES = {128: 849, 129: 854, 130: 859, 131: 864, 132: 869}
-TERRAIN = {89, 90, 91, 93, 94, 95, 96, 97, 126, 136, 137}
+NPC_SPRITES = {128: 849, 129: 854, 130: 859, 131: 864, 132: 869, 133: 558, 134: 874}
+TERRAIN = {89, 90, 91, 92, 93, 94, 95, 96, 97, 126, 136, 137}
 ANIMATED_TERRAIN = {90: "StarField", 91: "Lava"}
-OCTOPUS_BODY = range(114, 122)
+LARGE_MONSTER_BODY = range(98, 122)
 MAIN_FLOORS = tuple(range(21))
-# SWF uses 101–105 for the tower behind the door on 17F and 110 for the
-# separate room entered from 10F. 106–109 only connect to underground maps.
-CHAMBERS = (101, 102, 103, 104, 105, 110)
-FLOORS = MAIN_FLOORS + CHAMBERS
+BASEMENT = tuple(range(-25, 0))
+CHAMBERS = tuple(range(101, 111))
+FLOORS = BASEMENT + MAIN_FLOORS + CHAMBERS
 
 
 def map_key(floor):
+    if floor < 0:
+        return f"Basement_{-floor:02}"
     return f"Magic_{floor - 100:02}" if floor > 100 else f"Main_{floor:02}"
+
+
+def map_music(floor):
+    if -23 <= floor < 0:
+        return "Basement"
+    return "UpperTower" if 1 <= floor <= 19 else "Entrance"
 
 
 ACTOR_NS = "Data.Blueprints.Tower."
@@ -292,9 +300,14 @@ def make_assets(source):
         strip(source, s, [1, 2, 3, 4, 5], f"Door{tile}")
     grate_texture(source)
     strip(source, 596, [1, 2, 3, 4, 5, 6], "Door54")
+    # Sprite 838 animates every three timeline frames (not the usual four).
+    strip(source, 838, [1, 4], "HotLava")
+    # BGM sprite 1698 selects these three embedded sounds on frames 2,4,6.
+    for sound, name in ((1695, "Basement"), (1696, "UpperTower"), (1697, "Entrance")):
+        shutil.copyfile(source / f"sounds/{sound}.mp3", ROOT / f"Assets/Musics/{name}.mp3")
     for tile, name in ANIMATED_TERRAIN.items():
         strip(source, CELL_SYMBOLS[tile - 1], [1, 5], name)
-    for tile in OCTOPUS_BODY:
+    for tile in LARGE_MONSTER_BODY:
         strip(source, CELL_SYMBOLS[tile - 1], [1, 5], f"OctopusBody{tile}")
     Image.new("RGBA", (32, 32)).save(CHARACTERS / "Trigger.png")
 
@@ -347,6 +360,7 @@ def shop_graph(event):
 
 
 def make_blueprints(all_tiles):
+    import basement_events
     import upper_events
     import upper_portals
 
@@ -455,7 +469,7 @@ def make_blueprints(all_tiles):
             "Source.MapActors.ConditionalActor.ConditionalActor",
             {**artwork(name), "animatable": True, "switchInterval": 4 / 26},
         )
-    for tile in OCTOPUS_BODY:
+    for tile in LARGE_MONSTER_BODY:
         # A tentacle is a blocking figure without a battle event. Removing
         # its actor on the main monster's death exposes the normal stone floor.
         blueprint(
@@ -468,11 +482,18 @@ def make_blueprints(all_tiles):
                 "switchInterval": 4 / 26,
             },
         )
+    blueprint(
+        "BP_HotLava",
+        "Source.MapActors.ConditionalActor.ConditionalActor",
+        {**artwork("HotLava"), "animatable": True, "switchInterval": 3 / 26, "collisionEnabled": False},
+    )
+    basement_events.make_blueprints(blueprint, artwork, cell_attrs)
     upper_events.make_blueprints(blueprint, artwork, cell_attrs)
     upper_portals.add_portal_blueprints(blueprint, cell_attrs)
 
 
-def write_map(floor, cells):
+def write_map(floor, cells, destination=None):
+    import basement_events
     import upper_events
     import upper_portals
 
@@ -498,13 +519,16 @@ def write_map(floor, cells):
 
     for i, tile in enumerate(cells):
         x, y = i % 11, i // 11
-        if tile in TERRAIN:
+        if tile == 123:
+            ground[y][x] = tile
+            place("BP_HotLava", x, y, "floor")
+        elif tile in TERRAIN:
             ground[y][x] = tile
             if tile in ANIMATED_TERRAIN:
                 place("BP_" + ANIMATED_TERRAIN[tile], x, y, "floor")
         elif tile <= 48:
             place(f"Monsters.BP_Monster{tile:02}", x, y)
-        elif tile in OCTOPUS_BODY:
+        elif tile in LARGE_MONSTER_BODY:
             place(f"Monsters.BP_OctopusBody{tile}", x, y)
         elif 50 <= tile <= 54:
             attrs = None
@@ -521,10 +545,10 @@ def write_map(floor, cells):
             if event:
                 place("NPC.BP_" + event, x, y)
             else:
-                name = upper_events.npc_at(floor, tile)
+                name = upper_events.npc_at(floor, tile) or basement_events.npc_at(floor, tile)
                 if not name:
                     raise ValueError(f"No binding for SWF tile {tile} on {key} at ({x},{y})")
-                place(name, x, y)
+                place(name, x, y, tag=basement_events.shop_tag(floor, tile))
     if floor == 0:
         place("NPC.BP_Entrance", 5, 9)
         # When freed on floor 2 the thief digs out two cells in the entrance.
@@ -539,6 +563,7 @@ def write_map(floor, cells):
         overrides[thief["tag"]] = {"conditionVariable": "Pickaxe", "conditionValue": 0}
         place("NPC.BP_RescueThief", 5, 1, "events")
     upper_events.extra_actors(floor, place)
+    basement_events.extra_actors(floor, place)
     upper_portals.place_portals(key, cells, ground, place)
     layers = {
         k: {
@@ -551,7 +576,7 @@ def write_map(floor, cells):
         for k in actors
     }
     write(
-        ROOT / f"Data/Maps/{key}.json",
+        destination or (ROOT / f"Data/Maps/{key}.json"),
         {
             "type": "map",
             "mapName": "{TOWER_" + key.upper() + "}",
@@ -561,7 +586,7 @@ def write_map(floor, cells):
             "layers": layers,
             "actors": actors,
             "ambientLight": [255, 255, 255, 255],
-            "bgm": "/Game/Assets/Musics/" + ("UpperTower" if 1 <= floor <= 19 else "Entrance") + ".mp3",
+            "bgm": "/Game/Assets/Musics/" + map_music(floor) + ".mp3",
             "bgmFilter": {},
             "bgs": "",
             "bgsFilter": {},
@@ -583,8 +608,8 @@ def write_map(floor, cells):
 def main(source):
     floors = {}
     source_as = (source / "scripts/frame_183/DoAction.as").read_text()
-    for bank, index, seq in re.findall(r'^(flor|ofloor)\[(\d+)\] = "([^"]+)";', source_as, re.M):
-        floor = int(index) + (100 if bank == "ofloor" else 0)
+    for bank, index, seq in re.findall(r'^(flor|ofloor|bfloor)\[(\d+)\] = "([^"]+)";', source_as, re.M):
+        floor = -int(index) if bank == "bfloor" else int(index) + (100 if bank == "ofloor" else 0)
         if floor in FLOORS:
             cells = [int(n) for n in seq.removesuffix("$").split("$")]
             if len(cells) != 121 or floor in floors:
@@ -594,7 +619,7 @@ def main(source):
         raise ValueError(f"Missing SWF floors: {set(FLOORS) - set(floors)}")
     make_assets(source)
     make_blueprints({v for cells in floors.values() for v in cells})
-    passable = [t == 126 for t in range(144)]
+    passable = [t in (123, 126) for t in range(144)]
     write(
         ROOT / "Data/Tilesets/Tower.json",
         {
@@ -608,6 +633,14 @@ def main(source):
     )
     for floor in FLOORS:
         write_map(floor, floors[floor])
+    reset_as = (source / "scripts/frame_221/DoAction.as").read_text()
+    reset = re.search(r'bfloor\[24\] = "([^"]+)";', reset_as)
+    if reset is None:
+        raise ValueError("Missing rewritten bfloor[24] in frame 221")
+    replaced = [int(n) for n in reset[1].removesuffix("$").split("$")]
+    if len(replaced) != 121:
+        raise ValueError("Invalid rewritten basement layout")
+    write_map(-24, replaced, ROOT / "Data/MapStates/Basement_24.json")
     write(ROOT / "Data/Maps/_info.json", {"order": [map_key(floor) for floor in FLOORS]})
 
 

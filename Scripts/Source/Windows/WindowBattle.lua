@@ -246,7 +246,8 @@ end
 
 function Controller:afterStrike()
     local s = assert(self._state)
-    local outcome = TowerBattle.AfterStrike(s)
+    local outcome, revived = TowerBattle.AfterStrike(s)
+    if revived then self:playEffect("Vital", 2, true, 0, 1) end
     self:refreshValues()
     if outcome == "victory" then
         -- The jingle starts at SWF frame 29. The reward strip is fully visible at frame 36.

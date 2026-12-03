@@ -89,7 +89,7 @@ function MapSession:replaceMap(mapPath, initialPosition)
         mapFile, mapData = prepared.file, prepared.data
         gameMap = self._mapBuilder:generateGameMap(mapData, nil, false, nil, nil, prepared.actors)
     else
-        mapFile, mapData = self._mapBuilder:loadMapData(mapPath, self:getCurrentRegionMap())
+        mapFile, mapData = self._mapBuilder:loadMapData(mapPath, self:getCurrentRegionMap(), instance)
         if mapData.type == MapConstants.WORLD_MAP_TYPE then
             ---@cast mapData Global.WorldGameMap.WorldMapData
             gameMap = self._mapBuilder:generateWorldGameMap(mapFile, mapData, instance, initialPosition)
@@ -494,7 +494,7 @@ function MapSession:tryAdjacentFloorSamePos(step)
 end
 
 function MapSession:_isMapPositionPassable(mapPath, actor, position)
-    local mapFile, mapData = self._mapBuilder:loadMapData(mapPath, self:getCurrentRegionMap())
+    local mapFile, mapData = self._mapBuilder:loadMapData(mapPath, self:getCurrentRegionMap(), self._scene:getGameInstance())
     assert(
         mapData.type ~= MapConstants.WORLD_MAP_TYPE,
         "Floor passability preview does not support world manifests: " .. mapFile

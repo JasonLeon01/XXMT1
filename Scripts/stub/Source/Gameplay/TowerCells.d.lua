@@ -14,6 +14,10 @@ function TowerCells.IsBareFloor(map, position, player) end
 ---@param keep?    Engine.Actor
 function TowerCells.Replace(scene, position, tile, keep) end
 
+---@param scene Source.Scenes.SceneMap.SceneMap
+---@param position sf.Vector2i
+function TowerCells.ClearHotLava(scene, position) end
+
 ---@param scene  Source.Scenes.SceneMap.SceneMap
 ---@param player Source.MapActors.Player.Player
 ---@param tile   integer

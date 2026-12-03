@@ -63,6 +63,7 @@ function TowerBattle.Strike(state, roll) end
 
 ---@param state Source.Gameplay.TowerBattle.State
 ---@return string
+---@return boolean? revived
 function TowerBattle.AfterStrike(state) end
 
 ---@param state   Source.Gameplay.TowerBattle.State

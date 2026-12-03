@@ -1,12 +1,19 @@
 """Secret passages in SWF frame 184. Coordinates here use Ludork's zero-based grid."""
 
-# Only the tenth-floor wall conceals a visible passage. The other three
-# landings are ordinary floor in the Flash cell timeline.
+# A tool wall covers a visible passage on the floor layer. Ordinary landings
+# retain the source floor. SWF frame 222 has no return passage from Magic_08.
 PASSAGES = {
     "Main_10": ((0, 0), "Magic_10", (5, 10), "TowerTenPassageOpen", 125),
     "Magic_10": ((5, 10), "Main_10", (0, 0), "", 126),
     "Main_17": ((2, 0), "Magic_01", (5, 10), "TowerMysticKey", 126),
     "Magic_01": ((5, 10), "Main_17", (2, 0), "", 126),
+    "Basement_09": ((4, 0), "Magic_06", (5, 10), "", 125),
+    "Magic_06": ((5, 10), "Basement_09", (4, 0), "", 126),
+    "Basement_17": ((10, 10), "Magic_07", (5, 10), "", 126),
+    "Magic_07": ((5, 10), "Basement_17", (10, 10), "", 126),
+    "Basement_22": ((10, 0), "Magic_09", (5, 10), "", 126),
+    "Magic_09": ((5, 10), "Basement_22", (10, 0), "", 126),
+    "Basement_25": ((5, 10), "Magic_08", (5, 10), "", 125),
 }
 
 

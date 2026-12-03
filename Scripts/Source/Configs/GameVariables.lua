@@ -2,10 +2,17 @@
 
 return {
     ["Pickaxe"] = 0,
+    ["TowerAbyssExitWarned"] = 0,
+    ["TowerAbyssReturnOpen"] = 0,
     ["TowerAppraiserMet"] = 0,
+    ["TowerBasement17Rumor"] = 0,
+    ["TowerBasementGoldPrice"] = 50,
     ["TowerChamberTrialMet"] = 0,
+    ["TowerDemonConfronted"] = 0,
+    ["TowerFairyPassageOpen"] = 0,
     ["TowerGemPickaxes"] = 0,
     ["TowerGoldShopPrice"] = 20,
+    ["TowerIceCharm"] = 0,
     ["TowerIntroSeen"] = 0,
     ["TowerMysticKey"] = 0,
     ["TowerPrincessMet"] = 0,

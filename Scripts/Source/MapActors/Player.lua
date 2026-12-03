@@ -6,7 +6,7 @@ local GlobalData = require("Global.Data")
 local Data = require("Source.Data")
 local Battler = require("Source.Battler")
 local Effects = require("Source.Gameplay.Effects")
-local GameplayScene = require("Source.Gameplay.GameplayScene")
+local TowerFieldEffects = require("Source.Gameplay.TowerFieldEffects")
 local GeneralDataGraphAbility = require("Source.Gameplay.GeneralDataGraphAbility")
 local LocaleCore = require("Source.Locale.Core")
 local EventKey = require("Enums.EventKey")
@@ -108,23 +108,7 @@ end
 function Player:_onArrivedAtMapCell()
     local position = self:getMapPosition()
     self._movementSpecialPath[#self._movementSpecialPath + 1] = position:copy()
-    if self:getAttr("STATUS") == 1 then
-        self:setAttr("HP", math.max(0, self:getAttr("HP", true) - 5))
-        if self:getAttr("HP") == 0 then
-            if self:getAttr("LIFE") > 0 then
-                self:addAttr("LIFE", -1)
-                self:setAttr("HP", 2000)
-            else
-                local map = self:getMap()
-                ---@cast map GameMap?
-                local scene = map ~= nil and map:getScene() or nil
-                if scene ~= nil and Class.isInstance(scene, GameplayScene) then
-                    ---@cast scene Source.Gameplay.GameplayScene
-                    scene:requestGameOver(self, 0)
-                end
-            end
-        end
-    end
+    TowerFieldEffects.OnArrive(self, position)
 end
 
 function Player:consumeMovementSpecialPath()
