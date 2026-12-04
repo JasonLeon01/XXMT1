@@ -8,10 +8,7 @@ local Controller = {}
 Controller.windowOptions = { hidden = true, focusable = true, position = sf.Vector2f.new(146, 188) }
 
 function Controller:bind()
-    FlashUI.Bind(self, "Advance", function (owner)
-        FlashUI.PlayDecision()
-        owner:close()
-    end)
+    FlashUI.Bind(self, "Advance", self.close)
 end
 
 function Controller:open(itemName, onDone)
@@ -39,7 +36,6 @@ function Controller:onTick(_)
                 FlashUI.PlayCancel()
                 self:close()
             elseif FlashUI.Confirm() then
-                FlashUI.PlayDecision()
                 self:close()
             end
         end
