@@ -4,6 +4,7 @@
 ---@field _ui                   Source.Scenes.SceneTitle.Controller
 ---@field showStoryOnCreate     boolean | nil
 ---@field _inputSuspended       boolean | nil
+---@field _configWindow         Internal.UIBase.LazyWindow<Source.Windows.ConfigWindow>
 ---@field _windowSaveLoad       Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
 ---@field private _mapEntryTask AsyncioTask | nil
 ---@field private _mapEntryCue  sf.Sound | nil
@@ -26,6 +27,11 @@ function Scene:startGame() end
 function Scene:exitGame() end
 
 function Scene:openLoad() end
+
+---@param handle Internal.UIBase.LazyWindow<Source.Windows.ConfigWindow> | Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
+function Scene:_openHomeWindow(handle) end
+
+function Scene:_resumeHome() end
 
 function Scene:toggleConfig() end
 

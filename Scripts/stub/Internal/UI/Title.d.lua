@@ -61,6 +61,8 @@
 ---@field Home                        Engine.Canvas
 ---@field HomeLoadInk_Brush           Engine.PlainText
 ---@field HomeLoadText                Engine.PlainText
+---@field HomeSettingsInk_Brush       Engine.PlainText
+---@field HomeSettingsText            Engine.PlainText
 ---@field HomeText21Ink_285bbedd      Engine.Image
 ---@field HomeText21Text              Engine.PlainText
 ---@field HomeText23Ink_78fed810      Engine.Image
@@ -93,6 +95,8 @@
 ---@field PointerCross                Engine.Image
 ---@field PointerFill                 Engine.Image
 ---@field Root                        Engine.Canvas
+---@field Settings                    Engine.Button
+---@field SettingsSurface             Engine.Image
 ---@field Start                       Engine.Button
 ---@field StartSurface                Engine.Image
 ---@field Story                       Engine.Canvas

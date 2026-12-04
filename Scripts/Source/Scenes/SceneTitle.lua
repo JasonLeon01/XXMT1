@@ -62,6 +62,16 @@ function Scene:onCreate()
         Logging.info("Save window construction: %.2f ms", constructionClock:getElapsedTime():asMicroseconds() / 1000)
         return window
     end)
+    self._configWindow = LazyWindow.new(function ()
+        local ConfigWindow = require("Source.Windows.ConfigWindow")
+
+        local window = ConfigWindow.new(function ()
+            self:_resumeHome()
+        end)
+        window:setZOrder(1)
+        window:mount(assert(self:getUIManager()))
+        return window
+    end)
     self._titleBGM = nil
     local titleBGMFile = SourceSystem.GetTitleBGM()
     if bool(titleBGMFile) then
@@ -81,6 +91,7 @@ function Scene:onDestroy()
     self:_cancelMapEntry()
     self:_stopTitleMusic()
     self._windowSaveLoad:dispose()
+    self._configWindow:dispose()
     self._ui:dispose()
 end
 
@@ -89,14 +100,27 @@ function Scene:startGame()
     self:_startMapEntry(nil)
 end
 
-function Scene:openLoad()
+function Scene:_openHomeWindow(handle)
     if self._inputSuspended then
         return
     end
     AudioManager.playSound(SourceSystem.GetDecisionSE())
     self._inputSuspended = true
     self._ui:setHomeActive(false)
-    self._windowSaveLoad:get():open()
+    handle:get():open()
+end
+
+function Scene:openLoad()
+    self:_openHomeWindow(self._windowSaveLoad)
+end
+
+function Scene:toggleConfig()
+    local window = self._configWindow:peek()
+    if window ~= nil and window:isOpen() then
+        window:close()
+    else
+        self:_openHomeWindow(self._configWindow)
+    end
 end
 
 ---@param reason Enums.SaveLoadCloseReason
@@ -104,6 +128,10 @@ function Scene:_onSaveLoadClose(reason)
     if reason == SaveLoadCloseReason.LOADED then
         return
     end
+    self:_resumeHome()
+end
+
+function Scene:_resumeHome()
     self._inputSuspended = false
     self._ui:setHomeActive(true)
 end

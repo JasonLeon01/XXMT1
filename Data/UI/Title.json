@@ -461,8 +461,8 @@
                 ]
               },
               "offsets": {
-                "left": 174,
-                "top": 206,
+                "left": 148,
+                "top": 194,
                 "right": 128,
                 "bottom": 32
               },
@@ -494,8 +494,8 @@
                 ]
               },
               "offsets": {
-                "left": 174,
-                "top": 206,
+                "left": 148,
+                "top": 194,
                 "right": 128,
                 "bottom": 32
               },
@@ -538,8 +538,8 @@
                 ]
               },
               "offsets": {
-                "left": 238,
-                "top": 209,
+                "left": 212,
+                "top": 197,
                 "right": 0,
                 "bottom": 0
               },
@@ -579,8 +579,166 @@
                 ]
               },
               "offsets": {
-                "left": 238,
-                "top": 209,
+                "left": 212,
+                "top": 197,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "SettingsSurface",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/Tilesets/Tower.png",
+              "textureRect": [
+                448,
+                224,
+                32,
+                32
+              ],
+              "drawAs": "Tile"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 226,
+                "top": 230,
+                "right": 128,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Settings",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/Flash/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 226,
+                "top": 230,
+                "right": 128,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "HomeSettingsInk_Brush",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 27,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "bold": true,
+              "font": "/Game/Assets/Fonts/MaShanZheng-Title.ttf"
+            },
+            "editor": {
+              "previewText": "游戏设置"
+            },
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 290,
+                "top": 233,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 4
+            }
+          },
+          {
+            "name": "HomeSettingsText",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 27,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "bold": true
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 290,
+                "top": 233,
                 "right": 0,
                 "bottom": 0
               },
@@ -619,8 +777,8 @@
                 ]
               },
               "offsets": {
-                "left": 278,
-                "top": 254,
+                "left": 304,
+                "top": 266,
                 "right": 128,
                 "bottom": 32
               },
@@ -652,8 +810,8 @@
                 ]
               },
               "offsets": {
-                "left": 278,
-                "top": 254,
+                "left": 304,
+                "top": 266,
                 "right": 128,
                 "bottom": 32
               },
@@ -1050,8 +1208,8 @@
                 ]
               },
               "offsets": {
-                "left": 290,
-                "top": 258,
+                "left": 316,
+                "top": 270,
                 "right": 107,
                 "bottom": 25
               },
@@ -1090,8 +1248,8 @@
                 ]
               },
               "offsets": {
-                "left": 290,
-                "top": 258,
+                "left": 316,
+                "top": 270,
                 "right": 0,
                 "bottom": 0
               },

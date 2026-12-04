@@ -1,12 +1,13 @@
 local GlobalCore = require("GlobalCore")
 local Locale = require("Source.Locale.Core")
+local EventKey = require("Enums.EventKey")
 local Pointer = require("Source.Scenes.SceneTitle.Pointer")
 local FlashUI = require("Source.Windows.FlashUI")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.Title")
 
 local pages = {
-    Home = { "Start", "Load", "Help", "Monsters" },
+    Home = { "Start", "Load", "Settings", "Help", "Monsters" },
     Guide = { "Next", "GuideBack" },
     GuideEnd = { "GuideEndBack" },
     Bestiary = { "BestiaryBack" },
@@ -15,6 +16,7 @@ local pages = {
 local titles = {
     Start = "Text30",
     Load = "Load",
+    Settings = "Settings",
     Help = "Text37",
     Monsters = "Text42",
     Next = "Text63",
@@ -24,6 +26,7 @@ local titles = {
 }
 ---@class Source.Scenes.SceneTitle.Controller
 local Controller = {}
+Controller.refreshEvents = { EventKey.LocaleChanged }
 
 function Controller:bind()
     self._pointer = Pointer.new(self.ui)
@@ -70,14 +73,15 @@ function Controller:bind()
     self:setPage("Home")
 end
 
-function Controller:refresh()
-    local caption = Locale.GetContent("TITLE_LOAD")
+-- Fall back to the complete project font when an edited caption needs a
+-- character outside the OFL brush-font subset.
+local function setCaption(controller, stem, localeKey)
+    local caption = Locale.GetContent(localeKey)
     ---@cast caption string
-    local lettering = self.ui.controls.HomeLoadInk_Brush
+    local lettering = controller:requireControl(stem .. "Ink_Brush")
+    ---@cast lettering Engine.PlainText
     local face = assert(assert(lettering:getConfig()).font)
     local useBrush = true
-    -- The brush face contains only the four menu glyphs. Edited translations
-    -- use the project's full text font when they need other characters.
     for _, code in utf8.codes(caption) do
         if not face:hasGlyph(code) then
             useBrush = false
@@ -85,9 +89,14 @@ function Controller:refresh()
         end
     end
     lettering:setVisible(useBrush)
-    self.ui.controls.HomeLoadText:setVisible(not useBrush)
-    self:setText("HomeLoadInk_Brush", caption)
-    self:setText("HomeLoadText", caption)
+    controller:requireControl(stem .. "Text"):setVisible(not useBrush)
+    controller:setText(stem .. "Ink_Brush", caption)
+    controller:setText(stem .. "Text", caption)
+end
+
+function Controller:refresh()
+    setCaption(self, "HomeLoad", "TITLE_LOAD")
+    setCaption(self, "HomeSettings", "TITLE_GAME_SETTINGS")
     FlashUI.RefreshText(self)
 end
 
@@ -137,6 +146,10 @@ end
 function Controller:choose(action)
     if action == "Load" then
         self.model:openLoad()
+        return
+    end
+    if action == "Settings" then
+        self.model:toggleConfig()
         return
     end
     if action:sub(-4) == "Back" then
