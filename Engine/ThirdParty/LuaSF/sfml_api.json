@@ -37,9 +37,11 @@
       "Utf.hpp"
     ],
     "Window": [
+      "CocoaInput.hpp",
       "Event.hpp",
       "Export.hpp",
       "GlResource.hpp",
+      "HarmonyKeyboard.hpp",
       "Vulkan.hpp"
     ]
   },
