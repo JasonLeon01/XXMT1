@@ -1,3 +1,5 @@
+local Item = require("Enums.GeneralData.Item")
+local TowerInventory = require("Source.Gameplay.TowerInventory")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local TowerNPC = require("Source.MapActors.TowerNPC")
@@ -92,13 +94,13 @@ end
 
 local function meetFairy(actor, scene, player)
     local instance = scene:getGameInstance()
-    if instance:getVariable("TowerMysticKey") == 0 then
+    if not player:hasItem(Item.TowerMysticKey) then
         actor:speakPages(scene, fairyKey, actor, function ()
-            instance:setVariable("TowerMysticKey", 1)
+            TowerInventory.SetCount(player, Item.TowerMysticKey, 1)
             Pickup.ShowFirstAcquisition(scene, "TowerMysticKey", "DEPTH_MYSTIC_KEY")
         end)
     elseif instance:getVariable("TowerFairyPassageOpen") == 0
-        and (player:getAttr("KING") > 0 or player:getAttr("BRAVE") > 0 or player:getAttr("INTTER") > 0) then
+        and TowerInventory.HasEmblem(player) then
         -- Frame 63 tests possession, so an unappraised 0.1 seal qualifies.
         actor:speakPages(scene, fairyPassage, actor, function ()
             instance:setVariable("TowerFairyPassageOpen", 1)
@@ -121,7 +123,8 @@ local function offerAmulet(actor, scene, player)
             offerAmulet(actor, scene, player)
             return
         end
-        player:getAbilitySystemComponent():setNumericAttributeBases({ GOLD = gold - 700, BETTER_DF = 1 })
+        player:setAttr("GOLD", gold - 700)
+        TowerInventory.SetCount(player, Item.TowerMagicAmulet, 1)
         GlobalCore.AudioManager.playSound(GameSystem.GetGetSE())
         removeFromFloor(actor, scene)
         Pickup.ShowFirstAcquisition(scene, "TowerMagicAmulet", "DEPTH_AMULET")
@@ -145,9 +148,9 @@ local function meet(actor, scene, player)
         meetFairy(actor, scene, player)
     elseif event == "DoorDonor" then
         actor:speakPages(scene, { { speaker = elder, text = "DEPTH_SHAPE_1528" } }, actor, function ()
-            instance:setVariable("towerDoorCharges", 10)
+            TowerInventory.SetCount(player, Item.TowerDoorSpell, 10)
             removeFromFloor(actor, scene)
-            Pickup.ShowFirstAcquisition(scene, "TowerDoorGift", "DEPTH_DOOR_GIFT")
+            Pickup.ShowFirstAcquisition(scene, Item.TowerDoorSpell, "DEPTH_DOOR_GIFT")
         end)
     elseif event == "DefenseAdvice" then
         if player:getAttr("INTTER") == 60 and player:getAttr("LEVEL") >= 20 then
@@ -165,7 +168,7 @@ local function meet(actor, scene, player)
                 Pickup.ShowFirstAcquisition(scene, "TowerBraveAmplifierIII", "DEPTH_BRAVE_III")
             end)
         else
-            local hint = instance:getVariable("towerSwordCharges") >= 0 and "DEPTH_SHAPE_1539" or "DEPTH_SHAPE_1538"
+            local hint = player:hasItem(Item.TowerSwordProof) and "DEPTH_SHAPE_1539" or "DEPTH_SHAPE_1538"
             actor:speakPages(scene, { { speaker = merchant, text = hint } }, actor)
         end
     elseif event == "MagicAmulet" then

@@ -20,8 +20,9 @@ function Window:close() end
 
 function Window:onReturn() end
 
----@param kind string
-function Window:open(kind) end
+---@param kind            string
+---@param movementEnabled boolean
+function Window:open(kind, movementEnabled) end
 
 function Window:refreshLocale() end
 

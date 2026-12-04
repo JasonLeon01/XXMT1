@@ -1,3 +1,4 @@
+local Item = require("Enums.GeneralData.Item")
 local DoorBase = require("Source.MapActors.DoorBase")
 local Player = require("Source.MapActors.Player")
 local MapPath = require("Global.Utils.MapPath")
@@ -27,9 +28,7 @@ function TowerCrystalDoor:onCollision(other)
     local instance = scene:getGameInstance()
     local floor = MapPath.BasenameWithoutExtension(assert(instance:getCurrentMapPath()))
     if floor == "Basement_22" then
-        local count = instance:getVariable("TowerGemPickaxes")
-        if count <= 0 then return end
-        instance:setVariable("TowerGemPickaxes", count - 1)
+        if not player:removeItem(Item.TowerGemPickaxe, 1) then return end
     else
         local cells = guardCells[floor]
         if cells == nil then return end

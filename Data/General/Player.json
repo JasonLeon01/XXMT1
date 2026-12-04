@@ -101,14 +101,6 @@
       "type": "float",
       "defaultValue": 0
     },
-    "BETTER_DF": {
-      "type": "int",
-      "defaultValue": 0
-    },
-    "LIFE": {
-      "type": "int",
-      "defaultValue": 0
-    },
     "LOST_AT": {
       "type": "int",
       "defaultValue": 0
@@ -145,8 +137,6 @@
       "BRAVE": 0,
       "KING": 0,
       "INTTER": 0,
-      "BETTER_DF": 0,
-      "LIFE": 0,
       "LOST_AT": 0,
       "LOST_DF": 0,
       "LOST_MISS": 0

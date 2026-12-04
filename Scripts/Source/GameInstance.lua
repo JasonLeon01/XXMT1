@@ -1,3 +1,4 @@
+local TowerInventory = require("Source.Gameplay.TowerInventory")
 local Engine = require("Engine")
 local EventKey = require("Enums.EventKey")
 local GameVariables = require("Source.Configs.GameVariables")
@@ -50,7 +51,7 @@ function GameInstance:asDict(includeScreenshot)
         playerKeys = self._playerKeys,
         players = self._players,
         currentRegion = self._currentRegion,
-        variables = self._variables,
+        variables = TowerInventory.SavedVariables(self._variables),
         currentMaps = self._cachedMaps,
         addedActors = self._cachedAddedActors,
         actorPositions = self._cachedActorPositions,
@@ -83,6 +84,7 @@ function GameInstance:restoreFromData(data)
         variables[name] = value
     end
     self._variables = variables
+    TowerInventory.RefreshConditions(self)
     self._cachedMaps = state.currentMaps
     self._cachedAddedActors = state.addedActors
     self._cachedActorPositions = state.actorPositions
@@ -166,6 +168,7 @@ function GameInstance:getScreenshot()
 end
 
 function GameInstance:getVariables()
+    TowerInventory.RefreshConditions(self)
     return self._variables
 end
 

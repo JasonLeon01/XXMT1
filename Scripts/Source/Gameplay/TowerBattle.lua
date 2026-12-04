@@ -1,3 +1,4 @@
+local Item = require("Enums.GeneralData.Item")
 -- DefineSprite_1408 uses random(n) in [0,n), inclusive comparisons, and separate
 -- strike and recovery frames. Keep the handbook calculation independent of live rolls.
 local TowerStatus = require("Source.Gameplay.TowerStatus")
@@ -38,7 +39,7 @@ function TowerBattle.Stats(enemy, player, handbook)
         -- The Flash handbook compares Hard to hero DEF, while combat compares it to ATK.
         handbookDefense = math.max(defense, p.DEF)
         defense = math.max(defense, p.ATK)
-    elseif specials[Special.CharmWeakness] ~= nil and p.BETTER_DF == 1 then
+    elseif specials[Special.CharmWeakness] ~= nil and player:hasItem(Item.TowerMagicAmulet) then
         defense = math.max(0, defense - round(p.DEF / 3))
     end
     return {
@@ -252,10 +253,10 @@ function TowerBattle.AfterStrike(s)
     end
     local revived = false
     if s.hp <= 0 then
-        if s.player:getAttr("LIFE") <= 0 then
+        if not s.player:hasItem(Item.TowerCross) then
             return "dead"
         end
-        s.player:addAttr("LIFE", -1)
+        s.player:removeItem(Item.TowerCross, 1)
         s.hp = 2000
         revived = true
     end

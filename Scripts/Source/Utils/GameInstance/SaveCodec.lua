@@ -1,3 +1,4 @@
+local TowerInventory = require("Source.Gameplay.TowerInventory")
 local cjson = require("cjson")
 local Data = require("Global.Data")
 local Records = require("Source.Utils.GameInstance.Records")
@@ -6,7 +7,7 @@ local MapPath = require("Global.Utils.MapPath")
 local MapConstants = require("Source.Configs.MapConstants")
 
 local SaveCodec = {}
-local SAVE_VERSION = 1
+local SAVE_VERSION = 2
 
 local function vectorArray(position)
     return { position.x, position.y }
@@ -399,6 +400,7 @@ end
 
 function SaveCodec.Decode(data)
     assert(Class.isInstance(data, "table"), "Save data must be an object")
+    if data.version == 1 then data = TowerInventory.UpgradeSave(data) end
     assert(
         Class.isInstance(data.version, "number") and data.version == SAVE_VERSION,
         "Unsupported save version: expected " .. tostring(SAVE_VERSION) .. ", got " .. tostring(data.version)

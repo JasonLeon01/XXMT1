@@ -3,104 +3,116 @@ local _METADATA = {
         attrs = {},
         OpenMonsterBook = {
             type = "function",
-            parameters = {
-            },
+            parameters = {},
             ["return"] = {},
             ExecSplit = {
                 "default",
-                default = "nil",
-            },
+                default = "nil"
+            }
+        },
+        OpenDoorSpell = {
+            type = "function",
+            parameters = {},
+            ["return"] = {},
+            ExecSplit = {
+                "default",
+                default = "nil"
+            }
+        },
+        OpenSwordProof = {
+            type = "function",
+            parameters = {},
+            ["return"] = {},
+            ExecSplit = {
+                "default",
+                default = "nil"
+            }
         },
         OpenFloorTeleporter = {
             type = "function",
-            parameters = {
-            },
+            parameters = {},
             ["return"] = {},
             ExecSplit = {
                 "default",
-                default = "nil",
-            },
+                default = "nil"
+            }
         },
         GetCurrentRegion = {
             type = "function",
-            parameters = {
-            },
+            parameters = {},
             ["return"] = {
                 "region",
-                region = "string",
+                region = "string"
             },
-            Pure = true,
+            Pure = true
         },
         SetCurrentRegion = {
             type = "function",
             parameters = {
                 "region",
-                region = "string",
+                region = "string"
             },
             ["return"] = {},
             ExecSplit = {
                 "default",
-                default = "nil",
-            },
+                default = "nil"
+            }
         },
         CenterSymmetricTeleport = {
             type = "function",
-            parameters = {
-            },
+            parameters = {},
             ["return"] = {
                 "return",
-                ["return"] = "int",
+                ["return"] = "int"
             },
             ExecSplit = {
                 "Success",
                 "Failed",
                 Success = {
-                    0,
+                    0
                 },
                 Failed = {
-                    1,
-                },
-            },
+                    1
+                }
+            }
         },
         GoUpstairsSamePos = {
             type = "function",
-            parameters = {
-            },
+            parameters = {},
             ["return"] = {
                 "return",
-                ["return"] = "int",
+                ["return"] = "int"
             },
             ExecSplit = {
                 "Success",
                 "Failed",
                 Success = {
-                    0,
+                    0
                 },
                 Failed = {
-                    1,
-                },
-            },
+                    1
+                }
+            }
         },
         GoDownstairsSamePos = {
             type = "function",
-            parameters = {
-            },
+            parameters = {},
             ["return"] = {
                 "return",
-                ["return"] = "int",
+                ["return"] = "int"
             },
             ExecSplit = {
                 "Success",
                 "Failed",
                 Success = {
-                    0,
+                    0
                 },
                 Failed = {
-                    1,
-                },
-            },
-        },
-    },
+                    1
+                }
+            }
+        }
+    }
 }
 
 return _METADATA

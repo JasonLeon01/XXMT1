@@ -447,12 +447,24 @@ function Windows:openTowerCommands(restart)
     return true
 end
 
+---@param windows Source.Scenes.SceneMap.Windows
+---@param player  Source.MapActors.Player.Player
+---@return boolean
+local function movementAfterItemOverlay(windows, player)
+    if windows._itemMovement ~= nil then
+        return windows._itemMovement.enabled
+    end
+    return windows:isMenuBlocking() or player:getMoveEnabled()
+end
+
+
 function Windows:openTowerTool(kind)
-    if not self:canOpenMenu() then
+    local fromItem = self:canOpenItemOverlay()
+    if not self:canOpenMenu() and not fromItem then
         return false
     end
-    AudioManager.playSound(GameSystem.GetDecisionSE())
-    self._towerTool:get():open(kind)
+    if not fromItem then AudioManager.playSound(GameSystem.GetDecisionSE()) end
+    self._towerTool:get():open(kind, movementAfterItemOverlay(self, self._scene:getPlayer()))
     self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
     return true
 end
@@ -611,15 +623,6 @@ function Windows:afterRender()
     end
 end
 
----@param windows Source.Scenes.SceneMap.Windows
----@param player  Source.MapActors.Player.Player
----@return boolean
-local function movementAfterItemOverlay(windows, player)
-    if windows._itemMovement ~= nil then
-        return windows._itemMovement.enabled
-    end
-    return windows:isMenuBlocking() or player:getMoveEnabled()
-end
 
 function Windows:showEnemyBook()
     if (not self:canOpenMenu() and not self:canOpenItemOverlay()) or not self._scene:getPlayer():hasItem(Item.EnemyBook) then

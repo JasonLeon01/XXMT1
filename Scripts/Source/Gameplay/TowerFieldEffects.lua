@@ -1,3 +1,4 @@
+local Item = require("Enums.GeneralData.Item")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local Data = require("Global.Data")
@@ -18,8 +19,8 @@ end
 
 local function takeDamage(player, scene, amount)
     player:setAttr("HP", math.max(0, player:getAttr("HP", true) - amount))
-    if player:getAttr("HP") == 0 and player:getAttr("LIFE") > 0 then
-        player:addAttr("LIFE", -1)
+    if player:getAttr("HP") == 0 and player:hasItem(Item.TowerCross) then
+        player:removeItem(Item.TowerCross, 1)
         player:setAttr("HP", 2000)
         if scene ~= nil then playEffect(scene, player, 2) end
     end
@@ -38,7 +39,7 @@ function TowerFieldEffects.OnArrive(player, position)
     -- Frame 184/checkpos applies poison (and its potential revival) first.
     if poisoned then takeDamage(player, scene, 5) end
     if hot and scene ~= nil then
-        if scene:getGameInstance():getVariable("TowerIceCharm") == 1 then
+        if player:hasItem(Item.TowerIceCharm) then
             playEffect(scene, player, 16)
             TowerCells.ClearHotLava(scene, position)
         else

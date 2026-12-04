@@ -120,12 +120,11 @@ end
 
 function Controller:refreshRows()
     FlashUI.RefreshText(self)
-    local instance = self._scene:getGameInstance()
     local optional = {
         Fly = self._player:hasItem(Item.Teleport),
         Book = self._player:hasItem(Item.EnemyBook),
-        Door = (instance:getVariable("towerDoorCharges") or -1) >= 0,
-        Sword = (instance:getVariable("towerSwordCharges") or -1) >= 0
+        Door = self._player:hasItem(Item.TowerDoorSpell),
+        Sword = self._player:hasItem(Item.TowerSwordProof)
     }
     self._available = {}
     for _, name in ipairs(commands) do

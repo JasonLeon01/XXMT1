@@ -134,7 +134,7 @@ def import_data(scripts):
     player = json.loads(player_path.read_text())
     initial = {"MISS": 2, "CRIT": 5, "HITS": 1, "STATUS": 0, "ATTACK_STYLE": 2,
                "NEAR_AT": 0, "NEAR_DF": 30, "BRAVE": 0, "KING": 0, "INTTER": 0,
-               "BETTER_DF": 0, "LIFE": 0, "LOST_AT": 0, "LOST_DF": 0, "LOST_MISS": 0}
+               "LOST_AT": 0, "LOST_DF": 0, "LOST_MISS": 0}
     for key, value in initial.items():
         player["params"][key] = {"type": "float" if key in {"BRAVE", "KING", "INTTER"} else "int", "defaultValue": value}
     player["members"]["Bravor"].update(initial, HP=1000, ATK=10, DEF=10, LEVEL=1, GOLD=0, EXP=0)

@@ -15,7 +15,8 @@ local Controller = {}
 function Controller:init(scene) end
 
 ---@param kind string
-function Controller:open(kind) end
+---@param movementEnabled boolean
+function Controller:open(kind, movementEnabled) end
 
 function Controller:bind() end
 

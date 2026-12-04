@@ -1,3 +1,4 @@
+local TowerInventory = require("Source.Gameplay.TowerInventory")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local TowerNPC = require("Source.MapActors.TowerNPC")
@@ -100,15 +101,18 @@ local mirrorEncounter = {
 
 local function identify(actor, scene, player)
     for _, seal in ipairs(appraisals) do
-        if player:getAttr(seal.attr) == 0.1 then
+        if player:hasItem(TowerInventory.SealID(seal.attr)) then
             actor:speakPages(scene, seal.pages, actor, function ()
                 ---@type table<string, number>
                 local bases = { [seal.attr] = seal.rank }
                 for attr, increment in pairs(seal.bonus) do
                     bases[attr] = player:getAttr(attr, true) + increment
                 end
+                player:removeItem(TowerInventory.SealID(seal.attr), 1)
+                local proof = TowerInventory.ProofID(seal.attr)
+                TowerInventory.SetCount(player, proof, 1)
                 player:getAbilitySystemComponent():setNumericAttributeBases(bases)
-                Pickup.ShowFirstAcquisition(scene, seal.gift, seal.gift)
+                Pickup.ShowFirstAcquisition(scene, proof, seal.gift)
             end)
             return
         end

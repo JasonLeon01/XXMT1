@@ -16,6 +16,7 @@
 ---@field private _tutorials                        Source.SceneComponents.Tutorial
 ---@field private _playerHUD                        Source.Windows.PlayerAttrHUD
 ---@field private _regionTitleUI                    Source.Scenes.SceneMap.RegionTitle.Controller
+---@field private _inventoryConditionToken integer?
 ---@field private _localeChangedToken               integer | nil
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 ---@field private _mapInputBlockFrames              integer

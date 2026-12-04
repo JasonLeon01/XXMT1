@@ -28,6 +28,14 @@ function Mota.OpenMonsterBook()
     loadContext().RequireSceneMap():showEnemyBook()
 end
 
+function Mota.OpenDoorSpell()
+    loadContext().RequireSceneMap():openTowerItem("Door")
+end
+
+function Mota.OpenSwordProof()
+    loadContext().RequireSceneMap():openTowerItem("Sword")
+end
+
 function Mota.OpenFloorTeleporter()
     loadContext().RequireSceneMap():showFloorTeleporter()
 end

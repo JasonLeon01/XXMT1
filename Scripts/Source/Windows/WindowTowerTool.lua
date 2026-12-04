@@ -26,9 +26,9 @@ function Controller:bind()
     end
 end
 
-function Controller:open(kind)
+function Controller:open(kind, movementEnabled)
     self._player = self._scene:getPlayer()
-    self._movementEnabled = self._player:getMoveEnabled()
+    self._movementEnabled = movementEnabled
     self._player:setMoveEnabled(false)
     self._kind = kind
     self._index = 1

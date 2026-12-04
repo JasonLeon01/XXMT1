@@ -1,3 +1,4 @@
+local Item = require("Enums.GeneralData.Item")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
@@ -141,6 +142,7 @@ local function interact(actor, other)
     ---@cast scene Source.Scenes.SceneMap.SceneMap
     local instance = scene:getGameInstance()
     local event = actor.encounter
+    if event == "RescueThief" and not player:hasItem(Item.TowerPickaxe) then return end
     if event == "Entrance" then
         message(actor, scene, "TOWER_TEXT_1475", "TOWER_TEXT_1489", nil, player)
         instance:setVariable("TowerIntroSeen", 1)
@@ -179,7 +181,7 @@ local function interact(actor, other)
             if shop ~= nil then
                 removeActor(shop, scene)
             end
-            instance:setVariable("Pickaxe", 0)
+            player:removeItem(Item.TowerPickaxe, 1)
             instance:setVariable("TowerThiefMet", 1)
             removeActor(actor, scene)
         end)

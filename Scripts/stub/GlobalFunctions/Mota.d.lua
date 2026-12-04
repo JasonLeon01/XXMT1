@@ -3,6 +3,12 @@
 ---@brief Open the current-map monster handbook.
 function Mota.OpenMonsterBook() end
 
+---@brief Open the original direction-aware door spell.
+function Mota.OpenDoorSpell() end
+
+---@brief Open the original direction-aware sword proof.
+function Mota.OpenSwordProof() end
+
 ---@brief Open the visited-floor teleporter preview window.
 function Mota.OpenFloorTeleporter() end
 

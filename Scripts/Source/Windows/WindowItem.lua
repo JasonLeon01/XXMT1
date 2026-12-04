@@ -1,3 +1,5 @@
+local Item = require("Enums.GeneralData.Item")
+local TowerTools = require("Source.Gameplay.TowerTools")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local WindowTransitionProfile = require("Enums.WindowTransitionProfile")
@@ -176,8 +178,18 @@ function Controller:useSelectedItem()
     if not usable then
         return
     end
-    AudioManager.playSound(GameSystem.GetDecisionSE())
     local itemID = assert(self._itemList[self.host.index + 1])[1]
+    if itemID == Item.TowerDoorSpell or itemID == Item.TowerSwordProof then
+        local map = assert(self:getPlayer():getMap())
+        ---@cast map GameMap
+        local scene = map:getScene()
+        ---@cast scene Source.Scenes.SceneMap.SceneMap
+        if TowerTools.Target(scene, itemID == Item.TowerDoorSpell and "Door" or "Sword") == nil then
+            AudioManager.playSound(GameSystem.GetBuzzerSE())
+            return
+        end
+    end
+    AudioManager.playSound(GameSystem.GetDecisionSE())
     local result = self:getPlayer():activateItem(itemID)
     assert(result.ok, "Item Ability failed: " .. tostring(result.code))
     self:close(self:bindCallback(Controller.onItemUsed))

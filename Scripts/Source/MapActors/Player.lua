@@ -1,6 +1,7 @@
 -- @general-data-blueprint {"type":"Player","parent":"Source.MapActors.Player","memberField":"ID"}
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
+local TowerInventory = require("Source.Gameplay.TowerInventory")
 local PlayerChangeKind = require("Enums.PlayerChangeKind")
 local GlobalData = require("Global.Data")
 local Data = require("Source.Data")
@@ -325,7 +326,7 @@ function Player:_syncItemAbility(itemID)
     local abilitySystem = self:getAbilitySystemComponent()
     local sourceKey = "Item." .. itemID
     abilitySystem:removeAbilitiesBySource(sourceKey)
-    if self:getItemCount(itemID) > 0 then
+    if self:hasItem(itemID) then
         abilitySystem:giveAbility(GeneralDataGraphAbility.new(GeneralDataKey.Item, itemID, "onUse"), sourceKey)
     end
 end
@@ -345,7 +346,7 @@ function Player:removeItem(itemID, count)
         return false
     end
     self._items[itemID] = self._items[itemID] - itemCount
-    if self._items[itemID] == 0 then
+    if self._items[itemID] == 0 and not TowerInventory.RetainsEmpty(itemID) then
         self._items[itemID] = nil
     end
     self:_syncItemAbility(itemID)
@@ -366,7 +367,8 @@ function Player:getItemCount(itemID)
 end
 
 function Player:hasItem(itemID)
-    return self._items[itemID] ~= nil and self._items[itemID] > 0
+    local count = self._items[itemID]
+    return count ~= nil and (count > 0 or TowerInventory.RetainsEmpty(itemID))
 end
 
 function Player:addEquip(equipID, count)

@@ -73,7 +73,7 @@ ItemAttributeSet = class(ItemAttributeSet, AttributeSet)
 
 local PlayerAttributeSet = {}
 PlayerAttributeSet.ATTRIBUTE_NAMES = {
-    "name", "desc", "CLASS", "MAXHP", "HP", "ATK", "DEF", "EXP", "GOLD", "LEVEL", "ANIMATION_KEY", "MISS", "CRIT", "HITS", "STATUS", "ATTACK_STYLE", "NEAR_AT", "NEAR_DF", "BRAVE", "KING", "INTTER", "BETTER_DF", "LIFE", "LOST_AT", "LOST_DF", "LOST_MISS"
+    "name", "desc", "CLASS", "MAXHP", "HP", "ATK", "DEF", "EXP", "GOLD", "LEVEL", "ANIMATION_KEY", "MISS", "CRIT", "HITS", "STATUS", "ATTACK_STYLE", "NEAR_AT", "NEAR_DF", "BRAVE", "KING", "INTTER", "LOST_AT", "LOST_DF", "LOST_MISS"
 }
 PlayerAttributeSet.SCHEMA = {
     name = { type = "string", default = "" },
@@ -97,8 +97,6 @@ PlayerAttributeSet.SCHEMA = {
     BRAVE = { type = "float", default = 0 },
     KING = { type = "float", default = 0 },
     INTTER = { type = "float", default = 0 },
-    BETTER_DF = { type = "int", default = 0 },
-    LIFE = { type = "int", default = 0 },
     LOST_AT = { type = "int", default = 0 },
     LOST_DF = { type = "int", default = 0 },
     LOST_MISS = { type = "int", default = 0 }

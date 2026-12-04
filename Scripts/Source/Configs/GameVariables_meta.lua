@@ -12,17 +12,13 @@ local _METADATA = {
             "TowerChamberTrialMet",
             "TowerDemonConfronted",
             "TowerFairyPassageOpen",
-            "TowerGemPickaxes",
             "TowerGoldShopPrice",
-            "TowerIceCharm",
             "TowerIntroSeen",
             "TowerMysticKey",
             "TowerPrincessMet",
             "TowerPrincessRewarded",
             "TowerTenPassageOpen",
             "TowerThiefMet",
-            "towerDoorCharges",
-            "towerSwordCharges",
             "towerToolSequence",
         },
         ["Pickaxe"] = {
@@ -52,13 +48,7 @@ local _METADATA = {
         ["TowerFairyPassageOpen"] = {
             type = "int",
         },
-        ["TowerGemPickaxes"] = {
-            type = "int",
-        },
         ["TowerGoldShopPrice"] = {
-            type = "int",
-        },
-        ["TowerIceCharm"] = {
             type = "int",
         },
         ["TowerIntroSeen"] = {
@@ -77,12 +67,6 @@ local _METADATA = {
             type = "int",
         },
         ["TowerThiefMet"] = {
-            type = "int",
-        },
-        ["towerDoorCharges"] = {
-            type = "int",
-        },
-        ["towerSwordCharges"] = {
             type = "int",
         },
         ["towerToolSequence"] = {

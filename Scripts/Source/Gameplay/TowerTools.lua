@@ -1,3 +1,4 @@
+local TowerInventory = require("Source.Gameplay.TowerInventory")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local Data = require("Global.Data")
@@ -7,7 +8,6 @@ local TowerDoorWall = require("Source.MapActors.TowerDoorWall")
 local Enemy = require("Source.MapActors.Enemy")
 
 local TowerTools = {}
-local chargeKeys = { Door = "towerDoorCharges", Sword = "towerSwordCharges" }
 local offsets = {
     [Engine.Direction.UP] = { 0, -1 },
     [Engine.Direction.DOWN] = { 0, 1 },
@@ -20,7 +20,9 @@ local function floorKey(scene)
 end
 
 function TowerTools.Count(scene, kind)
-    return scene:getGameInstance():getVariable(chargeKeys[kind]) or -1
+    local player = scene:getPlayer()
+    local id = TowerInventory.ToolID(kind)
+    return player:hasItem(id) and player:getItemCount(id) or -1
 end
 
 ---@param map    GameMap
@@ -106,7 +108,7 @@ function TowerTools.Use(scene, kind)
     map:spawnActor(actor, "default")
     scene:recordAddedActor(actor)
     instance:setVariable("towerToolSequence", sequence)
-    if count > 0 then instance:setVariable(chargeKeys[kind], count - 1) end
+    if count > 0 then scene:getPlayer():removeItem(TowerInventory.ToolID(kind), 1) end
     GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/Flash/1615.mp3")
     return true
 end

@@ -1,3 +1,5 @@
+local Item = require("Enums.GeneralData.Item")
+local TowerInventory = require("Source.Gameplay.TowerInventory")
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local Pickup = require("Source.Utils.Pickup")
 local TowerStatus = require("Source.Gameplay.TowerStatus")
@@ -49,16 +51,15 @@ local function apply(player, tile, scene)
             player:addItem(keyId, 1)
         end
     elseif tile == 77 then
-        scene:getGameInstance():setVariable("Pickaxe", 1)
+        TowerInventory.SetCount(player, Item.TowerPickaxe, 1)
     elseif tile == 78 then
-        local instance = scene:getGameInstance()
-        instance:setVariable("TowerGemPickaxes", instance:getVariable("TowerGemPickaxes") + 1)
+        player:addItem(Item.TowerGemPickaxe, 1)
     elseif tile == 79 then
-        scene:getGameInstance():setVariable("TowerIceCharm", 1)
+        TowerInventory.SetCount(player, Item.TowerIceCharm, 1)
     elseif tile == 80 then
-        scene:getGameInstance():setVariable("towerSwordCharges", 5)
+        TowerInventory.SetCount(player, Item.TowerSwordProof, 5)
     elseif tile == 81 then
-        player:addAttr("LIFE", 1)
+        player:addItem(Item.TowerCross, 1)
     elseif tile == 82 or tile == 88 then
         player:addAttr("MISS", tile == 82 and 3 or 1)
     elseif tile == 83 then
@@ -67,6 +68,7 @@ local function apply(player, tile, scene)
         player:addAttr("ATK", 5)
         player:addAttr("DEF", 5)
     elseif tile >= 84 and tile <= 86 then
+        TowerInventory.SetCount(player, assert(TowerInventory.PickupID(tile)), 1)
         TowerCells.ChooseBadge(scene, player, tile)
     elseif tile == 87 then
         player:addAttr("HP", player:getAttr("HP"))
@@ -78,9 +80,9 @@ end
 function TowerPickup:onCollision(other)
     Pickup.HandleCollision(self, other, super(TowerPickup, self).onCollision, function (player, _instance, scene)
         apply(player, self.tileCode, scene)
-        -- Consumables are applied on contact and share a record across every
-        -- occurrence of their SWF tile, without inserting a backpack item.
-        local itemID = keyIds[self.tileCode] or "TowerPickup." .. self.tileCode
+        -- Inventory objects use their catalogue ID; instant bonuses share
+        -- their first-acquisition record across matching map tiles.
+        local itemID = TowerInventory.PickupID(self.tileCode) or "TowerPickup." .. self.tileCode
         Pickup.ShowFirstAcquisition(scene, itemID, "TOWER_PICKUP_" .. self.tileCode)
     end)
 end

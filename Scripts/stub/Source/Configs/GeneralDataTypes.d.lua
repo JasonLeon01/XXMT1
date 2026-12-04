@@ -82,8 +82,6 @@ local ItemAttributeSet = {}
 ---@field BRAVE           number
 ---@field KING            number
 ---@field INTTER          number
----@field BETTER_DF       integer
----@field LIFE            integer
 ---@field LOST_AT         integer
 ---@field LOST_DF         integer
 ---@field LOST_MISS       integer

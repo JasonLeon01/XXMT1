@@ -1,3 +1,4 @@
+local Item = require("Enums.GeneralData.Item")
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
 
 ---@class Source.MapActors.TowerServiceShop
@@ -28,12 +29,9 @@ local rules = {
             leave = "DEPTH_SKIP",
             available = function (player) return player:getAttr("GOLD", true) >= 150 end,
             perform = function (player)
-                local map = assert(player:getMap())
-                ---@cast map GameMap
-                local scene = map:getScene()
-                ---@cast scene Source.Scenes.SceneMap.SceneMap
-                local instance = scene:getGameInstance()
-                instance:setVariable("towerDoorCharges", instance:getVariable("towerDoorCharges") + 1)
+                -- The original charges start at -1. The first recharge before
+                -- the donor unlocks the tool with zero uses.
+                player:addItem(Item.TowerDoorSpell, player:hasItem(Item.TowerDoorSpell) and 1 or 0)
                 player:addAttr("GOLD", -150)
             end
         }

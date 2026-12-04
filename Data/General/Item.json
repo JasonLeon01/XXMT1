@@ -28,7 +28,7 @@
     },
     "cost": {
       "type": "bool",
-      "comment": "Whether the inventory displays this item\u0027s stack count.",
+      "comment": "Whether the inventory displays this item's stack count.",
       "defaultValue": true
     }
   },
@@ -91,11 +91,11 @@
       }
     },
     "EnemyBook": {
-      "name": "{ENEMY_BOOK}",
-      "desc": "{ENEMY_BOOK_DESC}",
+      "name": "{INV_ENEMY_BOOK}",
+      "desc": "{INV_ENEMY_BOOK_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-2-6.png",
+      "icon": "/Game/Assets/Icons/classic-items-3-1.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -119,11 +119,11 @@
       }
     },
     "Teleport": {
-      "name": "{FLY_FLOOR}",
-      "desc": "{FLY_FLOOR_DESC}",
+      "name": "{INV_TELEPORT}",
+      "desc": "{INV_TELEPORT_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-5-6.png",
+      "icon": "/Game/Assets/Icons/classic-items-0-2.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1123,6 +1123,290 @@
           "onUse": 0
         }
       }
+    },
+    "TowerDoorSpell": {
+      "usable": true,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-3-0.png",
+      "cost": true,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [
+              {
+                "nodeFunction": "GlobalFunctions.Mota.OpenDoorSpell",
+                "params": [],
+                "pos": [
+                  0,
+                  0.0
+                ]
+              }
+            ],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": 0
+        }
+      },
+      "name": "{INV_DOOR_SPELL}",
+      "desc": "{INV_DOOR_SPELL_DESC}"
+    },
+    "TowerSwordProof": {
+      "usable": true,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-2-1.png",
+      "cost": true,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [
+              {
+                "nodeFunction": "GlobalFunctions.Mota.OpenSwordProof",
+                "params": [],
+                "pos": [
+                  0,
+                  0.0
+                ]
+              }
+            ],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": 0
+        }
+      },
+      "name": "{INV_SWORD_PROOF}",
+      "desc": "{INV_SWORD_PROOF_DESC}"
+    },
+    "TowerPickaxe": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-0-0.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_PICKAXE}",
+      "desc": "{INV_PICKAXE_DESC}"
+    },
+    "TowerGemPickaxe": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-1-0.png",
+      "cost": true,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_GEM_PICKAXE}",
+      "desc": "{INV_GEM_PICKAXE_DESC}"
+    },
+    "TowerIceCharm": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-2-0.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_ICE_CHARM}",
+      "desc": "{INV_ICE_CHARM_DESC}"
+    },
+    "TowerMagicAmulet": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-4-7.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_MAGIC_AMULET}",
+      "desc": "{INV_MAGIC_AMULET_DESC}"
+    },
+    "TowerMysticKey": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-keys-0-3.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_MYSTIC_KEY}",
+      "desc": "{INV_MYSTIC_KEY_DESC}"
+    },
+    "TowerCross": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-5-2.png",
+      "cost": true,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_CROSS}",
+      "desc": "{INV_CROSS_DESC}"
+    },
+    "TowerSageSeal": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-1-7.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_SAGE_SEAL}",
+      "desc": "{INV_SAGE_SEAL_DESC}"
+    },
+    "TowerCrownSeal": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-4-7.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_CROWN_SEAL}",
+      "desc": "{INV_CROWN_SEAL_DESC}"
+    },
+    "TowerBraveSeal": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-0-7.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_BRAVE_SEAL}",
+      "desc": "{INV_BRAVE_SEAL_DESC}"
+    },
+    "TowerSageProof": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-1-7.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_SAGE_PROOF}",
+      "desc": "{INV_SAGE_PROOF_DESC}"
+    },
+    "TowerCrownProof": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-4-7.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_CROWN_PROOF}",
+      "desc": "{INV_CROWN_PROOF_DESC}"
+    },
+    "TowerBraveProof": {
+      "usable": false,
+      "price": 0,
+      "icon": "/Game/Assets/Icons/classic-items-0-7.png",
+      "cost": false,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "name": "{INV_BRAVE_PROOF}",
+      "desc": "{INV_BRAVE_PROOF_DESC}"
     }
   },
   "events": [

@@ -1,3 +1,5 @@
+local TowerInventory = require("Source.Gameplay.TowerInventory")
+local Item = require("Enums.GeneralData.Item")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local GlobalFunctions = require("GlobalFunctions")
@@ -61,6 +63,7 @@ function Scene:onCreate()
     local uiManager = assert(self:getUIManager(), "Scene map UI manager is unavailable")
     uiManager:setFocusNavigationEnabled(true)
     self.player = self.inst:getPlayer()
+    TowerInventory.RefreshConditions(self.inst)
     self._environment = Environment.new()
     self._maps = MapSession.new(self, self._environment, self._preparedEntry)
     self._preparedEntry = nil
@@ -91,6 +94,12 @@ function Scene:onCreate()
     self._regionTitleUI = RegionTitleController.new(Display.getGameSize())
     self._regionTitleUI:prepare()
     self._playerHUD:mount(uiManager)
+    self._inventoryConditionToken = Engine.subscribe(EventKey.PlayerChanged, function (payload)
+        local scene = sceneRef[1]
+        if scene and payload.owner == scene.player and (payload.name == Item.TowerPickaxe or payload.name == Item.TowerMysticKey) then
+            TowerInventory.RefreshConditions(scene.inst)
+        end
+    end)
     self._localeChangedToken = Engine.subscribe(EventKey.LocaleChanged, function ()
         local scene = sceneRef[1]
         if scene ~= nil then
@@ -137,6 +146,7 @@ function Scene:onDestroy()
     self:_cancelInteractions()
     self._gameplayRequestsActive = false
     LiveDebug.UnbindScene(self)
+    if self._inventoryConditionToken ~= nil then Engine.unsubscribe(self._inventoryConditionToken) end
     if self._localeChangedToken ~= nil then
         Engine.unsubscribe(self._localeChangedToken)
         self._localeChangedToken = nil
