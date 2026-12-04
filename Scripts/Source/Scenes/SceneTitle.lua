@@ -1,3 +1,4 @@
+local Input = require("Engine").Input
 local GlobalCore = require("GlobalCore")
 local GlobalFunctions = require("GlobalFunctions")
 local Logging = require("Global.Utils.Logging")
@@ -104,6 +105,8 @@ function Scene:_openHomeWindow(handle)
     if self._inputSuspended then
         return
     end
+    -- A key or tap opening the window must not activate its first control.
+    Input.isActionTriggered(Input.getConfirmKeys(), true)
     AudioManager.playSound(SourceSystem.GetDecisionSE())
     self._inputSuspended = true
     self._ui:setHomeActive(false)
