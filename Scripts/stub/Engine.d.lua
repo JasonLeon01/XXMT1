@@ -239,6 +239,7 @@
 ---@field getMainConfigPath fun(appNameOverride?: string|nil): string
 ---@field getAnimationSourceRoot fun(): string
 ---@field getAnimationCacheRoot fun(appNameOverride?: string|nil): string
+---@field getAnimationCacheFingerprint fun(sourcePath: string, frameAssets: string[]): string
 ---@field assetExists fun(assetPath: string): boolean
 ---@field assetModificationTime fun(assetPath: string): number
 ---@field filterDataClassParams fun(params: table<string, any>, type: any): table<string, any>
@@ -503,6 +504,13 @@ function Engine.getAnimationSourceRoot() end
 ---@param appNameOverride? string|nil
 ---@return string
 function Engine.getAnimationCacheRoot(appNameOverride) end
+
+--- Hash an animation definition and the contents of its referenced frame
+--- images.
+---@param sourcePath string
+---@param frameAssets string[]
+---@return string
+function Engine.getAnimationCacheFingerprint(sourcePath, frameAssets) end
 
 ---@param assetPath string
 ---@return boolean
