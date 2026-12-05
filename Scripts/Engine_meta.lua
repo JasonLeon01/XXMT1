@@ -2455,6 +2455,18 @@ local _METADATA = {
                 ["return"] = "bool",
             },
         },
+        getMouseButtonPressedPosition = {
+            type = "function",
+            parameters = { "self", "button", self = { "Engine", "Service" }, button = {
+                enum = "Enums.sf.Mouse.Button",
+            } },
+            default = { [1] = "self" },
+            ["return"] = {
+                "return",
+                ["return"] = "sf.Vector2i",
+            },
+            Pure = true,
+        },
         getMouseButtonReleased = {
             type = "function",
             parameters = { "self", "button", "handled", self = { "Engine", "Service" }, button = {
@@ -7740,6 +7752,17 @@ local _METADATA = {
                 "return",
                 ["return"] = "bool",
             },
+        },
+        getMouseButtonPressedPosition = {
+            type = "function",
+            parameters = { "button", button = {
+                enum = "Enums.sf.Mouse.Button",
+            } },
+            ["return"] = {
+                "return",
+                ["return"] = "sf.Vector2i",
+            },
+            Pure = true,
         },
         getMouseButtonReleased = {
             type = "function",

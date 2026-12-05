@@ -2421,6 +2421,10 @@ function Service:isMouseButtonReleased() end
 ---@param handled boolean
 ---@return boolean
 function Service:getMouseButtonPressed(button, handled) end
+--- Window-view position of the button's unhandled press this frame.
+---@param button sf.Mouse.Button
+---@return sf.Vector2i|nil
+function Service:getMouseButtonPressedPosition(button) end
 ---@param button sf.Mouse.Button
 ---@param handled boolean
 ---@return boolean
@@ -5467,6 +5471,10 @@ function Engine.Input.isMouseButtonReleased() end
 ---@param handled boolean
 ---@return boolean
 function Engine.Input.getMouseButtonPressed(button, handled) end
+--- Window-view position of the button's unhandled press this frame.
+---@param button sf.Mouse.Button
+---@return sf.Vector2i|nil
+function Engine.Input.getMouseButtonPressedPosition(button) end
 ---@param button sf.Mouse.Button
 ---@param handled boolean
 ---@return boolean

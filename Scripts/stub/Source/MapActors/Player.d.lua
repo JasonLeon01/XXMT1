@@ -21,8 +21,9 @@
 ---@field _equipEffectHandles       table<string, integer>
 ---@field _classPath                string
 ---@field _customName               string
----@field _forbiddenMoving          boolean
----@field _wasMovingOnLastFixedTick boolean
+---@field _forbiddenMoving                   boolean
+---@field private _virtualJoystickMoveOffset sf.Vector2i | nil
+---@field _wasMovingOnLastFixedTick          boolean
 ---@field _movementSpecialPath      sf.Vector2i[]
 ---@field new                       fun(texture?: sf.Texture, tag?: string): Source.MapActors.Player.Player
 ---@field MAX_NAME_GRAPHEMES        integer
@@ -229,5 +230,9 @@ function Player:getForbiddenMoving() end
 
 ---@param value boolean
 function Player:setForbiddenMoving(value) end
+
+--- Set the current on-screen stick direction for the next movement step.
+---@param offset sf.Vector2i | nil
+function Player:setVirtualJoystickMoveOffset(offset) end
 
 return Player
