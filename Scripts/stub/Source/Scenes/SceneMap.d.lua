@@ -15,9 +15,8 @@
 ---@field private _environment                      Source.Scenes.SceneMap.Environment
 ---@field private _tutorials                        Source.SceneComponents.Tutorial
 ---@field private _playerHUD                        Source.Windows.PlayerAttrHUD
----@field private _virtualJoystick                  Source.Scenes.SceneMap.VirtualJoystick.Controller | nil
 ---@field private _regionTitleUI                    Source.Scenes.SceneMap.RegionTitle.Controller
----@field private _inventoryConditionToken integer?
+---@field private _inventoryConditionToken          integer?
 ---@field private _localeChangedToken               integer | nil
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 ---@field private _mapInputBlockFrames              integer
@@ -164,7 +163,7 @@ function Scene:showSelection(name, options, refActor, allowCancel, localeArgs) e
 ---@param speaker     Engine.Actor | nil
 ---@param allowCancel boolean
 ---@param cursorX?    number
----@param purchase? boolean Two-option trade prompt. Accept plays the transaction result, decline plays cancel.
+---@param purchase?   boolean            Two-option trade prompt. Accept plays the transaction result, decline plays cancel.
 ---@return Engine.AsyncOperation
 function Scene:showDialogueChoice(name, message, options, speaker, allowCancel, cursorX, purchase) end
 
@@ -375,7 +374,8 @@ function Scene:_cancelPendingRequests() end
 function Scene:_isMapClickMoveBlocked() end
 
 ---@private
-function Scene:_hideVirtualJoystick() end
+---@param enabled boolean
+function Scene:_setVirtualJoystickMovement(enabled) end
 
 ---@param name       string
 ---@param message    string

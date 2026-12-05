@@ -2359,6 +2359,19 @@ function Service:injectEvent(event) end
 ---@param value boolean
 ---@return nil
 function Service:setUseInjectedMouseOnly(value) end
+--- Bottom-left stick base in logical game coordinates, including portions
+--- outside the game viewport.
+---@return sf.FloatRect|nil
+function Service:getVirtualJoystickBounds() end
+--- Arm movement for the current scene. A change of state requires a fresh
+--- press.
+---@param enabled boolean
+---@return nil
+function Service:setVirtualJoystickMovementEnabled(enabled) end
+--- Active cardinal movement as a unit cell offset, or nil while neutral or
+--- blocked.
+---@return sf.Vector2i|nil
+function Service:getVirtualJoystickMoveOffset() end
 ---@return Engine.InputHintDevice
 function Service:getInputHintDevice() end
 ---@return boolean
@@ -5409,6 +5422,19 @@ function Engine.Input.injectEvent(event) end
 ---@param value boolean
 ---@return nil
 function Engine.Input.setUseInjectedMouseOnly(value) end
+--- Bottom-left stick base in logical game coordinates, including portions
+--- outside the game viewport.
+---@return sf.FloatRect|nil
+function Engine.Input.getVirtualJoystickBounds() end
+--- Arm movement for the current scene. A change of state requires a fresh
+--- press.
+---@param enabled boolean
+---@return nil
+function Engine.Input.setVirtualJoystickMovementEnabled(enabled) end
+--- Active cardinal movement as a unit cell offset, or nil while neutral or
+--- blocked.
+---@return sf.Vector2i|nil
+function Engine.Input.getVirtualJoystickMoveOffset() end
 ---@return Engine.InputHintDevice
 function Engine.Input.getInputHintDevice() end
 ---@return boolean

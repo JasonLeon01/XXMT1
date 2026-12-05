@@ -31,4 +31,7 @@ function Window:setFloorName(name) end
 ---@param inst Source.GameInstance.GameInstance
 function Window:setInstance(inst) end
 
+---@param bounds sf.FloatRect?
+function Window:setVirtualJoystickBounds(bounds) end
+
 return Window

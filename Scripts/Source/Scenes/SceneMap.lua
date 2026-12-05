@@ -94,15 +94,10 @@ function Scene:onCreate()
     self._regionTitleUI = RegionTitleController.new(Display.getGameSize())
     self._regionTitleUI:prepare()
     self._playerHUD:mount(uiManager)
-    if LUDORK_ENABLE_VIRTUAL_JOYSTICK then
-        local VirtualJoystick = require("Source.Scenes.SceneMap.VirtualJoystick.Controller")
-
-        self._virtualJoystick = VirtualJoystick.new()
-        self._virtualJoystick:mount(uiManager)
-    end
     self._inventoryConditionToken = Engine.subscribe(EventKey.PlayerChanged, function (payload)
         local scene = sceneRef[1]
-        if scene and payload.owner == scene.player and (payload.name == Item.TowerPickaxe or payload.name == Item.TowerMysticKey) then
+        if scene and payload.owner == scene.player
+            and (payload.name == Item.TowerPickaxe or payload.name == Item.TowerMysticKey) then
             TowerInventory.RefreshConditions(scene.inst)
         end
     end)
@@ -123,7 +118,7 @@ function Scene:onEnter()
 end
 
 function Scene:_cancelInteractions()
-    self:_hideVirtualJoystick()
+    self:_setVirtualJoystickMovement(false)
     self:cancelTimers()
     self._gameOverRequest = nil
     self._dialogue:cancel()
@@ -170,9 +165,6 @@ function Scene:onDestroy()
         self._pickup:dispose()
     end
     self._playerHUD:dispose()
-    if self._virtualJoystick ~= nil then
-        self._virtualJoystick:dispose()
-    end
     self._regionTitleUI:dispose()
 end
 
@@ -220,19 +212,17 @@ function Scene:onTick(deltaTime)
     self._environment:updateAudio(deltaTime)
     self._dialogue:update()
     self._regionTitleUI:update(deltaTime)
+    if LUDORK_ENABLE_VIRTUAL_JOYSTICK then
+        self._playerHUD:setVirtualJoystickBounds(Input.getVirtualJoystickBounds())
+    end
     if self._maps:isTransferInProgress() then
-        self:_hideVirtualJoystick()
+        self:_setVirtualJoystickMovement(false)
         return super(Scene, self).onTick(deltaTime)
     end
     self._mapClickMoveBlockedUntilLateTick = self:_isMapClickMoveBlocked()
-    if self._virtualJoystick ~= nil then
-        if self._mapClickMoveBlockedUntilLateTick or self:isInputBlocked() or not self.player:getMoveEnabled()
-            or self.player:getForbiddenMoving() or Transition.isTransitionPending() or Transition.isInTransition() then
-            self:_hideVirtualJoystick()
-        else
-            self.player:setVirtualJoystickMoveOffset(self._virtualJoystick:readMoveOffset())
-        end
-    end
+    self:_setVirtualJoystickMovement(not self._mapClickMoveBlockedUntilLateTick and self.player:getMoveEnabled()
+            and not self.player:getForbiddenMoving() and not Transition.isTransitionPending()
+            and not Transition.isInTransition())
     local gameMap = self:getGameMap()
     gameMap:onTick(deltaTime)
     gameMap:updateAutoTileAnimation(deltaTime)
@@ -327,14 +317,15 @@ function Scene:_isMapClickMoveBlocked()
         or self._mapInputBlockFrames > 0
 end
 
-function Scene:_hideVirtualJoystick()
-    if self._virtualJoystick ~= nil then
-        self._virtualJoystick:hide()
-        self.player:setVirtualJoystickMoveOffset(nil)
+function Scene:_setVirtualJoystickMovement(enabled)
+    if LUDORK_ENABLE_VIRTUAL_JOYSTICK then
+        Input.setVirtualJoystickMovementEnabled(enabled)
+        self.player:setVirtualJoystickMoveOffset(Input.getVirtualJoystickMoveOffset())
     end
 end
 
 function Scene:blockMapInput(frames)
+    self:_setVirtualJoystickMovement(false)
     self._mapInputBlockFrames = math.max(self._mapInputBlockFrames, frames or 1)
 end
 

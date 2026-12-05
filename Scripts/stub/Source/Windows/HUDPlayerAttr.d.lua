@@ -1,12 +1,13 @@
 ---@meta
 
 ---@class Source.Windows.PlayerAttrHUD.Controller: Internal.UIBase.UiController
----@field host       Source.Windows.PlayerAttrHUD
----@field ui         Internal.UI.PlayerAttrHUD
----@field _inst      Source.GameInstance.GameInstance
----@field _battleStatus integer?
----@field _openMenu  fun()
----@field _shortcuts table<string, fun(): boolean>
+---@field host                    Source.Windows.PlayerAttrHUD
+---@field ui                      Internal.UI.PlayerAttrHUD
+---@field _inst                   Source.GameInstance.GameInstance
+---@field _battleStatus           integer?
+---@field private _joystickBounds sf.FloatRect?
+---@field _openMenu               fun()
+---@field _shortcuts              table<string, fun(): boolean>
 local Controller = {}
 
 ---@param inst              Source.GameInstance.GameInstance
@@ -28,3 +29,9 @@ function Controller:bind() end
 
 ---@param name string
 function Controller:setFloorName(name) end
+
+---@param bounds sf.FloatRect?
+function Controller:setVirtualJoystickBounds(bounds) end
+
+---@private
+function Controller:_placeResources() end

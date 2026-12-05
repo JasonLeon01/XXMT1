@@ -2266,6 +2266,32 @@ local _METADATA = {
             default = { [1] = "self" },
             ["return"] = {},
         },
+        getVirtualJoystickBounds = {
+            type = "function",
+            parameters = { "self", self = { "Engine", "Service" } },
+            default = { [1] = "self" },
+            ["return"] = {
+                "return",
+                ["return"] = "sf.FloatRect",
+            },
+            Pure = true,
+        },
+        setVirtualJoystickMovementEnabled = {
+            type = "function",
+            parameters = { "self", "enabled", self = { "Engine", "Service" }, enabled = "bool" },
+            default = { [1] = "self" },
+            ["return"] = {},
+        },
+        getVirtualJoystickMoveOffset = {
+            type = "function",
+            parameters = { "self", self = { "Engine", "Service" } },
+            default = { [1] = "self" },
+            ["return"] = {
+                "return",
+                ["return"] = "sf.Vector2i",
+            },
+            Pure = true,
+        },
         getInputHintDevice = {
             type = "function",
             parameters = { "self", self = { "Engine", "Service" } },
@@ -7581,6 +7607,29 @@ local _METADATA = {
             type = "function",
             parameters = { "value", value = "bool" },
             ["return"] = {},
+        },
+        getVirtualJoystickBounds = {
+            type = "function",
+            parameters = {},
+            ["return"] = {
+                "return",
+                ["return"] = "sf.FloatRect",
+            },
+            Pure = true,
+        },
+        setVirtualJoystickMovementEnabled = {
+            type = "function",
+            parameters = { "enabled", enabled = "bool" },
+            ["return"] = {},
+        },
+        getVirtualJoystickMoveOffset = {
+            type = "function",
+            parameters = {},
+            ["return"] = {
+                "return",
+                ["return"] = "sf.Vector2i",
+            },
+            Pure = true,
         },
         getInputHintDevice = {
             type = "function",
