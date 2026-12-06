@@ -62,24 +62,17 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          & "$env:RUNNER_TEMP/ludork/BuildTools/pack_project.bat" --release --compile-lua --encrypt-data --use-ldpak "$env:GITHUB_WORKSPACE" "$env:RUNNER_TEMP/dist"
+          & "$env:RUNNER_TEMP/ludork/BuildTools/pack_project.bat" --dev --compile-lua --encrypt-data --use-ldpak "$env:GITHUB_WORKSPACE" "$env:RUNNER_TEMP/dist"
           exit $LASTEXITCODE
-      - name: Validate and sign Windows executables
+      - name: Validate Windows package
         if: runner.os == 'Windows'
         shell: pwsh
-        env:
-          WINDOWS_SIGNING_CERTIFICATE: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE }}
-          WINDOWS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_PASSWORD }}
         run: ./.github/scripts/windows.ps1
 
-      - name: Build macOS application
-        if: matrix.platform == 'macos-arm64'
-        run: |
-          sh "$RUNNER_TEMP/ludork/BuildTools/pack_project.sh" --release --compile-lua --encrypt-data --use-ldpak \
-            --ignore-environment "$GITHUB_WORKSPACE" "$RUNNER_TEMP/dist"
-      - name: Sign, verify and archive macOS application
+      - name: Build, sign and notarize macOS application
         if: matrix.platform == 'macos-arm64'
         env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           MACOS_SIGNING_CERTIFICATE: ${{ secrets.MACOS_SIGNING_CERTIFICATE }}
           MACOS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_SIGNING_CERTIFICATE_PASSWORD }}
           APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
@@ -97,7 +90,7 @@ jobs:
       - name: Build and verify WebGL with virtual joystick
         if: matrix.platform == 'webgl'
         run: |
-          "$RUNNER_TEMP/ludork/BuildTools/Toolchain/ludork-pack" web-pack --release --compile-lua \
+          "$RUNNER_TEMP/ludork/BuildTools/Toolchain/ludork-pack" web-pack --dev --compile-lua \
             --enable-virtual-joystick --emsdk "$RUNNER_TEMP/emsdk" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/dist"
           bash .github/scripts/webgl.sh
 

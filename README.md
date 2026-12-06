@@ -23,12 +23,12 @@ Ludork 源码项目。包含主塔入口、地上 20 层、地下 25 层和魔�
 
 ## GitHub 手动打包
 
-将 [Package XXMT1](.github/workflows/package-game.yml) 放到默认分支后，打开 **Actions → Package XXMT1 → Run workflow**，选择要构建的分支并运行。只有手动触发会打包。三个任务共用同一次 Ludork 主分支导出的 BuildTools，按 `Main.proj` 的版本号构建 Release。可在本次运行的 **Artifacts** 下载，保留 7 天。
+将 [Package XXMT1](.github/workflows/package-game.yml) 放到默认分支后，打开 **Actions → Package XXMT1 → Run workflow**，选择要构建的分支并运行。只有手动触发会打包。三个任务共用同一次 Ludork 主分支导出的 BuildTools，使用与 ProjectMT3 一致的 `--dev` 参数，在 `Main.proj` 版本号后附加构建时间。可在本次运行的 **Artifacts** 下载，保留 7 天。
 
 | 产物 | 使用方式 |
 | --- | --- |
-| macOS ARM64 | 解压 ZIP 后运行 `.app`。默认使用临时签名，配置 Developer ID 后可签名并公证。 |
-| Windows x64 | 完整解压 ZIP，运行根目录的 `Main.exe`。可选签名同时覆盖启动器和 `Binaries/Main.exe`。 |
+| macOS ARM64 | 解压 ZIP 后运行 `.app`。需要下表的六项 Apple 凭据完成 Developer ID 签名和公证。 |
+| Windows x64 | 完整解压 ZIP，运行根目录的 `Main.exe`。 |
 | WebGL | 将 ZIP 内容解压到静态网站根目录，通过 HTTP 或 HTTPS 打开。包含虚拟摇杆，在移动设备上进入地图后触摸左下方使用。 |
 
 在仓库 **Settings → Secrets and variables → Actions → Secrets → New repository secret** 逐项添加。下表中证书和私钥均填写文件内容的单行 Base64，密码和 ID 填原文。在 macOS 上可用 `base64 -i 文件路径 | pbcopy` 复制编码结果。
@@ -36,15 +36,14 @@ Ludork 源码项目。包含主塔入口、地上 20 层、地下 25 层和魔�
 | Secret | 填写内容 |
 | --- | --- |
 | `LUDORK_ACTIONS_TOKEN` | 默认尝试使用本次运行的 GitHub 令牌。若跨仓库读取失败，填能读取 `JasonLeon01/Ludork` 的细粒度 PAT，授予该仓库 **Actions → Read-only**。 |
+| `APPLE_TEAM_ID` | Developer ID Application 证书所属的 10 位 Apple 开发者团队 ID。 |
 | `MACOS_SIGNING_CERTIFICATE` | 从钥匙串导出的 Developer ID Application 证书及私钥，单个身份的 `.p12`。 |
 | `MACOS_SIGNING_CERTIFICATE_PASSWORD` | 导出该 `.p12` 时设置的密码。 |
 | `APP_STORE_CONNECT_PRIVATE_KEY` | App Store Connect 团队 API 密钥的 `AuthKey_….p8`。 |
 | `APP_STORE_CONNECT_KEY_ID` | 上述密钥的 Key ID。 |
 | `APP_STORE_CONNECT_ISSUER_ID` | 同一团队的 Issuer ID。 |
-| `WINDOWS_SIGNING_CERTIFICATE` | 含代码签名私钥的 `.pfx` 文件。 |
-| `WINDOWS_SIGNING_CERTIFICATE_PASSWORD` | 该 `.pfx` 的密码。 |
 
-每个平台的证书和密码成对填写。macOS 公证另需同时填写三项 `APP_STORE_CONNECT_*`，成功后自动装订并验证票据。留空整组即可跳过对应操作，缺少组内必需项会使该平台任务失败。WebGL 无需签名。若上游工具已过期，可在 Ludork 的 `main` 分支运行 **Export Editor** 或 **Export Package**，待两端工具上传完成后重试。
+Windows 和 WebGL 均无需签名凭据。Apple 凭据缺失时仅 macOS 任务会失败。若上游工具已过期，可在 Ludork 的 `main` 分支运行 **Export Editor** 或 **Export Package**，待两端工具上传完成后重试。
 
 ## 操作
 
