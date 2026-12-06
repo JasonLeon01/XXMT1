@@ -266,6 +266,15 @@ def grate_texture(source):
     atlas.save(CHARACTERS / "Door53.png")
 
 
+def inventory_icons(atlas):
+    # The door spell shows tile 50 in its use window. Appraisal keeps the same jewel.
+    folder = ROOT / "Assets/Icons/Tower"
+    folder.mkdir(parents=True, exist_ok=True)
+    for tile in (50, 56, 57, 58, 77, 78, 79, 80, 81, 84, 85, 86):
+        x, y, width, height = cell_attrs(tile)["defaultRect"][0]
+        atlas.crop((x, y, x + width, y + height)).save(folder / f"{tile}.png")
+
+
 def make_assets(source):
     CHARACTERS.mkdir(parents=True, exist_ok=True)
     atlas = Image.new("RGBA", (512, 288))
@@ -280,6 +289,7 @@ def make_assets(source):
             im.alpha_composite(sprite(source, 169, 1))
         atlas.paste(im, ((tile % 16) * 32, (tile // 16) * 32))
     atlas.save(ROOT / "Assets/Tilesets/Tower.png")
+    inventory_icons(atlas)
     # Ludork Character has four animation columns and DOWN, LEFT, RIGHT, UP rows.
     # Frames 1–4 in each authored pose are the novice and the three class forms.
     poses = ((169, 271, 281), (290, 299, 308), (317, 326, 335), (344, 353, 362))

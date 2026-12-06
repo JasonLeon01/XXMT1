@@ -4,127 +4,87 @@
     "zh_ZHIE": "心镜"
   },
   "INV_ENEMY_BOOK_DESC": {
-    "zh_CN": "查看当前楼层怪物的能力与预计伤害。",
-    "zh_ZHIE": "查看当前楼层怪物的能力与预计伤害。"
+    "zh_CN": "按‘D’键可以知道怪物的能力",
+    "zh_ZHIE": "按‘D’键可以知道怪物的能力"
   },
   "INV_TELEPORT": {
     "zh_CN": "黄金色羽根",
     "zh_ZHIE": "黄金色羽根"
   },
   "INV_TELEPORT_DESC": {
-    "zh_CN": "在允许飞行的区域，前往已经记录的楼梯。",
-    "zh_ZHIE": "在允许飞行的区域，前往已经记录的楼梯。"
+    "zh_CN": "按'F'键可启动飞行功能",
+    "zh_ZHIE": "按'F'键可启动飞行功能"
   },
   "INV_DOOR_SPELL": {
     "zh_CN": "随意门",
     "zh_ZHIE": "繦種"
   },
   "INV_DOOR_SPELL_DESC": {
-    "zh_CN": "面向可变换的地面或墙使用，会在那里生成一扇黄门。每次消耗一次。",
-    "zh_ZHIE": "面向可变换的地面或墙使用，会在那里生成一扇黄门。每次消耗一次。"
+    "zh_CN": "按'T'使用",
+    "zh_ZHIE": "按'T'使用"
   },
   "INV_SWORD_PROOF": {
     "zh_CN": "神剑之证",
     "zh_ZHIE": "糃ぇ谍"
   },
-  "INV_SWORD_PROOF_DESC": {
-    "zh_CN": "将面前的特定敌人变成绿色史莱姆。共五次，耗尽后仍可在地下25层使用。",
-    "zh_ZHIE": "将面前的特定敌人变成绿色史莱姆。共五次，耗尽后仍可在地下25层使用。"
-  },
   "INV_PICKAXE": {
     "zh_CN": "锄头",
     "zh_ZHIE": "維繷"
-  },
-  "INV_PICKAXE_DESC": {
-    "zh_CN": "可以交给主塔2层的商人，打开地下通道。",
-    "zh_ZHIE": "可以交给主塔2层的商人，打开地下通道。"
   },
   "INV_GEM_PICKAXE": {
     "zh_CN": "宝石锄头",
     "zh_ZHIE": "腳ホ維繷"
   },
-  "INV_GEM_PICKAXE_DESC": {
-    "zh_CN": "可打开地下22层的一扇水晶门，每扇消耗一把。",
-    "zh_ZHIE": "可打开地下22层的一扇水晶门，每扇消耗一把。"
-  },
   "INV_ICE_CHARM": {
     "zh_CN": "冰之护符",
     "zh_ZHIE": "ぇ臔才"
-  },
-  "INV_ICE_CHARM_DESC": {
-    "zh_CN": "踩上灼热的熔岩时将其冷却，变为可行走的地面。",
-    "zh_ZHIE": "踩上灼热的熔岩时将其冷却，变为可行走的地面。"
   },
   "INV_MAGIC_AMULET": {
     "zh_CN": "魔法护符",
     "zh_ZHIE": "臸猭臔才"
   },
   "INV_MAGIC_AMULET_DESC": {
-    "zh_CN": "对部分魔法师，防御力降低勇者防御力的三分之一，四舍五入，最低为零。",
-    "zh_ZHIE": "对部分魔法师，防御力降低勇者防御力的三分之一，四舍五入，最低为零。"
+    "zh_CN": "魔法师防御下降",
+    "zh_ZHIE": "魔法师防御下降"
   },
   "INV_MYSTIC_KEY": {
     "zh_CN": "神秘之匙",
     "zh_ZHIE": "ぇ巴"
   },
   "INV_MYSTIC_KEY_DESC": {
-    "zh_CN": "可开启主塔17层的秘密通道。",
-    "zh_ZHIE": "可开启主塔17层的秘密通道。"
+    "zh_CN": "可打开17F的秘密通道?",
+    "zh_ZHIE": "可打开17F的秘密通道?"
   },
   "INV_CROSS": {
     "zh_CN": "十字架",
     "zh_ZHIE": "琜"
   },
   "INV_CROSS_DESC": {
-    "zh_CN": "体力耗尽时自动消耗一个，复活并恢复到2000体力。",
-    "zh_ZHIE": "体力耗尽时自动消耗一个，复活并恢复到2000体力。"
+    "zh_CN": "死后复活,体力2000",
+    "zh_ZHIE": "死后复活,体力2000"
   },
   "INV_SAGE_SEAL": {
     "zh_CN": "镶有钻石的章",
     "zh_ZHIE": "芧Τ苝ホ彻"
   },
-  "INV_SAGE_SEAL_DESC": {
-    "zh_CN": "可交给主塔14层的老人鉴定，也可以带着章直接去见地下2层的妖精。",
-    "zh_ZHIE": "可交给主塔14层的老人鉴定，也可以带着章直接去见地下2层的妖精。"
-  },
   "INV_CROWN_SEAL": {
     "zh_CN": "镶有黑珍珠的章",
     "zh_ZHIE": "芧Τ堵痌彻"
-  },
-  "INV_CROWN_SEAL_DESC": {
-    "zh_CN": "可交给主塔14层的老人鉴定，也可以带着章直接去见地下2层的妖精。",
-    "zh_ZHIE": "可交给主塔14层的老人鉴定，也可以带着章直接去见地下2层的妖精。"
   },
   "INV_BRAVE_SEAL": {
     "zh_CN": "镶有红宝石的章",
     "zh_ZHIE": "芧Τ腳ホ彻"
   },
-  "INV_BRAVE_SEAL_DESC": {
-    "zh_CN": "可交给主塔14层的老人鉴定，也可以带着章直接去见地下2层的妖精。",
-    "zh_ZHIE": "可交给主塔14层的老人鉴定，也可以带着章直接去见地下2层的妖精。"
-  },
   "INV_SAGE_PROOF": {
     "zh_CN": "贤者之证",
     "zh_ZHIE": "藉ぇ谍"
-  },
-  "INV_SAGE_PROOF_DESC": {
-    "zh_CN": "已鉴定的钻石章，拥有贤者的能力。",
-    "zh_ZHIE": "已鉴定的钻石章，拥有贤者的能力。"
   },
   "INV_CROWN_PROOF": {
     "zh_CN": "霸者之证",
     "zh_ZHIE": "臦ぇ谍"
   },
-  "INV_CROWN_PROOF_DESC": {
-    "zh_CN": "已鉴定的黑珍珠章，拥有霸者的能力。",
-    "zh_ZHIE": "已鉴定的黑珍珠章，拥有霸者的能力。"
-  },
   "INV_BRAVE_PROOF": {
     "zh_CN": "勇者之证",
     "zh_ZHIE": "玦ぇ谍"
-  },
-  "INV_BRAVE_PROOF_DESC": {
-    "zh_CN": "已鉴定的红宝石章，拥有勇者的能力。",
-    "zh_ZHIE": "已鉴定的红宝石章，拥有勇者的能力。"
   }
 }

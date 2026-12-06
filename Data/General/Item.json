@@ -35,7 +35,7 @@
   "members": {
     "KEY_Y": {
       "name": "{KEY_Y}",
-      "desc": "{KEY_Y_DESC}",
+      "desc": "",
       "usable": false,
       "price": 20,
       "_graph": {
@@ -49,15 +49,15 @@
           "onUse": null
         }
       },
-      "icon": "/Game/Assets/Icons/classic-keys-0-0.png",
+      "icon": "/Game/Assets/Icons/Tower/56.png",
       "cost": true
     },
     "KEY_B": {
       "name": "{KEY_B}",
-      "desc": "{KEY_B_DESC}",
+      "desc": "",
       "usable": false,
       "price": 80,
-      "icon": "/Game/Assets/Icons/classic-keys-0-1.png",
+      "icon": "/Game/Assets/Icons/Tower/57.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -73,10 +73,10 @@
     },
     "KEY_R": {
       "name": "{KEY_R}",
-      "desc": "{KEY_R_DESC}",
+      "desc": "",
       "usable": false,
       "price": 500,
-      "icon": "/Game/Assets/Icons/classic-keys-0-2.png",
+      "icon": "/Game/Assets/Icons/Tower/58.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -95,7 +95,7 @@
       "desc": "{INV_ENEMY_BOOK_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-3-1.png",
+      "icon": "/Game/Assets/Icons/classic-items-2-6.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -123,7 +123,7 @@
       "desc": "{INV_TELEPORT_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-0-2.png",
+      "icon": "/Game/Assets/Icons/classic-items-5-6.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1127,7 +1127,7 @@
     "TowerDoorSpell": {
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-3-0.png",
+      "icon": "/Game/Assets/Icons/Tower/50.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -1155,7 +1155,7 @@
     "TowerSwordProof": {
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-2-1.png",
+      "icon": "/Game/Assets/Icons/Tower/80.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -1178,12 +1178,12 @@
         }
       },
       "name": "{INV_SWORD_PROOF}",
-      "desc": "{INV_SWORD_PROOF_DESC}"
+      "desc": ""
     },
     "TowerPickaxe": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-0-0.png",
+      "icon": "/Game/Assets/Icons/Tower/77.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1197,12 +1197,12 @@
         }
       },
       "name": "{INV_PICKAXE}",
-      "desc": "{INV_PICKAXE_DESC}"
+      "desc": ""
     },
     "TowerGemPickaxe": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-1-0.png",
+      "icon": "/Game/Assets/Icons/Tower/78.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -1216,12 +1216,12 @@
         }
       },
       "name": "{INV_GEM_PICKAXE}",
-      "desc": "{INV_GEM_PICKAXE_DESC}"
+      "desc": ""
     },
     "TowerIceCharm": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-2-0.png",
+      "icon": "/Game/Assets/Icons/Tower/79.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1235,12 +1235,12 @@
         }
       },
       "name": "{INV_ICE_CHARM}",
-      "desc": "{INV_ICE_CHARM_DESC}"
+      "desc": ""
     },
     "TowerMagicAmulet": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-4-7.png",
+      "icon": "",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1259,7 +1259,7 @@
     "TowerMysticKey": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-keys-0-3.png",
+      "icon": "",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1278,7 +1278,7 @@
     "TowerCross": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-5-2.png",
+      "icon": "/Game/Assets/Icons/Tower/81.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -1297,7 +1297,7 @@
     "TowerSageSeal": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-1-7.png",
+      "icon": "/Game/Assets/Icons/Tower/84.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1311,12 +1311,12 @@
         }
       },
       "name": "{INV_SAGE_SEAL}",
-      "desc": "{INV_SAGE_SEAL_DESC}"
+      "desc": ""
     },
     "TowerCrownSeal": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-4-7.png",
+      "icon": "/Game/Assets/Icons/Tower/85.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1330,12 +1330,12 @@
         }
       },
       "name": "{INV_CROWN_SEAL}",
-      "desc": "{INV_CROWN_SEAL_DESC}"
+      "desc": ""
     },
     "TowerBraveSeal": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-0-7.png",
+      "icon": "/Game/Assets/Icons/Tower/86.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1349,12 +1349,12 @@
         }
       },
       "name": "{INV_BRAVE_SEAL}",
-      "desc": "{INV_BRAVE_SEAL_DESC}"
+      "desc": ""
     },
     "TowerSageProof": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-1-7.png",
+      "icon": "/Game/Assets/Icons/Tower/84.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1368,12 +1368,12 @@
         }
       },
       "name": "{INV_SAGE_PROOF}",
-      "desc": "{INV_SAGE_PROOF_DESC}"
+      "desc": ""
     },
     "TowerCrownProof": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-4-7.png",
+      "icon": "/Game/Assets/Icons/Tower/85.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1387,12 +1387,12 @@
         }
       },
       "name": "{INV_CROWN_PROOF}",
-      "desc": "{INV_CROWN_PROOF_DESC}"
+      "desc": ""
     },
     "TowerBraveProof": {
       "usable": false,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-0-7.png",
+      "icon": "/Game/Assets/Icons/Tower/86.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -1406,7 +1406,7 @@
         }
       },
       "name": "{INV_BRAVE_PROOF}",
-      "desc": "{INV_BRAVE_PROOF_DESC}"
+      "desc": ""
     }
   },
   "events": [

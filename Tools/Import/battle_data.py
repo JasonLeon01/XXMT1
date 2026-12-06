@@ -35,30 +35,27 @@ def import_specials(locale):
     catalog = json.loads(path.read_text())
     members = catalog["members"]
 
-    # The original has one poison/weakness state and an armour rule specific to the iron monster.
-    # Keep Ludork's short names and icons, with descriptions matching these rules.
-    descriptions = {
-        "Poisoning": "物理攻击未被闪避时，若勇者状态正常，掷数（1～99）不超过 {value} 即会中毒。中毒后每走一格失去 5 点体力。",
-        "Weaken": "物理攻击未被闪避时，若勇者状态正常，掷数（1～99）不超过 {value} 即会衰弱。胜利后攻击、防御和敏捷减半，半点进位。",
-        "Hard": "实战防御不低于勇者攻击，手册所列防御不低于勇者防御。勇者之证的额外伤害对它无效。",
-    }
-    for member, description in descriptions.items():
-        key = "TOWER_SPECIAL_" + member.upper() + "_DESC"
-        members[member]["desc"] = "{" + key + "}"
-        locale[key] = description
+    # Reuse the handbook's showspecial() strings. The knight hint comes from
+    # DefineText 1469, and the timed fight uses the original SpaceBar prompt.
+    for member, label in {
+        "Poisoning": "POISON", "Weaken": "WEAK", "Hard": "STEEL",
+        "Magic": "MAGIC", "MultiHit": "MULTI", "Reborn": "REBORN",
+    }.items():
+        members[member]["desc"] = "{TOWER_DESC_" + label + "}"
+    members["Compete"]["desc"] = ""
 
     additions = {
-        "KillingSword": ("必杀剑", "普通攻击命中后，在 0～99 中抽取整数，不高于 {value} 时本次伤害翻倍。"),
-        "TimingBattle": ("特殊战斗", "攻击栏显示勇者攻击加 {value}。两框重合时确认可反击，使敌人体力减 1。错过时机损失 {value} 点体力。"),
-        "CharmWeakness": ("惧护符", "持有魔法护符时，敌人防御减少勇者防御的三分之一，四舍五入，最低为 0。"),
-        "CounterImmune": ("免反", "最高级霸者之证触发反击时，双方体力均不变。"),
-        "ArmorBreakImmune": ("抗破甲", "最高级霸者之证攻击时触发的削防效果对它无效。"),
+        "KillingSword": ("必杀剑", "{TOWER_SPECIAL_KILLINGSWORD_DESC}"),
+        "TimingBattle": ("特殊战斗", "{BATTLE_TIMING}"),
+        "CharmWeakness": ("惧护符", ""),
+        "CounterImmune": ("免反", ""),
+        "ArmorBreakImmune": ("抗破甲", ""),
     }
     for member, (name, description) in additions.items():
         key = "TOWER_SPECIAL_" + member.upper()
         locale[key] = name
-        locale[key + "_DESC"] = description
-        members[member] = {"name": "{" + key + "}", "desc": "{" + key + "_DESC}", "icon": ""}
+        members[member] = {"name": "{" + key + "}", "desc": description, "icon": ""}
+    locale["TOWER_SPECIAL_KILLINGSWORD_DESC"] = "必杀率高达30%"
     write_json(path, catalog)
 
 

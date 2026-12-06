@@ -20,32 +20,32 @@
   "members": {
     "Poisoning": {
       "name": "{S_POISONING}",
-      "desc": "{TOWER_SPECIAL_POISONING_DESC}",
+      "desc": "{TOWER_DESC_POISON}",
       "icon": "/Game/Assets/Icons/Specials/Poisoning.png"
     },
     "Weaken": {
       "name": "{S_WEAKEN}",
-      "desc": "{TOWER_SPECIAL_WEAKEN_DESC}",
+      "desc": "{TOWER_DESC_WEAK}",
       "icon": "/Game/Assets/Icons/Specials/Weaken.png"
     },
     "Hard": {
       "name": "{S_HARD}",
-      "desc": "{TOWER_SPECIAL_HARD_DESC}",
+      "desc": "{TOWER_DESC_STEEL}",
       "icon": "/Game/Assets/Icons/Specials/Hard.png"
     },
     "Magic": {
       "name": "{S_MAGIC}",
-      "desc": "{S_MAGIC_DESC}",
+      "desc": "{TOWER_DESC_MAGIC}",
       "icon": "/Game/Assets/Icons/Specials/Magic.png"
     },
     "MultiHit": {
       "name": "{S_MULTIHIT}",
-      "desc": "{S_MULTIHIT_DESC}",
+      "desc": "{TOWER_DESC_MULTI}",
       "icon": "/Game/Assets/Icons/Specials/MultiHit.png"
     },
     "Compete": {
       "name": "{S_COMPETE}",
-      "desc": "{S_COMPETE_DESC}",
+      "desc": "",
       "icon": "/Game/Assets/Icons/Specials/Compete.png"
     },
     "Domain": {
@@ -65,7 +65,7 @@
     },
     "Reborn": {
       "name": "{S_REBORN}",
-      "desc": "{S_REBORN_DESC}",
+      "desc": "{TOWER_DESC_REBORN}",
       "icon": "/Game/Assets/Icons/Specials/Reborn.png"
     },
     "Vampire": {
@@ -90,22 +90,22 @@
     },
     "TimingBattle": {
       "name": "{TOWER_SPECIAL_TIMINGBATTLE}",
-      "desc": "{TOWER_SPECIAL_TIMINGBATTLE_DESC}",
+      "desc": "{BATTLE_TIMING}",
       "icon": ""
     },
     "CharmWeakness": {
       "name": "{TOWER_SPECIAL_CHARMWEAKNESS}",
-      "desc": "{TOWER_SPECIAL_CHARMWEAKNESS_DESC}",
+      "desc": "",
       "icon": ""
     },
     "CounterImmune": {
       "name": "{TOWER_SPECIAL_COUNTERIMMUNE}",
-      "desc": "{TOWER_SPECIAL_COUNTERIMMUNE_DESC}",
+      "desc": "",
       "icon": ""
     },
     "ArmorBreakImmune": {
       "name": "{TOWER_SPECIAL_ARMORBREAKIMMUNE}",
-      "desc": "{TOWER_SPECIAL_ARMORBREAKIMMUNE_DESC}",
+      "desc": "",
       "icon": ""
     }
   }
