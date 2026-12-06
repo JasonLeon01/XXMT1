@@ -74,7 +74,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment: webgl
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 120
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
@@ -113,8 +113,26 @@ jobs:
           printf '%s\n' "$WEBGL_KNOWN_HOSTS" > "$keys/known_hosts"
           unset WEBGL_SSH_KEY WEBGL_KNOWN_HOSTS
           ssh-keygen -y -P '' -f "$keys/key" >/dev/null
-          export RSYNC_RSH="ssh -F /dev/null -i $keys/key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$keys/known_hosts -o GlobalKnownHostsFile=/dev/null"
-          # rsync replaces files by rename. Keep earlier hashed files for clients still loading them.
-          sync=(rsync -rcp --timeout=120)
-          "${sync[@]}" --exclude=/index.html site/ "$WEBGL_SSH_TARGET"
-          "${sync[@]}" site/index.html "$WEBGL_SSH_TARGET"
+          export RSYNC_RSH="ssh -F /dev/null -i $keys/key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=4 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$keys/known_hosts -o GlobalKnownHostsFile=/dev/null"
+
+          # Use earlier hashed bundles as delta bases. Keep incomplete files off the live paths.
+          publish() {
+            local attempt status
+            for attempt in 1 2 3; do
+              echo "Uploading $* (attempt $attempt/3)"
+              if rsync -rcpz --fuzzy --partial-dir=.rsync-partial --timeout=120 \
+                  --outbuf=L --info=progress2,name1 --stats "$@" "$WEBGL_SSH_TARGET" | tr '\r' '\n'; then
+                return 0
+              else
+                status=$?
+              fi
+              case "$status" in
+                10|12|30|35|255) ;;
+                *) return "$status" ;;
+              esac
+              if (( attempt < 3 )); then sleep 10; fi
+            done
+            return "$status"
+          }
+          publish --exclude=/index.html site/
+          publish site/index.html
