@@ -54,7 +54,8 @@ def import_specials(locale):
     for member, (name, description) in additions.items():
         key = "TOWER_SPECIAL_" + member.upper()
         locale[key] = name
-        members[member] = {"name": "{" + key + "}", "desc": description, "icon": ""}
+        icon = f"/Game/Assets/Icons/Specials/{member}.png" if member in ("KillingSword", "TimingBattle") else ""
+        members[member] = {"name": "{" + key + "}", "desc": description, "icon": icon}
     locale["TOWER_SPECIAL_KILLINGSWORD_DESC"] = "必杀率高达30%"
     write_json(path, catalog)
 

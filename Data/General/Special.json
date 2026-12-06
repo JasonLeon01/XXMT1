@@ -86,12 +86,12 @@
     "KillingSword": {
       "name": "{TOWER_SPECIAL_KILLINGSWORD}",
       "desc": "{TOWER_SPECIAL_KILLINGSWORD_DESC}",
-      "icon": ""
+      "icon": "/Game/Assets/Icons/Specials/KillingSword.png"
     },
     "TimingBattle": {
       "name": "{TOWER_SPECIAL_TIMINGBATTLE}",
       "desc": "{BATTLE_TIMING}",
-      "icon": ""
+      "icon": "/Game/Assets/Icons/Specials/TimingBattle.png"
     },
     "CharmWeakness": {
       "name": "{TOWER_SPECIAL_CHARMWEAKNESS}",
