@@ -212,7 +212,7 @@ function Scene:onTick(deltaTime)
     self._environment:updateAudio(deltaTime)
     self._dialogue:update()
     self._regionTitleUI:update(deltaTime)
-    if LUDORK_ENABLE_VIRTUAL_JOYSTICK then
+    if LUDORK_ENABLE_VIRTUAL_JOYSTICK and PLATFORM ~= "web" then
         self._playerHUD:setVirtualJoystickBounds(Input.getVirtualJoystickBounds())
     end
     if self._maps:isTransferInProgress() then
