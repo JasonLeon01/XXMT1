@@ -21,11 +21,16 @@ Ludork 源码项目。包含主塔入口、地上 20 层、地下 25 层和魔�
 ./bin/Debug/Main
 ```
 
-## GitHub 手动打包
+## GitHub 打包与发布
 
-在 **Actions** 选择工作流，点击 **Run workflow** 并选择分支。只更新网站时，选 [Package WebGL](.github/workflows/package-webgl.yml) 和 `main`，构建成功后会使用 `webgl` 环境的 SSH 凭据自动部署。其他分支仅生成 WebGL 包。
+在 **Actions** 选择 [Package Windows x64](.github/workflows/package-windows.yml)、[Package macOS ARM64](.github/workflows/package-macos.yml)、[Package WebGL](.github/workflows/package-webgl.yml) 或 [Package XXMT1 (All)](.github/workflows/package-game.yml)，点击 **Run workflow**。手动运行只生成构建产物，即使选择已有标签也一样。产物在 **Artifacts** 中保留 7 天。
 
-[Package Windows x64](.github/workflows/package-windows.yml) 和 [Package macOS ARM64](.github/workflows/package-macos.yml) 可分别运行。[Package XXMT1 (All)](.github/workflows/package-game.yml) 会共用同一次 Ludork 导出的 BuildTools 并行执行以上三个工作流，WebGL 的部署规则相同。各平台使用 `--dev` 参数，在 `Main.proj` 版本号后附加构建时间。产物可在本次运行的 **Artifacts** 下载，保留 7 天。
+推送匹配 `v*` 的标签（如 `git push origin v1.0.0`）会触发全平台工作流。三个平台共用同一次 Ludork 导出的 BuildTools，沿用 `--dev` 参数，在 `Main.proj` 版本号后附加构建时间。三端全部构建成功后，并行执行以下操作：
+
+- 使用 `webgl` 环境的 `WEBGL_SSH_TARGET`、`WEBGL_SSH_KEY` 和 `WEBGL_KNOWN_HOSTS` 部署网站。先同步资源，再替换 `index.html`。
+- 使用工作流自带的 `GITHUB_TOKEN` 发布对应标签的 GitHub Release。自动生成发行说明，附上 Windows、macOS 和 WebGL 三份 ZIP。
+
+发布或部署失败时可在原运行中选择 **Re-run failed jobs**，复用仍在保留期内的构建产物。
 
 | 产物 | 使用方式 |
 | --- | --- |

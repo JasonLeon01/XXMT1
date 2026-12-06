@@ -3,6 +3,10 @@ name: Package WebGL
 on:
   workflow_dispatch:
   workflow_call:
+    outputs:
+      artifact:
+        description: Uploaded package artifact ID
+        value: ${{ jobs.webgl.outputs.artifact }}
     inputs:
       archive:
         description: BuildTools archive selected by the all-platform workflow
@@ -10,13 +14,6 @@ on:
         default: ''
     secrets:
       LUDORK_ACTIONS_TOKEN:
-        required: false
-      # Supplied by the webgl environment on the deployment job.
-      WEBGL_SSH_TARGET:
-        required: false
-      WEBGL_SSH_KEY:
-        required: false
-      WEBGL_KNOWN_HOSTS:
         required: false
 
 permissions:
@@ -67,72 +64,3 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           include-hidden-files: true
-
-  deploy-webgl:
-    name: Deploy WebGL over SSH
-    needs: webgl
-    if: github.ref == 'refs/heads/main'
-    environment: webgl
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          artifact-ids: ${{ needs.webgl.outputs.artifact }}
-          merge-multiple: true
-          path: site
-      - name: Publish resources before switching the entry page
-        shell: bash
-        env:
-          WEBGL_SSH_TARGET: ${{ secrets.WEBGL_SSH_TARGET }}
-          WEBGL_SSH_KEY: ${{ secrets.WEBGL_SSH_KEY }}
-          WEBGL_KNOWN_HOSTS: ${{ secrets.WEBGL_KNOWN_HOSTS }}
-        run: |
-          set -euo pipefail
-          if [[ -z "$WEBGL_SSH_TARGET$WEBGL_SSH_KEY$WEBGL_KNOWN_HOSTS" ]]; then
-            echo "::notice::SSH deployment is not configured. The WebGL artifact is available for download."
-            exit 0
-          fi
-          : "${WEBGL_SSH_TARGET:?}" "${WEBGL_SSH_KEY:?}" "${WEBGL_KNOWN_HOSTS:?}"
-          # Use xxmt1/ for normal SSH, or ./ for an rrsync key restricted to that directory.
-          if [[ ! "$WEBGL_SSH_TARGET" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*@[a-zA-Z0-9.-]+:(xxmt1|\.)/$ ]]; then
-            echo "::error::Expected user@host:xxmt1/ or a directory-restricted user@host:./"
-            exit 1
-          fi
-          test -s site/index.html
-          for ext in js wasm data; do
-            files=(site/Main.*."$ext")
-            [[ ${#files[@]} == 1 && -s "${files[0]}" ]] || exit 1
-            grep -Fq "\"Main.$ext\":\"${files[0]#site/}\"" site/index.html
-          done
-
-          umask 077
-          keys=$(mktemp -d "$RUNNER_TEMP/ssh.XXXXXXXX")
-          trap 'rm -rf "$keys"' EXIT
-          printf '%s\n' "$WEBGL_SSH_KEY" | tr -d '\r' > "$keys/key"
-          printf '%s\n' "$WEBGL_KNOWN_HOSTS" > "$keys/known_hosts"
-          unset WEBGL_SSH_KEY WEBGL_KNOWN_HOSTS
-          ssh-keygen -y -P '' -f "$keys/key" >/dev/null
-          export RSYNC_RSH="ssh -F /dev/null -i $keys/key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=4 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$keys/known_hosts -o GlobalKnownHostsFile=/dev/null"
-
-          # Use earlier hashed bundles as delta bases. Keep incomplete files off the live paths.
-          publish() {
-            local attempt status
-            for attempt in 1 2 3; do
-              echo "Uploading $* (attempt $attempt/3)"
-              if rsync -rcpz --fuzzy --partial-dir=.rsync-partial --timeout=120 \
-                  --outbuf=L --info=progress2,name1 --stats "$@" "$WEBGL_SSH_TARGET" | tr '\r' '\n'; then
-                return 0
-              else
-                status=$?
-              fi
-              case "$status" in
-                10|12|30|35|255) ;;
-                *) return "$status" ;;
-              esac
-              if (( attempt < 3 )); then sleep 10; fi
-            done
-            return "$status"
-          }
-          publish --exclude=/index.html site/
-          publish site/index.html
