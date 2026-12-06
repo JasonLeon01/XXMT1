@@ -21,11 +21,36 @@ Ludork 源码项目。包含主塔入口、地上 20 层、地下 25 层和魔�
 ./bin/Debug/Main
 ```
 
+## GitHub 手动打包
+
+将 [Package XXMT1](.github/workflows/package-game.yml) 放到默认分支后，打开 **Actions → Package XXMT1 → Run workflow**，选择要构建的分支并运行。只有手动触发会打包。三个任务共用同一次 Ludork 主分支导出的 BuildTools，按 `Main.proj` 的版本号构建 Release。可在本次运行的 **Artifacts** 下载，保留 7 天。
+
+| 产物 | 使用方式 |
+| --- | --- |
+| macOS ARM64 | 解压 ZIP 后运行 `.app`。默认使用临时签名，配置 Developer ID 后可签名并公证。 |
+| Windows x64 | 完整解压 ZIP，运行根目录的 `Main.exe`。可选签名同时覆盖启动器和 `Binaries/Main.exe`。 |
+| WebGL | 将 ZIP 内容解压到静态网站根目录，通过 HTTP 或 HTTPS 打开。包含虚拟摇杆，在移动设备上进入地图后触摸左下方使用。 |
+
+在仓库 **Settings → Secrets and variables → Actions → Secrets → New repository secret** 逐项添加。下表中证书和私钥均填写文件内容的单行 Base64，密码和 ID 填原文。在 macOS 上可用 `base64 -i 文件路径 | pbcopy` 复制编码结果。
+
+| Secret | 填写内容 |
+| --- | --- |
+| `LUDORK_ACTIONS_TOKEN` | 默认尝试使用本次运行的 GitHub 令牌。若跨仓库读取失败，填能读取 `JasonLeon01/Ludork` 的细粒度 PAT，授予该仓库 **Actions → Read-only**。 |
+| `MACOS_SIGNING_CERTIFICATE` | 从钥匙串导出的 Developer ID Application 证书及私钥，单个身份的 `.p12`。 |
+| `MACOS_SIGNING_CERTIFICATE_PASSWORD` | 导出该 `.p12` 时设置的密码。 |
+| `APP_STORE_CONNECT_PRIVATE_KEY` | App Store Connect 团队 API 密钥的 `AuthKey_….p8`。 |
+| `APP_STORE_CONNECT_KEY_ID` | 上述密钥的 Key ID。 |
+| `APP_STORE_CONNECT_ISSUER_ID` | 同一团队的 Issuer ID。 |
+| `WINDOWS_SIGNING_CERTIFICATE` | 含代码签名私钥的 `.pfx` 文件。 |
+| `WINDOWS_SIGNING_CERTIFICATE_PASSWORD` | 该 `.pfx` 的密码。 |
+
+每个平台的证书和密码成对填写。macOS 公证另需同时填写三项 `APP_STORE_CONNECT_*`，成功后自动装订并验证票据。留空整组即可跳过对应操作，缺少组内必需项会使该平台任务失败。WebGL 无需签名。若上游工具已过期，可在 Ludork 的 `main` 分支运行 **Export Editor** 或 **Export Package**，待两端工具上传完成后重试。
+
 ## 操作
 
 标题页可选择「读取存档」进入已保存的楼层，或在其下一项「游戏设置」调整设置。方向键和手柄方向键移动。开场剧情播放完后，可用 Enter、Space、手柄 A 或点按画面继续。
 
-移动端和 WebGL 打包时可勾选 **Enable Virtual Joystick**。地图中按住屏幕左下角的摇杆并拖动即可沿四个方向行走。手机竖持或锁定竖屏时，网页版会在页面内横向显示；转动设备可继续当前游戏。
+移动端和 WebGL 打包时可勾选 **Enable Virtual Joystick**。地图中按住屏幕左下角的摇杆并拖动即可沿四个方向行走。网页版把摇杆放在左侧黑边，空间不足时等比缩放整个游戏画面，保持 HUD 内各栏的原始位置。手机竖持或锁定竖屏时，网页版会在页面内横向显示，转动设备可继续当前游戏。
 
 当前内测版按住 P 可切换到 10 倍速，松开恢复按下前的速度。发布时可在 `Data/Configs/Gameplay.json` 中将 `playtestFastForward` 设为 `false` 关闭快捷键。
 
