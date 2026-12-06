@@ -1974,7 +1974,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.11538461538461539,
+            "time": 0.39039246467817895,
             "position": [
               0,
               0
@@ -1984,7 +1984,8 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 0.313469387755102
         },
         {
           "type": "sound",
@@ -2002,23 +2003,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.6153846153846154,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 3,
-          "startFrame": {
-            "time": 0.7307692307692307,
+            "time": 0.8903924646781789,
             "position": [
               0,
               0
@@ -2029,46 +2014,7 @@
               1
             ]
           },
-          "endFrame": {
-            "time": 0.7692307692307693,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 3,
-          "startFrame": {
-            "time": 0.8461538461538461,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "endFrame": {
-            "time": 0.8846153846153846,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
+          "originalDuration": 0.313469387755102
         },
         {
           "type": "sound",
@@ -2086,23 +2032,7 @@
             ]
           },
           "endFrame": {
-            "time": 1.0,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 3,
-          "startFrame": {
-            "time": 1.0769230769230769,
+            "time": 1.2750078492935635,
             "position": [
               0,
               0
@@ -2113,46 +2043,7 @@
               1
             ]
           },
-          "endFrame": {
-            "time": 1.1153846153846154,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 3,
-          "startFrame": {
-            "time": 1.1923076923076923,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "endFrame": {
-            "time": 1.2307692307692308,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
+          "originalDuration": 0.313469387755102
         },
         {
           "type": "sound",
@@ -2170,23 +2061,7 @@
             ]
           },
           "endFrame": {
-            "time": 1.3846153846153846,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 37,
-          "startFrame": {
-            "time": 1.4230769230769231,
+            "time": 1.9208477237048667,
             "position": [
               0,
               0
@@ -2197,186 +2072,7 @@
               1
             ]
           },
-          "endFrame": {
-            "time": 1.4615384615384615,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 37,
-          "startFrame": {
-            "time": 1.5,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "endFrame": {
-            "time": 1.5384615384615385,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 37,
-          "startFrame": {
-            "time": 1.5769230769230769,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "endFrame": {
-            "time": 1.6153846153846154,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 37,
-          "startFrame": {
-            "time": 1.6538461538461537,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "endFrame": {
-            "time": 1.6923076923076923,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 37,
-          "startFrame": {
-            "time": 1.7307692307692308,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "endFrame": {
-            "time": 1.7692307692307692,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 37,
-          "startFrame": {
-            "time": 1.8076923076923077,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "endFrame": {
-            "time": 1.8461538461538463,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "type": "sound",
-          "asset": 37,
-          "startFrame": {
-            "time": 1.8846153846153846,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "endFrame": {
-            "time": 1.9230769230769231,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          }
+          "originalDuration": 0.5746938775510204
         },
         {
           "type": "sound",
@@ -2394,7 +2090,7 @@
             ]
           },
           "endFrame": {
-            "time": 2.0,
+            "time": 2.536232339089482,
             "position": [
               0,
               0
@@ -2404,7 +2100,99 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 0.5746938775510204
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 3,
+          "startFrame": {
+            "time": 0.7307692307692307,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 1.0442386185243326,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.313469387755102
+        },
+        {
+          "type": "sound",
+          "asset": 3,
+          "startFrame": {
+            "time": 1.0769230769230769,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 1.390392464678179,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.313469387755102
+        },
+        {
+          "type": "sound",
+          "asset": 37,
+          "startFrame": {
+            "time": 1.4230769230769231,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 1.9977708006279435,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.5746938775510204
         },
         {
           "type": "sound",
@@ -2422,7 +2210,7 @@
             ]
           },
           "endFrame": {
-            "time": 2.076923076923077,
+            "time": 2.6131554160125585,
             "position": [
               0,
               0
@@ -2432,13 +2220,18 @@
               1,
               1
             ]
-          }
-        },
+          },
+          "originalDuration": 0.5746938775510204
+        }
+      ]
+    },
+    {
+      "timeSegments": [
         {
           "type": "sound",
-          "asset": 37,
+          "asset": 3,
           "startFrame": {
-            "time": 2.1153846153846154,
+            "time": 0.8461538461538461,
             "position": [
               0,
               0
@@ -2450,7 +2243,7 @@
             ]
           },
           "endFrame": {
-            "time": 2.1538461538461537,
+            "time": 1.159623233908948,
             "position": [
               0,
               0
@@ -2460,7 +2253,66 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 0.313469387755102
+        },
+        {
+          "type": "sound",
+          "asset": 3,
+          "startFrame": {
+            "time": 1.1923076923076923,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 1.5057770800627943,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.313469387755102
+        },
+        {
+          "type": "sound",
+          "asset": 37,
+          "startFrame": {
+            "time": 1.5769230769230769,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 2.1516169544740973,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.5746938775510204
         },
         {
           "type": "sound",
@@ -2478,7 +2330,7 @@
             ]
           },
           "endFrame": {
-            "time": 2.230769230769231,
+            "time": 2.7670015698587127,
             "position": [
               0,
               0
@@ -2488,7 +2340,103 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 0.5746938775510204
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 37,
+          "startFrame": {
+            "time": 1.5,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 2.07469387755102,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.5746938775510204
+        },
+        {
+          "type": "sound",
+          "asset": 37,
+          "startFrame": {
+            "time": 2.1153846153846154,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 2.690078492935636,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.5746938775510204
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 37,
+          "startFrame": {
+            "time": 1.6538461538461537,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 2.2285400313971744,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.5746938775510204
         },
         {
           "type": "sound",
@@ -2506,7 +2454,7 @@
             ]
           },
           "endFrame": {
-            "time": 2.3076923076923075,
+            "time": 3.3924960753532183,
             "position": [
               0,
               0
@@ -2516,7 +2464,41 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 1.123265306122449
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 37,
+          "startFrame": {
+            "time": 1.7307692307692308,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 2.305463108320251,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.5746938775510204
         },
         {
           "type": "sound",
@@ -2534,7 +2516,7 @@
             ]
           },
           "endFrame": {
-            "time": 2.4615384615384617,
+            "time": 2.9455259026687597,
             "position": [
               0,
               0
@@ -2544,7 +2526,74 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 0.5224489795918368
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 37,
+          "startFrame": {
+            "time": 1.8076923076923077,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 2.382386185243328,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.5746938775510204
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 37,
+          "startFrame": {
+            "time": 1.8846153846153846,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 2.459309262166405,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.5746938775510204
         }
       ]
     }

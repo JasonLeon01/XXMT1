@@ -2,20 +2,21 @@
 
 The export directory supplies original sprite frames. The blank directory holds
 a generated text-free rendering for glyph extraction. Use --panel-only when
-updating just the battle and timing windows.
+updating just the battle and timing windows. Animation import uses ffprobe
+to measure the MP3 files in Assets/Sounds/Flash.
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
-
 from ui import digest, isolate_ink, outline_rect, remove_text, solid_rect, tiled_floor
-
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "Assets/System/Battle"
@@ -227,12 +228,50 @@ def combo_events(kind):
     return sorted(events, key=lambda event: event["time"])
 
 
+def effect_segment(assets, kind, asset, frame, x=0, y=0):
+    if asset not in assets:
+        assets.append(asset)
+    segment = {"type": kind, "asset": assets.index(asset)}
+    for offset, key in enumerate(("startFrame", "endFrame")):
+        segment[key] = {"time": (frame + offset) / 26, "position": [x, y], "rotation": 0, "scale": [1, 1]}
+    return segment
+
+
+def sound_duration(asset):
+    path = ROOT / asset.removeprefix("/Game/")
+    info = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+        "stream=sample_rate:frame=nb_samples", "-of", "json", str(path),
+    ]))
+    samples = sum(frame["nb_samples"] for frame in info["frames"])
+    if not samples:
+        raise ValueError(f"No audio samples in {path}")
+    return samples / int(info["streams"][0]["sample_rate"])
+
+
+def sound_tracks(assets, audio, durations):
+    tracks = [[]]
+    for sound in audio:
+        start = sound["startFrame"]["time"]
+        duration = durations[assets[sound["asset"]]]
+        sound["originalDuration"] = duration
+        sound["endFrame"]["time"] = start + duration
+        for track in tracks:
+            if not track or track[-1]["endFrame"]["time"] <= start:
+                track.append(sound)
+                break
+        else:
+            tracks.append([sound])
+    return tracks
+
+
 def import_effects(export, xml, clips=CLIPS):
     EFFECTS.mkdir(parents=True, exist_ok=True)
     locale = original_captions()
     miss_art = "Miss_" + locale["BATTLE_MISSED"].encode().hex() + "_"
     tags = ET.parse(xml).getroot().find("tags")
     sprites = {int(t.get("spriteId")): t for t in tags if t.get("type") == "DefineSpriteTag"}
+    effects = []
     for kind, (sprite, (origin_x, origin_y), spans) in clips.items():
         sounds = {}
         f = 1
@@ -250,26 +289,28 @@ def import_effects(export, xml, clips=CLIPS):
             for f in range(start, min(end, int(sprites[sprite].get("frameCount"))) + 1):
                 im = Image.open(export / f"sprites/DefineSprite_{sprite}/{f}.png").convert("RGBA")
                 bounds = im.getbbox()
-                def segment(t, asset, x=0, y=0):
-                    if asset not in assets:
-                        assets.append(asset)
-                    seg = {"type": t, "asset": assets.index(asset)}
-                    for offset, key in enumerate(("startFrame", "endFrame")):
-                        seg[key] = dict(time=(f - start + offset) / 26, position=[x, y], rotation=0, scale=[1, 1])
-                    return seg
                 if bounds:
                     frame = im.crop(bounds)
                     name = f"{miss_art if kind == 'Miss' else kind}{f}.png"
                     frame.save(EFFECTS / name)
                     x = origin_x / 20 + (bounds[0] + bounds[2]) / 2
                     y = origin_y / 20 + (bounds[1] + bounds[3]) / 2
-                    picture.append(segment("frame", ANIMATION_PATH + name, x, y))
+                    picture.append(effect_segment(assets, "frame", ANIMATION_PATH + name, f - start, x, y))
                 if f in sounds:
-                    sound = segment("sound", f"/Game/Assets/Sounds/Flash/{sounds[f]}.mp3")
-                    audio.append(sound)
+                    asset = f"/Game/Assets/Sounds/Flash/{sounds[f]}.mp3"
+                    audio.append(effect_segment(assets, "sound", asset, f - start))
             name = "Battle" + kind + str(start)
-            write(ROOT / f"Data/Animations/{name}.json", {"type": "animation", "name": name, "frameRate": 26,
-                  "assets": assets, "timeLines": [{"timeSegments": picture}, {"timeSegments": audio}], "timeTags": combo_events(kind)})
+            effects.append((name, kind, assets, picture, audio))
+
+    files = sorted({assets[s["asset"]] for _, _, assets, _, audio in effects for s in audio})
+    durations = {}
+    if files:
+        with ThreadPoolExecutor(max_workers=min(len(files), os.cpu_count() or 1)) as pool:
+            durations = dict(zip(files, pool.map(sound_duration, files)))
+    for name, kind, assets, picture, audio in effects:
+        tracks = [picture, *sound_tracks(assets, audio, durations)]
+        write(ROOT / f"Data/Animations/{name}.json", {"type": "animation", "name": name, "frameRate": 26,
+              "assets": assets, "timeLines": [{"timeSegments": track} for track in tracks], "timeTags": combo_events(kind)})
 
 
 if __name__ == "__main__":
