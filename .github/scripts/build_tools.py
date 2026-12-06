@@ -1,4 +1,4 @@
-"""Select one successful Ludork main build and verify its platform archives."""
+"""Use matching BuildTools for a full build or just the requested platform."""
 
 import hashlib
 import json
@@ -19,26 +19,26 @@ def api(endpoint):
     )
 
 
-def verified_run(run_id, sha):
+def verified_run(run_id, sha, platforms):
     run = api(f"runs/{run_id}")
+    workflows = {".github/workflows/export-editor.yml", ".github/workflows/export-package.yml"}
+    if len(platforms) == 1:
+        system = platforms[0].split("-")[0]
+        workflows.update(f".github/workflows/export-{kind}-{system}.yml" for kind in ("editor", "package"))
     if (
         run["conclusion"] == "success"
         and run["head_repository"]["full_name"] == REPOSITORY
         and run["event"] in ("push", "schedule", "workflow_dispatch")
         and run["head_sha"] == sha
         and run["head_branch"] == "main"
-        and run["path"]
-        in (
-            ".github/workflows/export-editor.yml",
-            ".github/workflows/export-package.yml",
-        )
+        and run["path"] in workflows
     ):
         print(f"Using {REPOSITORY}@{sha} from {run['html_url']}")
         return True
     return False
 
 
-def select():
+def select(platforms=PLATFORMS):
     # A scheduled export may finish successfully without producing any tools.
     page = 1
     candidates = {}
@@ -52,16 +52,16 @@ def select():
             match = re.fullmatch(
                 r"Ludork-BuildTools-([\w-]+)-([0-9a-f]{40})\.tar\.gz", artifact["name"]
             )
-            if not match or match[1] not in PLATFORMS or match[2] != sha:
+            if not match or match[1] not in platforms or match[2] != sha:
                 continue
             run_id = source["id"]
-            pair = candidates.setdefault(run_id, {})
-            pair[match[1]] = {"id": artifact["id"], "digest": artifact["digest"]}
-            if len(pair) == len(PLATFORMS) and verified_run(run_id, sha):
-                return pair
+            archives = candidates.setdefault(run_id, {})
+            archives[match[1]] = {"id": artifact["id"], "digest": artifact["digest"]}
+            if len(archives) == len(platforms) and verified_run(run_id, sha, platforms):
+                return archives
         if len(artifacts) < 100:
             raise SystemExit(
-                "No matching BuildTools pair. Run Export Editor or Export Package on Ludork main."
+                f"No BuildTools for {', '.join(platforms)}. Run Export Editor or Export Package on Ludork main."
             )
         page += 1
 
@@ -85,8 +85,13 @@ def install(artifact):
 
 if __name__ == "__main__":
     if sys.argv[1] == "select":
-        pair = select()
+        archives = select()
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-            print("archives=" + json.dumps(pair), file=output)
+            print("archives=" + json.dumps(archives), file=output)
     else:
-        install(json.loads(os.environ["ARCHIVE"]))
+        archive = os.environ.get("ARCHIVE")
+        if archive:
+            install(json.loads(archive))
+        else:
+            platform = sys.argv[2]
+            install(select((platform,))[platform])

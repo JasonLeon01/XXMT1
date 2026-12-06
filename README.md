@@ -23,7 +23,9 @@ Ludork 源码项目。包含主塔入口、地上 20 层、地下 25 层和魔�
 
 ## GitHub 手动打包
 
-将 [Package XXMT1](.github/workflows/package-game.yml) 放到默认分支后，打开 **Actions → Package XXMT1 → Run workflow**，选择要构建的分支并运行。只有手动触发会打包。三个任务共用同一次 Ludork 主分支导出的 BuildTools，使用与 ProjectMT3 一致的 `--dev` 参数，在 `Main.proj` 版本号后附加构建时间。可在本次运行的 **Artifacts** 下载，保留 7 天。
+在 **Actions** 选择工作流，点击 **Run workflow** 并选择分支。只更新网站时，选 [Package WebGL](.github/workflows/package-webgl.yml) 和 `main`，构建成功后会使用 `webgl` 环境的 SSH 凭据自动部署。其他分支仅生成 WebGL 包。
+
+[Package Windows x64](.github/workflows/package-windows.yml) 和 [Package macOS ARM64](.github/workflows/package-macos.yml) 可分别运行。[Package XXMT1 (All)](.github/workflows/package-game.yml) 会共用同一次 Ludork 导出的 BuildTools 并行执行以上三个工作流，WebGL 的部署规则相同。各平台使用 `--dev` 参数，在 `Main.proj` 版本号后附加构建时间。产物可在本次运行的 **Artifacts** 下载，保留 7 天。
 
 | 产物 | 使用方式 |
 | --- | --- |

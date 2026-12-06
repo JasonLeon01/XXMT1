@@ -1,0 +1,120 @@
+name: Package WebGL
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      archive:
+        description: BuildTools archive selected by the all-platform workflow
+        type: string
+        default: ''
+    secrets:
+      LUDORK_ACTIONS_TOKEN:
+        required: false
+      # Supplied by the webgl environment on the deployment job.
+      WEBGL_SSH_TARGET:
+        required: false
+      WEBGL_SSH_KEY:
+        required: false
+      WEBGL_KNOWN_HOSTS:
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: package-xxmt1-webgl-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  webgl:
+    name: Package WebGL
+    runs-on: macos-15
+    timeout-minutes: 180
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Download and verify BuildTools
+        env:
+          GH_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN || github.token }}
+          ARCHIVE: ${{ inputs.archive }}
+        run: python .github/scripts/build_tools.py install macos-arm64
+
+      - name: Install Emscripten 7.0.0
+        run: |
+          sdk="$RUNNER_TEMP/emsdk"
+          git clone --depth 1 --branch 7.0.0 https://github.com/emscripten-core/emsdk.git "$sdk"
+          "$sdk/emsdk" install 7.0.0
+          "$sdk/emsdk" activate 7.0.0
+      - name: Build and verify WebGL with virtual joystick
+        run: |
+          "$RUNNER_TEMP/ludork/BuildTools/Toolchain/ludork-pack" web-pack --dev --compile-lua \
+            --enable-virtual-joystick --emsdk "$RUNNER_TEMP/emsdk" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/dist"
+          bash .github/scripts/webgl.sh
+
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: XXMT1-webgl-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PACKAGE_PATH }}
+          if-no-files-found: error
+          retention-days: 7
+          include-hidden-files: true
+
+  deploy-webgl:
+    name: Deploy WebGL over SSH
+    needs: webgl
+    if: github.ref == 'refs/heads/main'
+    environment: webgl
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.webgl.outputs.artifact }}
+          merge-multiple: true
+          path: site
+      - name: Publish resources before switching the entry page
+        shell: bash
+        env:
+          WEBGL_SSH_TARGET: ${{ secrets.WEBGL_SSH_TARGET }}
+          WEBGL_SSH_KEY: ${{ secrets.WEBGL_SSH_KEY }}
+          WEBGL_KNOWN_HOSTS: ${{ secrets.WEBGL_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$WEBGL_SSH_TARGET$WEBGL_SSH_KEY$WEBGL_KNOWN_HOSTS" ]]; then
+            echo "::notice::SSH deployment is not configured. The WebGL artifact is available for download."
+            exit 0
+          fi
+          : "${WEBGL_SSH_TARGET:?}" "${WEBGL_SSH_KEY:?}" "${WEBGL_KNOWN_HOSTS:?}"
+          # Use xxmt1/ for normal SSH, or ./ for an rrsync key restricted to that directory.
+          if [[ ! "$WEBGL_SSH_TARGET" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*@[a-zA-Z0-9.-]+:(xxmt1|\.)/$ ]]; then
+            echo "::error::Expected user@host:xxmt1/ or a directory-restricted user@host:./"
+            exit 1
+          fi
+          test -s site/index.html
+          for ext in js wasm data; do
+            files=(site/Main.*."$ext")
+            [[ ${#files[@]} == 1 && -s "${files[0]}" ]] || exit 1
+            grep -Fq "\"Main.$ext\":\"${files[0]#site/}\"" site/index.html
+          done
+
+          umask 077
+          keys=$(mktemp -d "$RUNNER_TEMP/ssh.XXXXXXXX")
+          trap 'rm -rf "$keys"' EXIT
+          printf '%s\n' "$WEBGL_SSH_KEY" | tr -d '\r' > "$keys/key"
+          printf '%s\n' "$WEBGL_KNOWN_HOSTS" > "$keys/known_hosts"
+          unset WEBGL_SSH_KEY WEBGL_KNOWN_HOSTS
+          ssh-keygen -y -P '' -f "$keys/key" >/dev/null
+          export RSYNC_RSH="ssh -F /dev/null -i $keys/key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$keys/known_hosts -o GlobalKnownHostsFile=/dev/null"
+          # rsync replaces files by rename. Keep earlier hashed files for clients still loading them.
+          sync=(rsync -rcp --timeout=120)
+          "${sync[@]}" --exclude=/index.html site/ "$WEBGL_SSH_TARGET"
+          "${sync[@]}" site/index.html "$WEBGL_SSH_TARGET"
