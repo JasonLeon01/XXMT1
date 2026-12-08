@@ -36,7 +36,7 @@ Ludork 源码项目。包含主塔入口、地上 20 层、地下 25 层和魔�
 | --- | --- |
 | macOS ARM64 | 解压 ZIP 后运行 `.app`。需要下表的六项 Apple 凭据完成 Developer ID 签名和公证。 |
 | Windows x64 | 完整解压 ZIP，运行根目录的 `Main.exe`。 |
-| WebGL | 将 ZIP 内容解压到静态网站根目录，通过 HTTP 或 HTTPS 打开。包含虚拟摇杆，在移动设备上进入地图后触摸左下方使用。 |
+| WebGL | 将 ZIP 内容解压到静态网站根目录，推荐通过 HTTPS 打开。包含虚拟摇杆，在移动设备上进入地图后触摸左下方使用。 |
 
 在仓库 **Settings → Secrets and variables → Actions → Secrets → New repository secret** 逐项添加。下表中证书和私钥均填写文件内容的单行 Base64，密码和 ID 填原文。在 macOS 上可用 `base64 -i 文件路径 | pbcopy` 复制编码结果。
 
@@ -53,6 +53,8 @@ Ludork 源码项目。包含主塔入口、地上 20 层、地下 25 层和魔�
 Windows 和 WebGL 均无需签名凭据。Apple 凭据缺失时仅 macOS 任务会失败。若上游工具已过期，可在 Ludork 的 `main` 分支运行 **Export Editor** 或 **Export Package**，待两端工具上传完成后重试。
 
 ## 操作
+
+在新标签页直接打开[新新魔塔网页版](https://xxmt1.ludork.com/)。iOS 27 的 WebKit 可能在明文 HTTP 页面禁用即时编译，导致移动和上下楼卡顿。HTTP 与 HTTPS 的存档相互独立，之前在 [HTTP 版](http://xxmt1.ludork.com/) 保存的进度仍需从原地址读取。
 
 标题页可选择「读取存档」进入已保存的楼层，或在其下一项「游戏设置」调整设置。方向键和手柄方向键移动。开场剧情播放完后，可用 Enter、Space、手柄 A 或点按画面继续。
 
