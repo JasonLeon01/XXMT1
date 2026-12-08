@@ -4,9 +4,9 @@
 
 ---@type table<string, Source.Configs.Tutorial.Entry>
 local Tutorial = {
-    Map01Menu = {
-        rect = sf.IntRect.new(16, 16, 32, 32),
-        text = "{TUTORIAL_MAP01_MENU}"
+    WebMenu = {
+        rect = sf.IntRect.new(33, 32, 40, 44),
+        text = "{TUTORIAL_WEB_MENU}"
     },
     Map01Stairs = {
         rect = sf.IntRect.new(352, 32, 32, 32),

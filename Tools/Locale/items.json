@@ -1,19 +1,19 @@
 {
   "INV_ENEMY_BOOK": {
     "zh_CN": "心镜",
-    "zh_ZHIE": "心镜"
+    "zh_ZHIE": "み描"
   },
   "INV_ENEMY_BOOK_DESC": {
     "zh_CN": "按‘D’键可以知道怪物的能力",
-    "zh_ZHIE": "按‘D’键可以知道怪物的能力"
+    "zh_ZHIE": "'D'龄笵┣"
   },
   "INV_TELEPORT": {
     "zh_CN": "黄金色羽根",
-    "zh_ZHIE": "黄金色羽根"
+    "zh_ZHIE": "独︹π"
   },
   "INV_TELEPORT_DESC": {
     "zh_CN": "按'F'键可启动飞行功能",
-    "zh_ZHIE": "按'F'键可启动飞行功能"
+    "zh_ZHIE": "'F'龄币笆︽"
   },
   "INV_DOOR_SPELL": {
     "zh_CN": "随意门",
@@ -21,7 +21,7 @@
   },
   "INV_DOOR_SPELL_DESC": {
     "zh_CN": "按'T'使用",
-    "zh_ZHIE": "按'T'使用"
+    "zh_ZHIE": "'T'ㄏノ"
   },
   "INV_SWORD_PROOF": {
     "zh_CN": "神剑之证",
@@ -45,7 +45,7 @@
   },
   "INV_MAGIC_AMULET_DESC": {
     "zh_CN": "魔法师防御下降",
-    "zh_ZHIE": "魔法师防御下降"
+    "zh_ZHIE": "臸猭畍ň縨"
   },
   "INV_MYSTIC_KEY": {
     "zh_CN": "神秘之匙",
@@ -53,7 +53,7 @@
   },
   "INV_MYSTIC_KEY_DESC": {
     "zh_CN": "可打开17F的秘密通道?",
-    "zh_ZHIE": "可打开17F的秘密通道?"
+    "zh_ZHIE": "ゴ秨17F盞硄笵?"
   },
   "INV_CROSS": {
     "zh_CN": "十字架",
@@ -61,7 +61,7 @@
   },
   "INV_CROSS_DESC": {
     "zh_CN": "死后复活,体力2000",
-    "zh_ZHIE": "死后复活,体力2000"
+    "zh_ZHIE": "確,砰2000"
   },
   "INV_SAGE_SEAL": {
     "zh_CN": "镶有钻石的章",

@@ -6,14 +6,9 @@ from opencc import OpenCC
 
 LOCALE = Path(__file__).resolve().parents[1] / "Locale"
 SIMPLIFIED = OpenCC("t2s")
-# Only the item/badge names within these dynamic Flash pickup fields have
-# the Easter-egg spelling. The following instructions and numbers stay legible.
-DYNAMIC_NAMES = {
-    "DEPTH_MYSTIC_KEY": ("神秘之匙",),
-    "DEPTH_DOOR_GIFT": ("隨意門",),
-    "DEPTH_SAGE_II": ("增幅器", "賢者之証"),
-    "DEPTH_BRAVE_III": ("增幅器", "勇者之証"),
-    "DEPTH_AMULET": ("魔法護符",),
+# Flash assigns the complete pickup message to the dynamic itemname field.
+DYNAMIC_PICKUPS = {
+    "DEPTH_MYSTIC_KEY", "DEPTH_DOOR_GIFT", "DEPTH_SAGE_II", "DEPTH_BRAVE_III", "DEPTH_AMULET",
 }
 
 
@@ -33,10 +28,7 @@ def rows():
     for file in ("basement", "credits"):
         for key, original in json.loads((LOCALE / f"{file}.json").read_text()).items():
             chinese = SIMPLIFIED.convert(original)
-            egg = chinese
-            for name in DYNAMIC_NAMES.get(key, ()):
-                assert name in original
-                egg = egg.replace(SIMPLIFIED.convert(name), as_windows_gbk(name))
+            egg = as_windows_gbk(original) if key in DYNAMIC_PICKUPS else chinese
             yield [key, chinese, egg]
 
 

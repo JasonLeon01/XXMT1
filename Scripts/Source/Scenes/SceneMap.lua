@@ -109,6 +109,9 @@ function Scene:onCreate()
     end)
     local startMap = self.inst:getCurrentMapPath() or GameSystem.GetStartMap()
     self:gotoMapAndPos(startMap, nil, true)
+    if PLATFORM == "web" then
+        self._tutorials:request("WebMenu")
+    end
     LiveDebug.BindScene(self)
 end
 

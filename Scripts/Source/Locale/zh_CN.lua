@@ -612,6 +612,7 @@ return {
     ["TOWER_TEXT_1497"] = "$15就可以回复200体力\n需要吗?",
     ["TOWER_THIEF"] = "盗贼",
     ["TOWER_TWO_GEMS"] = "两颗红宝石,攻击力+4",
+    ["TUTORIAL_WEB_MENU"] = "点击左上角的头像可打开菜单。点击任意位置继续。",
     ["UPFLY"] = "上楼器",
     ["UPFLY_DESC"] = "可以传送到上一楼层。",
     ["WARRIOR"] = "战士",
