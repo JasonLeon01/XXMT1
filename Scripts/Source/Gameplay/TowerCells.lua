@@ -64,7 +64,7 @@ function TowerCells.ChooseBadge(scene, player, tile)
         overrides = { texturePath = "/Game/Assets/Characters/Tower/" .. form .. ".png", animatable = false }
     end
     local mirror = assert(Data.GenActorFromClassPath(MIRROR_BLUEPRINT, nil, overrides))
-    mirror:setMapPosition(position)
+    mirror:setMapPosition(sf.Vector2f.new(position:unpack()))
     mirror:setMapTag("TowerBadge" .. tile .. "_Mirror")
     local map = scene:getGameMap()
     local instance = scene:getGameInstance()
@@ -93,7 +93,7 @@ function TowerCells.ClearLargeMonster(scene, enemy, player)
         or player.direction ~= Engine.Direction.UP then
         return
     end
-    local origin = enemy:getMapPosition()
+    local origin = enemy:getMapCell()
     local size = scene:getGameMap():getSize()
     for y = math.max(0, origin.y - 2), origin.y do
         for x = math.max(0, origin.x - 1), math.min(size.x - 1, origin.x + 1) do

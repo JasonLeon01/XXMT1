@@ -3,7 +3,7 @@ local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local TowerInventory = require("Source.Gameplay.TowerInventory")
 local PlayerChangeKind = require("Enums.PlayerChangeKind")
-local GlobalData = require("Global.Data")
+local PlayerBlueprint = require("Source.PlayerBlueprint")
 local Data = require("Source.Data")
 local Battler = require("Source.Battler")
 local Effects = require("Source.Gameplay.Effects")
@@ -11,19 +11,18 @@ local TowerStatus = require("Source.Gameplay.TowerStatus")
 local TowerFieldEffects = require("Source.Gameplay.TowerFieldEffects")
 local GeneralDataGraphAbility = require("Source.Gameplay.GeneralDataGraphAbility")
 local LocaleCore = require("Source.Locale.Core")
-local EventKey = require("Enums.EventKey")
+local MotaEventKey = require("Enums.MotaEventKey")
 local GameplayConstants = require("Source.Configs.GameplayConstants")
 local GeneralDataKey = require("Enums.GeneralDataKey")
 local PlayerNameValidationError = require("Enums.PlayerNameValidationError")
+local MotaActor = require("Source.MapActors.MotaActor")
 
 local GameplayEffectSpec = GlobalCore.GameplayEffectSpec
 local GameplayEventData = GlobalCore.GameplayEventData
 local Character = Engine.Character
 local Input = Engine.Input
-local UP_KEYS = Input.getUpKeys()
-local DOWN_KEYS = Input.getDownKeys()
-local LEFT_KEYS = Input.getLeftKeys()
-local RIGHT_KEYS = Input.getRightKeys()
+---@type { up: Engine.InputActionKey[], down: Engine.InputActionKey[], left: Engine.InputActionKey[], right: Engine.InputActionKey[] } | nil
+local movementKeys
 
 ---@param player Source.MapActors.Player.Player
 ---@param kind   string
@@ -32,10 +31,10 @@ local function publishPlayerChanged(player, kind, name)
     if player:getLoading() then
         return
     end
-    Engine.publish(EventKey.PlayerChanged, {
+    Engine.publish(MotaEventKey.PlayerChanged, {
         owner = player,
         kind = kind,
-        name = name
+        name = name,
     })
 end
 
@@ -112,9 +111,25 @@ function Player:applyInitialEquipment()
 end
 
 function Player:_onArrivedAtMapCell()
-    local position = self:getMapPosition()
-    self._movementSpecialPath[#self._movementSpecialPath + 1] = position:copy()
+    local position = self:getMapCell()
+    self._movementSpecialPath[#self._movementSpecialPath + 1] = position
     TowerFieldEffects.OnArrive(self, position)
+end
+
+function Player:MapMove(offset)
+    if not self:getMoveEnabled() then
+        return false
+    end
+    local moved = MotaActor.MapMove(self, offset)
+    if not moved then
+        self:setMovementPresentation(self:isMoving(), sf.Vector2f.new(offset.x, offset.y))
+    end
+    return moved
+end
+
+function Player:update(delta)
+    self:setMovementPresentation(self:isMoving(), self:getVelocity())
+    super(Player, self).update(delta)
 end
 
 function Player:consumeMovementSpecialPath()
@@ -184,13 +199,14 @@ end
 
 ---@return sf.Vector2i | nil
 function Player:_getContinueMoveOffset()
-    if self:isInRoute() then
+    if self:isInRoute() or self:getForbiddenMoving() then
         return nil
     end
-    if self:getForbiddenMoving() or self:_isSceneInputBlocked() then
+    local offset = getHeldKeyboardMoveOffset() or self._virtualJoystickMoveOffset
+    if offset == nil or self:_isSceneInputBlocked() then
         return nil
     end
-    return getHeldKeyboardMoveOffset() or self._virtualJoystickMoveOffset
+    return offset
 end
 
 function Player:setVirtualJoystickMoveOffset(offset)
@@ -199,22 +215,30 @@ end
 
 ---@return sf.Vector2i | nil
 function getHeldKeyboardMoveOffset()
-    if Input.isActionHeld(UP_KEYS) then
+    if movementKeys == nil then
+        movementKeys = {
+            up = Input.getUpKeys(),
+            down = Input.getDownKeys(),
+            left = Input.getLeftKeys(),
+            right = Input.getRightKeys(),
+        }
+    end
+    if Input.isActionHeld(movementKeys.up) then
         local offset = sf.Vector2i.new(0, -1)
         ---@cast offset sf.Vector2i
         return offset
     end
-    if Input.isActionHeld(DOWN_KEYS) then
+    if Input.isActionHeld(movementKeys.down) then
         local offset = sf.Vector2i.new(0, 1)
         ---@cast offset sf.Vector2i
         return offset
     end
-    if Input.isActionHeld(LEFT_KEYS) then
+    if Input.isActionHeld(movementKeys.left) then
         local offset = sf.Vector2i.new(-1, 0)
         ---@cast offset sf.Vector2i
         return offset
     end
-    if Input.isActionHeld(RIGHT_KEYS) then
+    if Input.isActionHeld(movementKeys.right) then
         local offset = sf.Vector2i.new(1, 0)
         ---@cast offset sf.Vector2i
         return offset
@@ -223,7 +247,7 @@ function getHeldKeyboardMoveOffset()
 end
 
 function Player:asDict()
-    local position = self:getMapPosition()
+    local position = self:getStepOriginCell()
     local bases = self:getAbilitySystemComponent():getNumericAttributeBases()
     return {
         playerClass = self._classPath,
@@ -234,17 +258,14 @@ function Player:asDict()
         items = copy(self._items),
         equips = copy(self._equips),
         equipInfo = copy(self._equipInfo),
-        states = Effects.GetStateStacks(self)
+        states = Effects.GetStateStacks(self),
     }
 end
 
 function Player.InitPlayer(playerPath, applyInitialEquipment)
-    local actor = assert(GlobalData.GenActorFromClassPath(playerPath, "PLAYER"), "Player blueprint class is missing")
-    ---@cast actor Source.MapActors.Player.Player
-    actor:setClassPath(playerPath)
+    local actor = PlayerBlueprint.Create(playerPath)
     actor:setAnimatable(true, true)
     actor:setCollisionEnabled(true)
-    assert(actor:hasGraph(), "Player blueprint graph is missing")
     if applyInitialEquipment ~= false then
         actor:applyInitialEquipment()
         actor:addItem("KEY_Y", 1)
@@ -271,25 +292,23 @@ function Player:restoreFromData(data)
             "Saved player customName must be trimmed and contain at most %d graphemes", Player.MAX_NAME_GRAPHEMES
         )
     )
+    local abilitySystem = self:getAbilitySystemComponent()
+    for name in pairs(abilitySystem:getNumericAttributeBases()) do
+        assert(Class.hasOwnField(data.attr, name), "Saved player is missing numeric attribute Base: " .. name)
+    end
     self._customName = data.customName
     self.tag = data.tag
-    local positionX = data.position[1]
-    local positionY = data.position[2]
-    ---@cast positionX integer
-    ---@cast positionY integer
-    local position = sf.Vector2u.new(positionX, positionY)
-    ---@cast position sf.Vector2u
-    self:setMapPosition(position)
+    PlayerBlueprint.RestorePosition(self, data.position)
     self._loading = true
     self:_clearEquipmentEffects()
     Effects.ClearStates(self)
-    self:getAbilitySystemComponent():setNumericAttributeBases(data.attr)
+    abilitySystem:setNumericAttributeBases(data.attr)
     -- Older saves could retain a pending hit after retreat, before weakness had settled.
     if data.attr.STATUS == TowerStatus.WEAKENING then
         TowerStatus.CureWeakness(self)
     end
     for itemID in pairs(self._items) do
-        self:getAbilitySystemComponent():removeAbilitiesBySource("Item." .. itemID)
+        abilitySystem:removeAbilitiesBySource("Item." .. itemID)
     end
     self._items = deepcopy(data.items)
     self._equips = deepcopy(data.equips)
@@ -410,7 +429,7 @@ function Player:_setEquippedItem(slot, equipID, executeGraph)
     local effect = Effects.CreateEquipmentEffect(equipID, slot, equipData.attrPlus)
     local eventData = createPlayerEvent(self, GameplayConstants.EQUIPMENT_EQUIP_EVENT, {
         equipID = equipID,
-        slot = slot
+        slot = slot,
     })
     local handle = self
         :getAbilitySystemComponent()
@@ -494,4 +513,4 @@ function Player:_isSceneInputBlocked()
     return scene ~= nil and scene:isInputBlocked()
 end
 
-return class(Player, Character, Battler)
+return class(Player, MotaActor, Character, Battler)

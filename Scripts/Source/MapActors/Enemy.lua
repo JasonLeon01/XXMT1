@@ -38,7 +38,7 @@ local operationExpressions = {
     ["/"] = "current / value",
     ["//"] = "current // value",
     ["%"] = "current % value",
-    ["**"] = "current ^ value"
+    ["**"] = "current ^ value",
 }
 
 ---@class Source.MapActors.Enemy
@@ -49,7 +49,7 @@ Enemy.DefeatShatterEffectEnabled = false
 Enemy._componentTypes = componentTypes
 Enemy.childActorComp = ChildActorComponent.new({
     className = "Source.MapActors.EnemyDamageText",
-    relativePosition = sf.Vector2f.new(0.0, 0.0)
+    relativePosition = sf.Vector2f.new(0.0, 0.0),
 })
 Enemy.collisionEnabled = true
 Enemy.animatable = true
@@ -57,7 +57,7 @@ Enemy.animateWithoutMoving = true
 Enemy.afterBattleVarChanges = {}
 
 function Enemy:init(texture, rect, tag)
-    Actor.init(self, texture, rect, tag)
+    super(Enemy, self).init(texture, rect, tag)
     self:_normaliseChildActorComp()
     local attributes = Data.CreateGeneralAttributeSet(GeneralDataKey.Enemy, self.ID)
     Battler.init(self, attributes)
@@ -119,7 +119,7 @@ function Enemy:_preparePostBattle(player, scene)
         ),
         Effects.CreateInstantModifierSpec(
             "Combat.Reward.Exp", "EXP", GlobalCore.GameplayModifier.OPERATION_ADD, self.attributes.EXP, eventData
-        )
+        ),
     }
     local playerAbilitySystem = player:getAbilitySystemComponent()
     for _, effectSpec in ipairs(effectSpecs) do
@@ -130,7 +130,7 @@ function Enemy:_preparePostBattle(player, scene)
         rebornEnemy = rebornEnemy,
         droppedActors = droppedActors,
         spawnLayer = spawnLayer,
-        effectSpecs = effectSpecs
+        effectSpecs = effectSpecs,
     }
 end
 

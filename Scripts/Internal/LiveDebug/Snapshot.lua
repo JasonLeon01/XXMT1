@@ -48,7 +48,7 @@ end
 ---@param value sf.Vector2f
 ---@return number[]
 local function vector(value)
-    return { value.x, value.y }
+    return { value:unpack() }
 end
 
 ---@param value sf.Color
@@ -72,7 +72,7 @@ local function light(actor, view)
         position = { position.x - view.x * cellSize, position.y - view.y * cellSize },
         colour = colour(component.lightColour),
         radius = component.lightRadius,
-        intensity = 1
+        intensity = 1,
     }
 end
 
@@ -86,34 +86,38 @@ local function fog(settings)
         scale = settings.scale,
         velocity = vector(settings.velocity),
         turbulence = settings.turbulence,
-        seed = settings.seed
+        seed = settings.seed,
     }
 end
 
----@param actor Engine.Actor
----@param view  Internal.LiveDebug.View
+---@param actor        Engine.Actor
+---@param view         Internal.LiveDebug.View
+---@param cellPosition sf.Vector2i
 ---@return Internal.LiveDebug.Visual
-local function visual(actor, view)
+local function visual(actor, view, cellPosition)
     local rectangle = actor:getTextureRect()
+    local left, top = rectangle.position:unpack()
+    local width, height = rectangle.size:unpack()
     local texture = actor:getTexture()
     local position = actor:getPosition()
-    local cellPosition = actor:getMapPosition()
     local translation = actor:getTranslation()
     local cellSize = Engine.GetCellSize()
     return {
         texturePath = texture ~= nil and GlobalCore.TextureManager.getPath(texture) or "",
-        textureRect = { rectangle.position.x, rectangle.position.y, rectangle.size.x, rectangle.size.y },
+        textureRect = { left, top, width, height },
+        isCharacter = Class.isInstance(actor, Engine.Character),
         translation = {
             position.x - cellPosition.x * cellSize + translation.x,
-            position.y - cellPosition.y * cellSize + translation.y
+            position.y - cellPosition.y * cellSize + translation.y,
         },
         scale = vector(actor:getScale()),
         origin = vector(actor:getOrigin()),
         rotation = actor:getRotation():asDegrees(),
         visible = actor:isVisibleInHierarchy(),
+        surfaceProperties = actor.surfaceProperties:asDict(),
         material = actor:getMaterial(),
-        materialParameters = deepcopy(actor.materialParameters),
-        light = light(actor, view)
+        materialParameters = actor.materialParameters,
+        light = light(actor, view),
     }
 end
 
@@ -122,8 +126,8 @@ function Snapshot.FindActor(id, view)
     if actor == nil or actor:isDestroyed() or actor:getMap() ~= view.gameMap then
         return nil
     end
-    local position = actor:getMapPosition()
     if view.region ~= nil then
+        local position = actor:getMapCell()
         if position.x < view.x or position.y < view.y
             or position.x >= view.x + view.width or position.y >= view.y + view.height then
             return nil
@@ -145,7 +149,7 @@ function Snapshot.Actors(view)
             return
         end
         seen[actor] = true
-        local position = actor:getMapPosition()
+        local position = actor:getMapCell()
         local layer = view.gameMap:getActorLayer(actor) or inheritedLayer
         if layer == nil then
             layer = view.tilemap:getLayerNameList()[1]
@@ -164,7 +168,7 @@ function Snapshot.Actors(view)
                 runtimeId = actorId(actor),
                 parentRuntimeId = parent ~= nil and actorId(parent) or nil,
                 position = { position.x - view.x, position.y - view.y },
-                visual = visual(actor, view)
+                visual = visual(actor, view, position),
             }
         end
         for _, child in ipairs(actor:getChildren()) do
@@ -210,7 +214,6 @@ function Snapshot.Map(view, actors)
             visible = layer:getVisible(),
             tiles = tiles,
             autoTiles = autoTiles,
-            material = data.material
         }
     end
     local worldSize = view.gameMap:getSize()
@@ -228,7 +231,7 @@ function Snapshot.Map(view, actors)
         fog = fog(view.gameMap:getFogSettings()),
         renderOrigin = view.region ~= nil and { view.x, view.y } or nil,
         renderWorldSize = view.region ~= nil and { worldSize.x, worldSize.y } or nil,
-        regionFog = regionSettings ~= nil and fog(regionSettings) or nil
+        regionFog = regionSettings ~= nil and fog(regionSettings) or nil,
     }
 end
 

@@ -61,7 +61,7 @@ function View:init(instance)
         StatusBorderTopRight = assert(self.instance:requireControl("StatusBorderTopRight")),
         TopWall = assert(self.instance:requireControl("TopWall")),
         UpperCounterStone = assert(self.instance:requireControl("UpperCounterStone")),
-        YellowKeyIcon = assert(self.instance:requireControl("YellowKeyIcon"))
+        YellowKeyIcon = assert(self.instance:requireControl("YellowKeyIcon")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Parts.Shared.TowerHUDFrame
     self.controls = controls

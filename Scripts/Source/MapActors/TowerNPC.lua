@@ -1,6 +1,5 @@
 local Item = require("Enums.GeneralData.Item")
 local Engine = require("Engine")
-local GlobalCore = require("GlobalCore")
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local Player = require("Source.MapActors.Player")
 local Pickup = require("Source.Utils.Pickup")
@@ -95,7 +94,7 @@ local function offer(actor, scene, player, speaker, text, price, changes, tip, p
             end
             local gold = player:getAttr("GOLD", true)
             if gold < price then
-                GlobalCore.AudioManager.playSound(GameSystem.GetBuzzerSE())
+                GameSystem.PlaySE(GameSystem.GetBuzzerSE())
                 choose()
                 return
             end
@@ -104,7 +103,7 @@ local function offer(actor, scene, player, speaker, text, price, changes, tip, p
                 bases[attr] = player:getAttr(attr, true) + delta
             end
             player:getAbilitySystemComponent():setNumericAttributeBases(bases)
-            GlobalCore.AudioManager.playSound(permanent and GameSystem.GetGetSE() or GameSystem.GetShopSE())
+            GameSystem.PlaySE(GameSystem.GetConfigValue("Audio", permanent and "getSE" or "shopSE"))
             if not permanent then
                 removeActor(actor, scene)
             end

@@ -1,7 +1,6 @@
 local Item = require("Enums.GeneralData.Item")
 local TowerTools = require("Source.Gameplay.TowerTools")
 local Engine = require("Engine")
-local GlobalCore = require("GlobalCore")
 local WindowTransitionProfile = require("Enums.WindowTransitionProfile")
 local GameSystem = require("Source.System")
 local Data = require("Source.Data")
@@ -14,7 +13,6 @@ local View = require("Internal.UI.WindowItem")
 local ItemRowController = require("Source.Windows.WindowItem.ItemRow.Controller")
 local WindowSelectable = require("Internal.UIBase.WindowSelectable")
 
-local AudioManager = GlobalCore.AudioManager
 local TextLayout = Engine.TextLayout
 ---@type fun(value: string): string
 local LOC = LocaleCore.ApplyStringLocaleFormat
@@ -137,7 +135,7 @@ function Controller:refreshItems()
             iconTexture = IconTexture.Load(member.icon or ""),
             usable = usable,
             cost = cost,
-            count = count
+            count = count,
         })
         local cell = rowUI.ui.root
         cell:addConfirmCallback(self:bindCallback(Controller.useSelectedItem))
@@ -185,18 +183,18 @@ function Controller:useSelectedItem()
         local scene = map:getScene()
         ---@cast scene Source.Scenes.SceneMap.SceneMap
         if TowerTools.Target(scene, itemID == Item.TowerDoorSpell and "Door" or "Sword") == nil then
-            AudioManager.playSound(GameSystem.GetBuzzerSE())
+            GameSystem.PlaySE(GameSystem.GetBuzzerSE())
             return
         end
     end
-    AudioManager.playSound(GameSystem.GetDecisionSE())
+    GameSystem.PlaySE(GameSystem.GetDecisionSE())
     local result = self:getPlayer():activateItem(itemID)
     assert(result.ok, "Item Ability failed: " .. tostring(result.code))
     self:close(self:bindCallback(Controller.onItemUsed))
 end
 
 function Controller:closeByCancel()
-    AudioManager.playSound(GameSystem.GetCancelSE())
+    GameSystem.PlaySE(GameSystem.GetCancelSE())
     self:close(self:bindCallback(Controller.notifyClosed))
 end
 

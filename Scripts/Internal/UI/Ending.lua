@@ -82,7 +82,7 @@ function View:init(instance)
         Symbol1777 = assert(self.instance:requireControl("Symbol1777")),
         Symbol1777Text = assert(self.instance:requireControl("Symbol1777Text")),
         Symbol1778 = assert(self.instance:requireControl("Symbol1778")),
-        Symbol1778Text = assert(self.instance:requireControl("Symbol1778Text"))
+        Symbol1778Text = assert(self.instance:requireControl("Symbol1778Text")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Ending
     self.controls = controls

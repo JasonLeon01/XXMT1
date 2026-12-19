@@ -2,7 +2,7 @@
 
 Ludork 源码项目。包含主塔入口、地上 20 层、地下 25 层和魔塔 10 层，共 56 张地图。地下路线通往原作的两种结局。游戏使用原 SWF 的 570×410 逻辑画布、32 像素格和简体中文。地图、角色、蓝图、界面和战斗在 Ludork 中运行。
 
-当前引擎版本对应 Ludork 提交 `48b0ebcdef375e6744b3d8babc36102a54512663`。
+当前引擎对应 Ludork 提交 `ea328da9c0c47d6fcef0fc2ac38f000e981f9a55`。本项目是单机游戏，进度保存在本机或浏览器中。WebGL 只需静态托管，不需要游戏服务端。
 
 ## 运行
 
@@ -14,12 +14,22 @@ Ludork 源码项目。包含主塔入口、地上 20 层、地下 25 层和魔�
 ./bin/Debug/Main
 ```
 
-从源码重新构建时，可使用同级 Ludork 源码仓库的工具链：
+从项目根目录使用已初始化的 Ludork 源码仓库构建。以下命令按本机目录结构设置路径，在其他位置可设置环境变量 `LUDORK`。
 
 ```sh
-../Ludork/.tools/Toolchain/ludork-build native-build . Debug --tools-directory ../Ludork/.tools
+LUDORK="${LUDORK:-$HOME/Development/Ludork}"
+PROJECT="$PWD"
+"$LUDORK/.tools/Toolchain/ludork-build" native-build "$PROJECT" Debug --tools-directory "$LUDORK/.tools"
+(cd "$LUDORK" && dotnet run --project Ludork.csproj -- --export-project "$PROJECT")
 ./bin/Debug/Main
 ```
+
+## 同步 Ludork
+
+- 以 `Game/` 为运行时基础，按需合并 `GameTemplates/MOTA/` 的客户端代码。保留 XXMT1 的 `Scripts/Entry.lua`、WebGL 外壳、地图、界面和玩法。不要引入模板里的示例账号、排行榜或 `Server/`。
+- 地图公共生命周期由 `Source.Scenes.MapSceneBase` 管理。上下楼、传送记录和楼层预览在 `Scripts/Source/Mota/`，地图事件与战斗仍由 XXMT1 的 `Tower*` 模块处理。格子坐标使用 `getMapCell()`，移动时写入 `setMapPosition` 的坐标使用 `sf.Vector2f`。
+- 使用编辑器导出更新蓝图、公共函数、通用数据和材质的 `compiledContent`。保留可编辑图和生成结果，一起纳入版本控制。修改导入脚本后也要重新导出。打包工具只在构建副本中剥离图数据并编译 Lua。
+- 存档沿用 XXMT1 的版本 2。读取版本 1 时先转换道具记录，再恢复玩家和地图。旧版独立楼层存档允许缺少 `worldMovedActors`。测试请使用独立的应用名和存档副本。
 
 ## GitHub 打包与发布
 

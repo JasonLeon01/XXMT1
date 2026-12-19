@@ -12,7 +12,7 @@ local offsets = {
     [Engine.Direction.UP] = { 0, -1 },
     [Engine.Direction.DOWN] = { 0, 1 },
     [Engine.Direction.LEFT] = { -1, 0 },
-    [Engine.Direction.RIGHT] = { 1, 0 }
+    [Engine.Direction.RIGHT] = { 1, 0 },
 }
 
 local function floorKey(scene)
@@ -44,7 +44,7 @@ function TowerTools.Target(scene, kind)
     if offset == nil or TowerTools.Count(scene, kind) < 0 then
         return nil
     end
-    local pos = player:getMapPosition()
+    local pos = player:getMapCell()
     local target = sf.Vector2i.new(pos.x + offset[1], pos.y + offset[2])
     if target.x < 0 or target.y < 0 or target.x >= 11 or target.y >= 11 then
         return nil
@@ -66,7 +66,7 @@ function TowerTools.Target(scene, kind)
         if floor == "Basement_25" then
             local princess = map:getActorByTag("TowerDepthPrincess")
             if princess ~= nil and not princess:isDestroyed()
-                and princess:isVisibleInHierarchy() and princess:getMapPosition() == target then
+                and princess:isVisibleInHierarchy() and princess:getMapCell() == target then
                 return target, princess
             end
         end
@@ -93,7 +93,7 @@ function TowerTools.Use(scene, kind)
     local path = kind == "Door" and "Data.Blueprints.Tower.Doors.BP_Door50"
         or "Data.Blueprints.Tower.Monsters.BP_Monster32"
     local actor = assert(Data.GenActorFromClassPath(path))
-    actor:setMapPosition(target)
+    actor:setMapPosition(sf.Vector2f.new(target.x, target.y))
     -- Repeated casts at the same coordinate must remain distinct save records.
     local map = scene:getGameMap()
     local instance = scene:getGameInstance()

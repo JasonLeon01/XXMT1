@@ -24,7 +24,7 @@ end
 ---@param playerPosition sf.Vector2i
 ---@param scene          Source.Gameplay.GameplayScene
 local function doBlockadeRetreat(enemy, playerPosition, scene)
-    local enemyPosition = enemy:getMapPosition()
+    local enemyPosition = enemy:getMapCell()
     local offset = sf.Vector2i.new(
         math.sign(enemyPosition.x - playerPosition.x), math.sign(enemyPosition.y - playerPosition.y)
     )
@@ -45,7 +45,7 @@ local function queryEnemy(enemy, player, playerPosition, previewContext)
     if enemy:isDestroyed() or not enemy:isVisibleInHierarchy() then
         return {}
     end
-    local enemyPosition = enemy:getMapPosition()
+    local enemyPosition = enemy:getMapCell()
     local damage
     if previewContext == nil then
         damage = MotaBattleAbility.CalculateDamagePerRound(enemy, player)
@@ -141,7 +141,7 @@ function MovementSpecials.Preview(enemies, player, playerPosition, ignoredEnemie
     ---@type dict<tuple<integer>, { enemy: Source.MapActors.Enemy, damage: integer }>
     local positionMap = dict()
     for _, candidate in ipairs(flankEnemies) do
-        local enemyPosition = candidate.enemy:getMapPosition()
+        local enemyPosition = candidate.enemy:getMapCell()
         local offsetX = enemyPosition.x - playerPosition.x
         local offsetY = enemyPosition.y - playerPosition.y
         ---@cast offsetX integer
@@ -233,14 +233,18 @@ function MovementSpecials.Commit(player, pathPositions)
     end
     local animationLength = 0.0
     local playerPosition = player:getPosition()
-    local seenEnemies = {}
+    ---@type table<Source.MapActors.Enemy, number>
+    local damageTimes = {}
+    ---@type number | nil
+    local damageTime
     for _, source in ipairs(allSources) do
-        if not seenEnemies[source.enemy] then
-            seenEnemies[source.enemy] = true
-            local animation = source.enemy:playAttackAnimationAt(scene, playerPosition)
-            if animation ~= nil then
-                animationLength = math.max(animationLength, animation:getVisualDuration())
-            end
+        if damageTimes[source.enemy] == nil then
+            local _, duration, time = source.enemy:playAttackAnimationAt(scene, playerPosition)
+            damageTimes[source.enemy] = time
+            animationLength = math.max(animationLength, duration)
+        end
+        if source.damage > 0 then
+            damageTime = math.min(damageTime or math.huge, damageTimes[source.enemy])
         end
     end
     local eventData = GameplayEventData.new(
@@ -249,7 +253,7 @@ function MovementSpecials.Commit(player, pathPositions)
     Effects.ApplyInstantModifier(
         player, "Movement.HazardDamage", "HP", GlobalCore.GameplayModifier.OPERATION_ADD, -totalDamage, eventData
     )
-    gameMap:addDamageText(tostring(totalDamage), player:getPosition(), player)
+    scene:showDamageText(player, totalDamage, damageTime or 0)
     if player.attributes.HP <= 0 then
         scene:requestGameOver(player, animationLength)
     end
@@ -261,7 +265,7 @@ end
 
 function MovementSpecials.NotifyPlayerMovementFinished(player, pathPositions)
     if not bool(pathPositions) then
-        pathPositions = { player:getMapPosition() }
+        pathPositions = { player:getMapCell() }
     end
     return MovementSpecials.Commit(player, pathPositions)
 end

@@ -28,7 +28,7 @@ function View:init(instance)
         TopRim = assert(self.instance:requireControl("TopRim")),
         Total = assert(self.instance:requireControl("Total")),
         TotalText7Ink_37ac52a4 = assert(self.instance:requireControl("TotalText7Ink_37ac52a4")),
-        TotalText7Text = assert(self.instance:requireControl("TotalText7Text"))
+        TotalText7Text = assert(self.instance:requireControl("TotalText7Text")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Init
     self.controls = controls

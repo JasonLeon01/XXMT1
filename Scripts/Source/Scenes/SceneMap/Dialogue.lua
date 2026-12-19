@@ -1,10 +1,10 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
+local Blueprint = require("Global.Blueprint")
 local LazyWindow = require("Internal.UIBase.LazyWindow")
 local LocaleCore = require("Source.Locale.Core")
 
 local AudioManager = GlobalCore.AudioManager
-local Node = Engine.Node
 ---@type fun(value: string): string
 local LOC = LocaleCore.ApplyStringLocaleFormat
 
@@ -39,7 +39,7 @@ local function createLocaleContext(instance, name, localeArgs, localVars)
         name = name,
         localeArgs = copy(localeArgs or {}),
         localVars = copy(localVars),
-        instanceVars = copy(instance:getVariables())
+        instanceVars = copy(instance:getVariables()),
     }
 end
 
@@ -112,9 +112,9 @@ function Dialogue:init(scene)
     end)
 end
 
-function Dialogue.CaptureLocalVars(nodeFunction)
-    local refLocal = Node.getRefLocal(nodeFunction)
-    if not bool(refLocal) or refLocal.__activeNodeFunction__ ~= nodeFunction then
+function Dialogue.CaptureLocalVars()
+    local refLocal = Blueprint.Locals()
+    if refLocal == nil then
         return {}
     end
     local result = {}
@@ -141,7 +141,7 @@ local function speakerPresentation(actor, player, cursorX)
         lower = hero,
         animated = actor ~= nil and actor.animatable and not hero,
         interval = actor ~= nil and actor.switchInterval or 4 / 26,
-        cursorX = cursorX or 64
+        cursorX = cursorX or 64,
     }
 end
 
@@ -154,7 +154,7 @@ function Dialogue:showMessage(name, message, refActor, localeArgs, localVars)
     local source = {
         kind = "message",
         context = createLocaleContext(self._scene:getGameInstance(), name, localeArgs, localVars),
-        content = message
+        content = message,
     }
     local formattedName, formattedMessage = formatMessage(source)
     local window = self._window:get()
@@ -162,19 +162,14 @@ function Dialogue:showMessage(name, message, refActor, localeArgs, localVars)
     self._operation = operation
     self._restoreMovement = restoreMove
     self._localeSource = source
-    window:setMessage(
-        speakerPresentation(refActor, self._scene:getPlayer()),
-        formattedName,
-        formattedMessage,
-        function ()
-            if self._operation ~= operation then
-                return
-            end
-            self._operation = nil
-            release(self)
-            operation:complete(true)
+    window:setMessage(speakerPresentation(refActor, self._scene:getPlayer()), formattedName, formattedMessage, function ()
+        if self._operation ~= operation then
+            return
         end
-    )
+        self._operation = nil
+        release(self)
+        operation:complete(true)
+    end)
     return operation
 end
 
@@ -199,7 +194,9 @@ function Dialogue:showVoiceMessage(name, message, voiceFileName, refActor, minDi
     return operation
 end
 
-function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX, purchase)
+function Dialogue:showSelection(
+    name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX, purchase
+)
     self:cancel()
     if allowCancel == nil then
         allowCancel = true
@@ -212,7 +209,7 @@ function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs
         kind = "selection",
         context = createLocaleContext(self._scene:getGameInstance(), name, localeArgs, localVars),
         question = question or "",
-        content = copy(options)
+        content = copy(options),
     }
     local formattedName, formattedQuestion, formattedOptions = formatSelection(source)
     local window = self._window:get()
@@ -222,23 +219,16 @@ function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs
     self._localeSource = source
     local presentation = speakerPresentation(refActor, self._scene:getPlayer(), cursorX)
     presentation.purchase = purchase
-    window:setSelection(
-        presentation,
-        formattedName,
-        formattedQuestion,
-        formattedOptions,
-        allowCancel,
-        function ()
-            if self._operation ~= operation then
-                return
-            end
-            local result = window:getSelectionResult()
-            assert(result ~= nil, "Selection finished without a result")
-            self._operation = nil
-            release(self)
-            operation:complete(result)
+    window:setSelection(presentation, formattedName, formattedQuestion, formattedOptions, allowCancel, function ()
+        if self._operation ~= operation then
+            return
         end
-    )
+        local result = window:getSelectionResult()
+        assert(result ~= nil, "Selection finished without a result")
+        self._operation = nil
+        release(self)
+        operation:complete(result)
+    end)
     return operation
 end
 

@@ -17,7 +17,7 @@ function Scene:onCreate()
     GlobalCore.AudioManager.stopMusic("BGM")
     GlobalCore.AudioManager.stopSound()
     local timeline = Engine.loadData("./Data/Flash/Endings.json")
-    assert(type(timeline) == "table" and timeline.credits ~= nil, "Invalid ending timeline")
+    assert(Class.isInstance(timeline, "table") and timeline.credits ~= nil, "Invalid ending timeline")
     ---@cast timeline table<string, Source.Scenes.SceneEnding.Phase>
     self._timeline = timeline
     self._elapsed = 0

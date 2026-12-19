@@ -1,4 +1,4 @@
-local Input = require("Engine").Input
+local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local GlobalFunctions = require("GlobalFunctions")
 local Logging = require("Global.Utils.Logging")
@@ -8,6 +8,7 @@ local SceneTitleController = require("Source.Scenes.SceneTitle.Controller")
 local LazyWindow = require("Internal.UIBase.LazyWindow")
 local SaveLoadCloseReason = require("Enums.SaveLoadCloseReason")
 
+local Input = Engine.Input
 local Display = GlobalCore.Display
 local SceneManager = GlobalCore.SceneManager
 local Transition = GlobalCore.Transition
@@ -107,7 +108,7 @@ function Scene:_openHomeWindow(handle)
     end
     -- A key or tap opening the window must not activate its first control.
     Input.isActionTriggered(Input.getConfirmKeys(), true)
-    AudioManager.playSound(SourceSystem.GetDecisionSE())
+    SourceSystem.PlaySE(SourceSystem.GetDecisionSE())
     self._inputSuspended = true
     self._ui:setHomeActive(false)
     handle:get():open()
@@ -159,7 +160,7 @@ function Scene:_startMapEntry(inst)
     if self._mapEntryTask ~= nil then
         return
     end
-    local cue = inst == nil and AudioManager.playSound(SourceSystem.GetDecisionSE()) or nil
+    local cue = inst == nil and SourceSystem.PlaySE(SourceSystem.GetDecisionSE()) or nil
     self:_stopTitleMusic()
     if PLATFORM ~= "web" then
         SceneManager.setScene(createMapScene(inst))
@@ -204,7 +205,7 @@ end
 
 ---@diagnostic disable-next-line: unused
 function Scene:exitGame()
-    AudioManager.playSound(SourceSystem.GetDecisionSE())
+    SourceSystem.PlaySE(SourceSystem.GetDecisionSE())
     GlobalSystem.exit()
 end
 

@@ -55,7 +55,7 @@ def make_blueprints(blueprint, artwork, cell_attrs):
             events["nodeGraph"]["onCollision"] = {
                 "nodes": [
                     {
-                        "nodeFunction": "GlobalFunctions.Scene.OpenShop",
+                        "nodeFunction": "GlobalFunctions.Mota.OpenShop",
                         "params": [["KEY_Y", "KEY_B", "KEY_R"], False, None],
                         "pos": [0, 0],
                     },

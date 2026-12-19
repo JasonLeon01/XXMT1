@@ -54,7 +54,7 @@ function View:init(instance)
         SpeechPortraitBorderLeft = assert(self.instance:requireControl("SpeechPortraitBorderLeft")),
         SpeechPortraitBorderRight = assert(self.instance:requireControl("SpeechPortraitBorderRight")),
         SpeechPortraitBorderTop = assert(self.instance:requireControl("SpeechPortraitBorderTop")),
-        WindowFrame = assert(self.instance:requireControl("WindowFrame"))
+        WindowFrame = assert(self.instance:requireControl("WindowFrame")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowMessage
     self.controls = controls
@@ -62,7 +62,7 @@ function View:init(instance)
         ChoicePanel = self:own(ChildView1.new(assert(self.instance:requireAsset("ChoicePanel")))),
         SpeechPanel = self:own(ChildView1.new(assert(self.instance:requireAsset("SpeechPanel")))),
         WindowChrome = self:own(ChildView2.new(assert(self.instance:requireAsset("WindowChrome")))),
-        WindowPauseMark = self:own(ChildView3.new(assert(self.instance:requireAsset("WindowPauseMark"))))
+        WindowPauseMark = self:own(ChildView3.new(assert(self.instance:requireAsset("WindowPauseMark")))),
     }
     ---@cast assets Internal.UIBase.GeneratedAssets.WindowMessage
     self.assets = assets

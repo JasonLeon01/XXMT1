@@ -350,7 +350,7 @@ def shop_graph(event):
         ]
         actor_pin = 0
     nodes = [
-        {"nodeFunction": "GlobalFunctions.Scene." + function, "params": params, "pos": [0, 0]},
+        {"nodeFunction": "GlobalFunctions.Mota." + function, "params": params, "pos": [0, 0]},
         {"nodeFunction": "GlobalFunctions.Utils.SELF", "params": [], "pos": [-640, 280]},
     ]
     links = [{"left": 1, "right": 0, "leftOutPin": 0, "rightInPin": actor_pin, "linkType": "Params"}]

@@ -21,11 +21,13 @@ function View:init(instance)
         Prompt = assert(self.instance:requireControl("Prompt")),
         Quit = assert(self.instance:requireControl("Quit")),
         Return = assert(self.instance:requireControl("Return")),
-        Root = assert(self.instance:requireControl("Root"))
+        Root = assert(self.instance:requireControl("Root")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.GameOver
     self.controls = controls
-    local assets = { PromptSurface = self:own(ChildView1.new(assert(self.instance:requireAsset("PromptSurface")))) }
+    local assets = {
+        PromptSurface = self:own(ChildView1.new(assert(self.instance:requireAsset("PromptSurface")))),
+    }
     ---@cast assets Internal.UIBase.GeneratedAssets.GameOver
     self.assets = assets
 end

@@ -1,5 +1,6 @@
 local Engine = require("Engine")
 local EventKey = require("Enums.EventKey")
+local MotaEventKey = require("Enums.MotaEventKey")
 local Item = require("Enums.GeneralData.Item")
 local FlashUI = require("Source.Windows.FlashUI")
 local Locale = require("Source.Locale.Core")
@@ -11,14 +12,28 @@ local localize = Locale.ApplyStringLocaleFormat
 
 ---@class Source.Windows.PlayerAttrHUD.Controller
 local Controller = {}
-Controller.refreshEvents = { EventKey.PlayerChanged, EventKey.AbilitySystemChanged, EventKey.LocaleChanged }
+Controller.refreshEvents = { MotaEventKey.PlayerChanged, MotaEventKey.AbilitySystemChanged, EventKey.LocaleChanged }
 
 local RESOURCE_FRAME = {
-    "ResourceIconBackground", "UpperCounterStone", "LowerCounterStone", "QuantityStone", "YellowKeyIcon", "BlueKeyIcon",
-    "RedKeyIcon", "CoinIcon", "ResourceBorderPenEnd", "ResourceBorder"
+    "ResourceIconBackground",
+    "UpperCounterStone",
+    "LowerCounterStone",
+    "QuantityStone",
+    "YellowKeyIcon",
+    "BlueKeyIcon",
+    "RedKeyIcon",
+    "CoinIcon",
+    "ResourceBorderPenEnd",
+    "ResourceBorder",
 }
 local RESOURCE_VALUES = {
-    "HudText135Ink_4148bced", "HudText135Text", "yellowkey", "bluekey", "redkey", "gold", "RemoteShop"
+    "HudText135Ink_4148bced",
+    "HudText135Text",
+    "yellowkey",
+    "bluekey",
+    "redkey",
+    "gold",
+    "RemoteShop",
 }
 local RESOURCE_ORIGIN = sf.Vector2f.new(31, 255)
 local RESOURCE_SIZE = sf.Vector2f.new(132, 131)
@@ -64,7 +79,7 @@ local statusLabels = {
     [0] = "TOWER_STATUS_NORMAL",
     "TOWER_STATUS_POISON",
     "TOWER_STATUS_WEAK",
-    "TOWER_STATUS_WEAKENING"
+    "TOWER_STATUS_WEAKENING",
 }
 
 function Controller:_refreshStatus()

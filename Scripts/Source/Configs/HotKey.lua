@@ -1,10 +1,22 @@
 local SceneMap = require("Source.Scenes.SceneMap")
 
+---@cast SceneMap Source.Scenes.SceneMap.SceneMap & Class.ClassType<Source.Scenes.SceneMap.SceneMap>
+
+---@class Source.Configs.HotKey.Binding
+---@field Scene                Class.ClassType<Source.Scenes.SceneMap.SceneMap>
+---@field Filter               string[] | nil
+---@field FunctionWhenPressed  (fun(scene: Source.Scenes.SceneMap.SceneMap): boolean | nil) | nil
+---@field FunctionWhenReleased (fun(scene: Source.Scenes.SceneMap.SceneMap): boolean | nil) | nil
+
+---@param onPress?   fun(scene: Source.Scenes.SceneMap.SceneMap): boolean | nil
+---@param onRelease? fun(scene: Source.Scenes.SceneMap.SceneMap): boolean | nil
+---@return Source.Configs.HotKey.Binding
 local function binding(onPress, onRelease)
     return { Scene = SceneMap, Filter = { "casual" }, FunctionWhenPressed = onPress, FunctionWhenReleased = onRelease }
 end
 
-return {
+---@type table<sf.Keyboard.Key, Source.Configs.HotKey.Binding>
+local HotKey = {
     [sf.Keyboard.Key.L] = binding(SceneMap.openTowerCommands),
     [sf.Keyboard.Key.I] = binding(SceneMap.openItemUI),
     [sf.Keyboard.Key.Escape] = binding(SceneMap.openMenu),
@@ -23,5 +35,7 @@ return {
     end),
     [sf.Keyboard.Key.W] = binding(function (scene)
         return scene:openTowerItem("Sword")
-    end)
+    end),
 }
+
+return HotKey

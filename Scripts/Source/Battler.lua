@@ -1,10 +1,11 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local AbilitySystemChangeKind = require("Enums.AbilitySystemChangeKind")
+local MotaEventKey = require("Enums.MotaEventKey")
 local Data = require("Global.Data")
-local EventKey = require("Enums.EventKey")
 
 local AbilitySystemComponent = GlobalCore.AbilitySystemComponent
+local Animation = GlobalCore.Animation
 local AttributeSet = GlobalCore.AttributeSet
 
 local Battler = {}
@@ -25,10 +26,10 @@ local function onNumericAttributeChanged(oldValue, newValue, _change, battler, n
     if oldValue == newValue then
         return
     end
-    Engine.publish(EventKey.AbilitySystemChanged, {
+    Engine.publish(MotaEventKey.AbilitySystemChanged, {
         owner = battler,
         kind = AbilitySystemChangeKind.Attribute,
-        name = name
+        name = name,
     })
 end
 
@@ -73,15 +74,13 @@ end
 
 function Battler:playAttackAnimationAt(scene, targetPosition)
     if not bool(self.attributes.ANIMATION_KEY) then
-        return nil
+        return nil, 0, 0
     end
-    local animationData = Data.GetAnimation(self.attributes.ANIMATION_KEY)
-    local Animation = GlobalCore.Animation
-    local animation = Animation.new(animationData, true)
+    local animation = Animation.new(Data.GetAnimation(self.attributes.ANIMATION_KEY), true)
     local halfCell = Engine.GetCellSize() * 0.5
     animation:setPosition(sf.Vector2f.new(targetPosition.x + halfCell, targetPosition.y + halfCell))
     scene:addAnim(animation)
-    return animation
+    return animation, animation:getVisualDuration(), 0
 end
 
 return class(Battler)

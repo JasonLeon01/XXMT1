@@ -1,5 +1,4 @@
 local Engine = require("Engine")
-local GlobalCore = require("GlobalCore")
 local WindowTransitionProfile = require("Enums.WindowTransitionProfile")
 local GameSystem = require("Source.System")
 local CommandRowController = require("Internal.UIBase.CommandRow.Controller")
@@ -10,7 +9,6 @@ local WindowSelectable = require("Internal.UIBase.WindowSelectable")
 
 local Input = Engine.Input
 local Direction = Engine.FocusDirection
-local AudioManager = GlobalCore.AudioManager
 
 ---@param window Internal.UIBase.Ui.Window | nil
 ---@return boolean
@@ -28,7 +26,7 @@ end
 ---@class Source.Windows.WindowMenu.Controller
 local Controller = {
     _MENU_INDEX = { ITEM = 0, SAVE = 1 },
-    _SUB_MENU = { ITEM = "item", SAVE = "save", CONFIG = "config" }
+    _SUB_MENU = { ITEM = "item", SAVE = "save", CONFIG = "config" },
 }
 
 Controller.windowOptions = { hidden = true, returnButton = true, list = "MenuList", scroll = "MenuScrollBox" }
@@ -71,7 +69,7 @@ function Controller:onDirectionalKey(direction)
 end
 
 function Controller:open()
-    AudioManager.playSound(GameSystem.GetDecisionSE())
+    GameSystem.PlaySE(GameSystem.GetDecisionSE())
     self:getPlayer():setMoveEnabled(false)
     self.host:resetSelection()
     self:_syncReturnButtonSuppression()
@@ -120,7 +118,7 @@ local function switchSubMenu(controller, name)
     if saveBusy(controller) then
         return false
     end
-    AudioManager.playSound(GameSystem.GetDecisionSE())
+    GameSystem.PlaySE(GameSystem.GetDecisionSE())
     controller:_closeSubMenus(name)
     return true
 end
@@ -194,26 +192,26 @@ function Controller.CreateCommands(owner)
             localeKey = "MENU_ITEM",
             callback = function ()
                 owner:openInventory()
-            end
+            end,
         },
         {
             localeKey = "MENU_SAVE_FILE",
             callback = function ()
                 owner:openSaveLoad()
-            end
+            end,
         },
         {
             localeKey = "MENU_CONFIG",
             callback = function ()
                 owner:openConfig()
-            end
+            end,
         },
         {
             localeKey = "MENU_EXIT",
             callback = function ()
                 owner:exitGame()
-            end
-        }
+            end,
+        },
     }
 end
 
@@ -261,7 +259,7 @@ function Controller:_closeByCancel()
     if saveBusy(self) then
         return
     end
-    AudioManager.playSound(GameSystem.GetCancelSE())
+    GameSystem.PlaySE(GameSystem.GetCancelSE())
     self:close()
 end
 
@@ -270,7 +268,7 @@ function Controller:handleCancel()
         return
     end
     if self:_closeSubMenus() then
-        AudioManager.playSound(GameSystem.GetCancelSE())
+        GameSystem.PlaySE(GameSystem.GetCancelSE())
         return
     end
     self:_closeByCancel()

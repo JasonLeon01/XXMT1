@@ -47,11 +47,13 @@ function View:init(instance)
         Return = assert(self.instance:requireControl("Return")),
         Root = assert(self.instance:requireControl("Root")),
         Save = assert(self.instance:requireControl("Save")),
-        Sword = assert(self.instance:requireControl("Sword"))
+        Sword = assert(self.instance:requireControl("Sword")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowTowerCommands
     self.controls = controls
-    local assets = { RestartSurface = self:own(ChildView1.new(assert(self.instance:requireAsset("RestartSurface")))) }
+    local assets = {
+        RestartSurface = self:own(ChildView1.new(assert(self.instance:requireAsset("RestartSurface")))),
+    }
     ---@cast assets Internal.UIBase.GeneratedAssets.WindowTowerCommands
     self.assets = assets
 end

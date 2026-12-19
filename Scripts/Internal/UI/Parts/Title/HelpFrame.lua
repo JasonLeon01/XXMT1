@@ -18,7 +18,7 @@ function View:init(instance)
         Root = assert(self.instance:requireControl("Root")),
         Top = assert(self.instance:requireControl("Top")),
         TopLeft = assert(self.instance:requireControl("TopLeft")),
-        TopRight = assert(self.instance:requireControl("TopRight"))
+        TopRight = assert(self.instance:requireControl("TopRight")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Parts.Title.HelpFrame
     self.controls = controls

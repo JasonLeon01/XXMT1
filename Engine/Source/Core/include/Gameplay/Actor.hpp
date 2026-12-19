@@ -4,12 +4,12 @@
 
 #include <EngineRuntimeApi.hpp>
 #include <Filters/SoundFilter.hpp>
+#include <General/SurfaceProperties.hpp>
 #include <Gameplay/ActorMapService.hpp>
 #include <Gameplay/AutoSoundParams.hpp>
 #include <Gameplay/ActorUpdateBatch.hpp>
 #include <Runtime/Blueprint/BPBase.hpp>
 #include <Runtime/Async/AsyncOperation.hpp>
-#include <Runtime/NodeGraph/Graph.hpp>
 #include <Gameplay/Components/LightComponent.hpp>
 #include <Gameplay/Components/EmitterComponent.hpp>
 #include <Gameplay/Components/BillboardComponent.hpp>
@@ -57,8 +57,15 @@ public:
     BIND_PROPERTY()
     bool visible = true;
 
-    BIND_METHOD(property = "material", setter = "setMaterial",
-                default = "Data/Materials/Global/Standard.json",
+    BIND_METHOD(property = "surfaceProperties", type = "SurfaceProperties",
+                setter = "setSurfaceProperties", retain = true,
+                default = {hue = 0.0, opacity = 1.0, lightBlock = 0.0,
+                           lightingWeight = 1.0})
+    std::shared_ptr<SurfaceProperties> getSurfaceProperties() const;
+
+    void setSurfaceProperties(const SurfaceProperties& value);
+
+    BIND_METHOD(property = "material", setter = "setMaterial", default = "",
                 meta(PathRoot = "Data", PathVars = "Data/Materials",
                      PathFilter = "*.json"))
     const std::string& materialReference() const;
@@ -77,12 +84,6 @@ public:
 
     BIND_METHOD(outpins(default = nil))
     virtual void setCollisionEnabled(bool enabled);
-
-    BIND_METHOD(Pure = true)
-    virtual bool getPathfindingBlocks() const;
-
-    BIND_METHOD()
-    virtual void setPathfindingBlocks(bool blocks);
 
     BIND_METHOD(Pure = true)
     virtual bool isDestroyed() const;
@@ -106,7 +107,10 @@ public:
     virtual sf::Vector2f getRelativePosition() const;
 
     BIND_METHOD(Pure = true, returns = "pos")
-    virtual sf::Vector2i getMapPosition() const;
+    virtual sf::Vector2f getMapPosition() const;
+
+    BIND_METHOD(Pure = true, returns = "cell")
+    sf::Vector2i getMapCell() const;
 
     BIND_METHOD(Pure = true, defaults = {nil}, returns = "cells")
     virtual std::vector<sf::Vector2i> getOccupiedMapCells(
@@ -117,7 +121,7 @@ public:
         const sf::Vector2i& mapPosition) const;
 
     BIND_METHOD(Pure = true, returns = "pos")
-    virtual sf::Vector2i getRelativeMapPosition() const;
+    virtual sf::Vector2f getRelativeMapPosition() const;
 
     BIND_METHOD(Pure = true)
     virtual sf::FloatRect getLocalBounds() const;
@@ -132,15 +136,10 @@ public:
     virtual void setRelativePosition(const sf::Vector2f& position);
 
     BIND_METHOD(outpins(default = nil))
-    virtual void setMapPosition(const sf::Vector2u& position);
-
-    void setMapPosition(const sf::Vector2i& position);
-
-    BIND_METHOD(name = "setMapPosition", metadata = false)
-    void setMapPositionSigned(const sf::Vector2i& position);
+    virtual void setMapPosition(const sf::Vector2f& position);
 
     BIND_METHOD(outpins(default = nil))
-    virtual void setRelativeMapPosition(const sf::Vector2u& position);
+    virtual void setRelativeMapPosition(const sf::Vector2f& position);
 
     BIND_METHOD(outpins(default = nil))
     virtual void move(const sf::Vector2f& offset);
@@ -266,7 +265,10 @@ public:
     BIND_METHOD(metadata = false)
     sf::FloatRect getMaterialBounds() const;
 
-    BIND_METHOD(outpins(default = nil))
+    BIND_METHOD(outpins(default = nil),
+                meta(PathRoot = {material = "Data"},
+                     PathVars = {material = "Data/Materials"},
+                     PathFilter = {material = "*.json"}))
     virtual void setMaterial(const std::string& material);
 
     BIND_METHOD(Pure = true)
@@ -280,15 +282,6 @@ public:
 
     std::shared_ptr<const ludork::engine::materials::MaterialResource>
     getMaterialResource() const;
-
-    BIND_METHOD(outpins(default = nil))
-    virtual void setGraph(const std::shared_ptr<Graph>& graph);
-
-    BIND_METHOD(Pure = true)
-    virtual std::shared_ptr<Graph> getGraph() const;
-
-    BIND_METHOD(Pure = true)
-    virtual bool hasGraph() const;
 
     BIND_METHOD(Pure = true)
     virtual const std::string& getMapTag() const;
@@ -427,9 +420,6 @@ public:
     BIND_METHOD(outpins(default = nil))
     virtual void destroy();
 
-    BIND_METHOD(outpins(success = true, fail = false))
-    virtual bool MapMove(const sf::Vector2i& offset);
-
     BIND_METHOD(Pure = true, returns = "tickable")
     bool getTickable() const;
 
@@ -439,44 +429,11 @@ public:
     BIND_METHOD(Pure = true, returns = "intersects")
     bool intersects(const Actor& other) const;
 
-    BIND_METHOD(Pure = true, returns = "isMoving")
-    bool isMoving() const;
-
-    BIND_METHOD(Pure = true, returns = "isInRoute")
-    bool isInRoute() const;
-
-    BIND_METHOD(nonnull_return = true, defaults = {{}},
-                meta(MoveRouteVars = {"route"}), outpins(default = nil))
-    std::shared_ptr<AsyncOperation> setRoute(
-        const std::optional<std::vector<sf::Vector2i>>& route =
-            std::vector<sf::Vector2i>{});
-
-    BIND_METHOD(Pure = true, returns = "route")
-    std::optional<std::vector<sf::Vector2i>> getRoute() const;
-
     BIND_METHOD(metadata = false)
     void cancelAsyncOperations();
 
     BIND_METHOD(metadata = false)
     void trackAsyncOperation(const std::shared_ptr<AsyncOperation>& operation);
-
-    BIND_METHOD(Pure = true, returns = "moveEnabled")
-    bool getMoveEnabled() const;
-
-    BIND_METHOD(outpins(default = nil))
-    void setMoveEnabled(bool enabled);
-
-    /// \brief Cancel movement and snap to the nearest map cell.
-    ///
-    /// An interrupted step that enters a new cell dispatches overlap and
-    /// arrival callbacks once, after movement is cleared and occupancy is
-    /// updated. Stopping without entering a new cell does not dispatch arrival
-    /// callbacks.
-    BIND_METHOD(outpins(default = nil))
-    void stop();
-
-    BIND_METHOD(Pure = true, returns = "velocity")
-    std::optional<sf::Vector2f> getVelocity() const;
 
     BIND_METHOD(defaults = {nil, nil})
     static void BlueprintEvent(
@@ -505,12 +462,7 @@ public:
 
     const std::unordered_set<Actor*>& getDescendantActors() const;
 
-    bool blocksPassability() const;
-
 protected:
-    BIND_METHOD(metadata = false)
-    virtual void _superMove(const sf::Vector2f& offset);
-
     BIND_METHOD(metadata = false)
     virtual void _updatePositionFromParent();
 
@@ -523,17 +475,6 @@ protected:
     BIND_METHOD(metadata = false)
     virtual void _animate(float deltaTime);
 
-    BIND_METHOD(metadata = false)
-    virtual std::optional<sf::Vector2i> _getContinueMoveOffset();
-
-    BIND_METHOD(metadata = false)
-    virtual void _onArrivedAtMapCell();
-
-    float processMoving(float deltaTime);
-    bool dispatchMapCellArrival(const std::shared_ptr<ActorMapService>& map,
-                                const sf::Vector2f& position);
-    void tryStartNextRouteStep();
-    sf::Vector2f autoFixMapPosition(const sf::Vector2f& position);
     float autoSoundListenerDistance() const;
     void updateAutoSound(float deltaTime);
     void playAutoSound();
@@ -562,14 +503,14 @@ private:
         const std::shared_ptr<sf::Texture>& texture);
 
     void ensureMaterialLoaded() const;
-    std::string material_ =
-        ludork::engine::materials::MaterialResource::resolveActorPath({});
+    std::shared_ptr<SurfaceProperties> surfaceProperties_ =
+        std::make_shared<SurfaceProperties>();
+    std::string material_;
     RuntimeData::Map materialParameters_;
 
     std::weak_ptr<ActorMapService> map_;
     std::shared_ptr<EmitterComponent> emitterComp_;
     std::shared_ptr<BillboardComponent> billboardComp_;
-    bool pathfindingBlocks_ = false;
     std::unordered_set<Actor*> descendantActors_;
     std::weak_ptr<Actor> parent_;
     std::vector<std::shared_ptr<Actor>> children_;
@@ -579,7 +520,6 @@ private:
     sf::Vector2f relativeScale_{1.0f, 1.0f};
     std::shared_ptr<sf::Texture> texture_;
     std::shared_ptr<sf::Texture> spriteTexture_;
-    std::shared_ptr<Graph> graph_;
     std::string mapTag_;
     bool destroyed_ = false;
 

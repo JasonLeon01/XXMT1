@@ -1,7 +1,6 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local GlobalFunctions = require("GlobalFunctions")
-local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local cjson = require("cjson")
 
 local MAXIMUM_VALUE_DEPTH = 16
@@ -23,13 +22,14 @@ local identityFields = {
     children = true,
     classVarChanges = true,
     scriptMixin = true,
-    scriptPath = true
+    scriptPath = true,
 }
 
 local dataValueTypes = {
     ["Engine.AutoSoundParams"] = Engine.AutoSoundParams,
+    ["Engine.SurfaceProperties"] = Engine.SurfaceProperties,
     ["Engine.SoundFilter"] = Engine.SoundFilter,
-    ["Engine.MusicFilter"] = Engine.MusicFilter
+    ["Engine.MusicFilter"] = Engine.MusicFilter,
 }
 
 ---@type table<string, boolean>
@@ -53,7 +53,7 @@ local standardTypeNames = {
     Map = true,
     Tuple = true,
     Union = true,
-    Optional = true
+    Optional = true,
 }
 
 ---@type table<string, boolean>
@@ -69,7 +69,7 @@ local sfValueTypeNames = {
     ["sf.Vector3i"] = true,
     ["sf.Vector3u"] = true,
     ["sf.Vector3f"] = true,
-    ["sf.Vector3b"] = true
+    ["sf.Vector3b"] = true,
 }
 
 ---@param name            string
@@ -329,7 +329,7 @@ local function typedSnapshot(value, encoded, valueType, declaringModule)
             if valid then
                 return {
                     ["$type"] = typeSchema(branch),
-                    ["$value"] = typedSnapshot(value, encoded, branch, declaringModule)
+                    ["$value"] = typedSnapshot(value, encoded, branch, declaringModule),
                 }
             end
         end
@@ -482,7 +482,7 @@ function Values.Read(actor, actorId)
     return { actorId = actorId, values = values, schema = schema }
 end
 
-function Values.Write(actor, name, value)
+function Values.Write(actor, name, value, onVariableChanged)
     assert(Class.isInstance(name, "string"), "Variable name must be a string")
     local descriptor = assert(getDescriptors(actor)[name], "Variable is not editable: " .. name)
     local metadata = descriptor.metadata or {}
@@ -503,7 +503,7 @@ function Values.Write(actor, name, value)
         inputSupported and isLiteralInput(input, descriptor.type, descriptor.module),
         "Variable input cannot be represented safely: " .. name
     )
-    local previous = actor[name]
+    local previous = name == "surfaceProperties" and actor.surfaceProperties:copy() or actor[name]
     local resolved = Engine.resolveTypedDataValue(value, descriptor.type, nil, descriptor.module, false)
     local _, resolvedSupported = encodeField(resolved, descriptor.type, descriptor.module)
     assert(resolvedSupported, "Variable value cannot be represented safely: " .. name)
@@ -533,15 +533,8 @@ function Values.Write(actor, name, value)
     elseif name == "autoSoundParams" then
         actor:normaliseAutoSoundParams()
     end
-    if Class.isInstance(actor, ConditionalActor)
-        and (name == "conditionVariable" or name == "conditionOperator" or name == "conditionValue") then
-        ---@cast actor Source.MapActors.ConditionalActor
-        local succeeded, failure = pcall(actor.refreshConditionMonitor, actor)
-        if not succeeded then
-            Engine.setRuntimeTypedAttribute(actor, name, previous)
-            actor:refreshConditionMonitor()
-            error(failure, 0)
-        end
+    if onVariableChanged ~= nil then
+        onVariableChanged(actor, name, previous)
     end
     local gameMap = actor:getMap()
     if gameMap ~= nil then

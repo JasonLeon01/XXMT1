@@ -21,16 +21,16 @@ local introductions = {
     { speaker = hero, text = 1476 },
     {
         speaker = elder,
-        text = 1477
+        text = 1477,
     },
     {
         speaker = hero,
-        text = 1478
+        text = 1478,
     },
     {
         speaker = elder,
-        text = 1480
-    }
+        text = 1480,
+    },
 }
 local appraisals = {
     {
@@ -44,9 +44,9 @@ local appraisals = {
             { speaker = hero, text = 1515 },
             {
                 speaker = elder,
-                text = 1517
-            }
-        }
+                text = 1517,
+            },
+        },
     },
     {
         attr = "INTTER",
@@ -59,9 +59,9 @@ local appraisals = {
             { speaker = hero, text = 1519 },
             {
                 speaker = elder,
-                text = 1521
-            }
-        }
+                text = 1521,
+            },
+        },
     },
     {
         attr = "KING",
@@ -74,29 +74,29 @@ local appraisals = {
             { speaker = hero, text = 1523 },
             {
                 speaker = elder,
-                text = "TOWER_APPRAISE_KING"
-            }
-        }
-    }
+                text = "TOWER_APPRAISE_KING",
+            },
+        },
+    },
 }
 local princessEncounter = {
     { speaker = hero, text = 1482 },
     { speaker = princess, text = 1485 },
     {
         speaker = hero,
-        text = 1486
+        text = 1486,
     },
     {
         speaker = princess,
-        text = 1488
-    }
+        text = 1488,
+    },
 }
 local mirrorEncounter = {
     { speaker = hero, text = "TOWER_CHAMBER_REFLECTION" },
     {
         speaker = "FLASH_TEXT_1565",
-        text = "TOWER_CHAMBER_CHALLENGE"
-    }
+        text = "TOWER_CHAMBER_CHALLENGE",
+    },
 }
 
 local function identify(actor, scene, player)
@@ -135,12 +135,12 @@ local function crownUpgrade(actor, scene, player)
         end
         local exp = player:getAttr("EXP", true)
         if exp < 100 then
-            GlobalCore.AudioManager.playSound(GameSystem.GetBuzzerSE())
+            GameSystem.PlaySE(GameSystem.GetBuzzerSE())
             crownUpgrade(actor, scene, player)
             return
         end
         player:getAbilitySystemComponent():setNumericAttributeBases({ EXP = exp - 100, KING = 30 })
-        GlobalCore.AudioManager.playSound(GameSystem.GetGetSE())
+        GameSystem.PlaySE(GameSystem.GetConfigValue("Audio", "getSE"))
         Pickup.ShowFirstAcquisition(scene, "TOWER_CROWN_MAX", "TOWER_CROWN_MAX")
     end)
 end

@@ -52,11 +52,13 @@ function View:init(instance)
         miss = assert(self.instance:requireControl("miss")),
         redkey = assert(self.instance:requireControl("redkey")),
         stats = assert(self.instance:requireControl("stats")),
-        yellowkey = assert(self.instance:requireControl("yellowkey"))
+        yellowkey = assert(self.instance:requireControl("yellowkey")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.PlayerAttrHUD
     self.controls = controls
-    local assets = { TowerHUDFrame = self:own(ChildView1.new(assert(self.instance:requireAsset("TowerHUDFrame")))) }
+    local assets = {
+        TowerHUDFrame = self:own(ChildView1.new(assert(self.instance:requireAsset("TowerHUDFrame")))),
+    }
     ---@cast assets Internal.UIBase.GeneratedAssets.PlayerAttrHUD
     self.assets = assets
 end

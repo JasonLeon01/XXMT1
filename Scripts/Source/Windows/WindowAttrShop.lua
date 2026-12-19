@@ -1,5 +1,4 @@
 local Engine = require("Engine")
-local GlobalCore = require("GlobalCore")
 local GameSystem = require("Source.System")
 local LocaleCore = require("Source.Locale.Core")
 local AttrShopRowController = require("Source.Windows.WindowAttrShop.AttrShopRow.Controller")
@@ -8,7 +7,6 @@ local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.WindowAttrShop")
 local WindowSelectable = require("Internal.UIBase.WindowSelectable")
 
-local AudioManager = GlobalCore.AudioManager
 ---@type fun(value: string): string
 local LOC = LocaleCore.ApplyStringLocaleFormat
 
@@ -17,7 +15,7 @@ local _ABILITY_ORDER = { "LEVEL", "HP", "ATK", "DEF", "EXP", "GOLD" }
 
 ---@class Source.Windows.WindowAttrShop.Controller
 local Controller = {
-    _DEFAULT_AVATAR_FRAME_INTERVAL = 0.2
+    _DEFAULT_AVATAR_FRAME_INTERVAL = 0.2,
 }
 
 Controller.windowOptions = {
@@ -25,7 +23,7 @@ Controller.windowOptions = {
     hidden = true,
     returnButton = true,
     list = "AbilityList",
-    scroll = "AbilityScrollBox"
+    scroll = "AbilityScrollBox",
 }
 
 function Controller:refresh()
@@ -73,7 +71,7 @@ end
 function Controller:_addRow(textValue, available)
     local row = self._rows:add({
         text = textValue,
-        available = available
+        available = available,
     })
     local cell = row.ui.root
     cell:addConfirmCallback(self:bindCallback(Controller.confirmItem))
@@ -133,7 +131,7 @@ function Controller:refreshPriceText()
         self._priceTextValue = ""
     else
         self._priceTextValue = Engine.ApplyStringMappingFormat(LOC("SHOP_ATTR_PRICE"), {
-            gold = math.trunc(tonumber(priceValue) or 0)
+            gold = math.trunc(tonumber(priceValue) or 0),
         })
     end
     self:setText("Price", self._priceTextValue)
@@ -165,7 +163,7 @@ function Controller:closeByCancel()
     if self:isClosed() then
         return
     end
-    AudioManager.playSound(GameSystem.GetCancelSE())
+    GameSystem.PlaySE(GameSystem.GetCancelSE())
     self:close(true)
 end
 
@@ -176,11 +174,11 @@ function Controller:confirmItem()
         return
     end
     if not self:purchaseAttribute(abilityKey) then
-        AudioManager.playSound(GameSystem.GetBuzzerSE())
+        GameSystem.PlaySE(GameSystem.GetBuzzerSE())
         self:refreshItems()
         return
     end
-    AudioManager.playSound(GameSystem.GetShopSE())
+    GameSystem.PlaySE(GameSystem.GetConfigValue("Audio", "shopSE"))
     self:refreshPriceText()
     self:refreshItems()
 end

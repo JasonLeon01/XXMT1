@@ -1,6 +1,8 @@
 local Engine = require("Engine")
+local GlobalCore = require("GlobalCore")
 local ActionKind = require("Enums.Engine.ActionKind")
-local TimeManager = require("GlobalCore").TimeManager
+
+local TimeManager = GlobalCore.TimeManager
 
 local PlaytestFastForward = {}
 local speedKey = { Engine.InputActionKey.new({ kind = ActionKind.Key, code = sf.Keyboard.Key.P }) }

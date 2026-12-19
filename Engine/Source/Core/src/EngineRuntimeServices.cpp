@@ -4,7 +4,7 @@
 #include <Input/InputService.hpp>
 #include <Gameplay/Actor.hpp>
 #include <Runtime/Blueprint/BlueprintRuntime.hpp>
-#include <Runtime/NodeGraph/LatentManager.hpp>
+#include <Runtime/Async/LatentManager.hpp>
 #include <Runtime/RuntimeReference.hpp>
 #include <Runtime/RuntimeSession.hpp>
 #include <RuntimeSession.hpp>
@@ -13,12 +13,6 @@
 #include <stdexcept>
 
 namespace {
-
-std::shared_ptr<Graph> actorGraph(
-    const std::shared_ptr<RuntimeObject>& object) {
-    const std::shared_ptr<Actor> actor = ludork::Cast<Actor>(object);
-    return actor == nullptr ? nullptr : actor->getGraph();
-}
 
 std::shared_ptr<RuntimeObject> actorOwner(Actor& actor) {
     std::shared_ptr<RuntimeObject> owner = actor.runtimeOwner();
@@ -32,26 +26,6 @@ void dispatchActorTimeEvent(Actor& actor, const char* eventName,
         blueprintRuntime().dispatchEventArguments(
             owner, eventName, {{parameterName, RuntimeValue(value)}});
     }
-}
-
-void dispatchActorContactEvent(Actor& actor, const char* eventName,
-                               const std::vector<Actor*>& others) {
-    const std::shared_ptr<RuntimeObject> owner = actorOwner(actor);
-    if (owner == nullptr) {
-        return;
-    }
-    RuntimeValue::Array values;
-    values.reserve(others.size());
-    for (Actor* other : others) {
-        if (other != nullptr) {
-            if (std::shared_ptr<RuntimeObject> otherOwner =
-                    actorOwner(*other)) {
-                values.emplace_back(std::move(otherOwner));
-            }
-        }
-    }
-    blueprintRuntime().dispatchEventArguments(
-        owner, eventName, {{"other", RuntimeValue(std::move(values))}});
 }
 
 }  // namespace
@@ -68,7 +42,6 @@ void initializeEngineRuntimeServices(lua_State* state) {
     state = execution.state();
     ludork::runtime::initialize(state);
     ludork::standard::registerRuntimeCleanup(state, ludork::engine::shutdown);
-    blueprintRuntime().setObjectGraphResolver(actorGraph);
     EventBus::setBlueprintEventValidator(
         [state](const RuntimeIdentityPtr& object,
                 const std::string& eventName) {
@@ -124,12 +97,4 @@ void dispatchActorLateTick(Actor& actor, float deltaTime) {
 
 void dispatchActorFixedTick(Actor& actor, float fixedDelta) {
     dispatchActorTimeEvent(actor, "onFixedTick", "fixedDelta", fixedDelta);
-}
-
-void dispatchActorCollision(Actor& actor, const std::vector<Actor*>& others) {
-    dispatchActorContactEvent(actor, "onCollision", others);
-}
-
-void dispatchActorOverlap(Actor& actor, const std::vector<Actor*>& others) {
-    dispatchActorContactEvent(actor, "onOverlap", others);
 }

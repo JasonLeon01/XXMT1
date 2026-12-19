@@ -1,6 +1,6 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
-local EventKey = require("Enums.EventKey")
+local MotaEventKey = require("Enums.MotaEventKey")
 local GameplayScene = require("Source.Gameplay.GameplayScene")
 
 local Visibility = {}
@@ -43,7 +43,7 @@ function Visibility.Observe(actor, showUpgrade)
     local scene = map:getScene()
     ---@cast scene Source.Scenes.SceneMap.SceneMap
     if subscription == nil then
-        subscription = Engine.subscribe(EventKey.AbilitySystemChanged, onRankChanged)
+        subscription = Engine.subscribe(MotaEventKey.AbilitySystemChanged, onRankChanged)
     end
     shops[actor] = showUpgrade
     actor:setVisible(qualified(scene:getPlayer()) == showUpgrade, false)

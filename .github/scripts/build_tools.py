@@ -50,9 +50,10 @@ def select(platforms=PLATFORMS):
                 continue
             sha = source["head_sha"]
             match = re.fullmatch(
-                r"Ludork-BuildTools-([\w-]+)-([0-9a-f]{40})\.tar\.gz", artifact["name"]
+                r"Ludork-BuildTools-(macos-arm64|windows-x64)(?:-([0-9a-f]{40}))?\.tar\.gz",
+                artifact["name"],
             )
-            if not match or match[1] not in platforms or match[2] != sha:
+            if not match or match[1] not in platforms or match[2] not in (None, sha):
                 continue
             run_id = source["id"]
             archives = candidates.setdefault(run_id, {})

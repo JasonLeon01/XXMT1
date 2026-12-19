@@ -9,7 +9,7 @@ local RuntimeProviders = Engine.RuntimeProviders
 
 ---@class (partial) Global.Data
 local Data = {
-    dataKinds = 8
+    dataKinds = 8,
 }
 
 ---@type Global.Data.Cache
@@ -26,7 +26,7 @@ local dataState = {
     generalData = {},
     blueprintClassPaths = nil,
     blueprintClassPathIndex = nil,
-    blueprintClassData = {}
+    blueprintClassData = {},
 }
 
 ---@type Engine.ClassDict | nil
@@ -43,13 +43,12 @@ local dataBlueprints
 function Data.InitializeRuntime(options)
     assert(classDict == nil, "Data runtime is already initialised")
     assert(Class.isInstance(options.configResolver, "function"), "Data configResolver must be a function")
-    assert(Class.isInstance(options.nodeModuleCandidates, "function"), "Data nodeModuleCandidates must be a function")
     assert(
-        Class.isSubclass(options.conditionalActorBase, Engine.Actor),
+        options.conditionalActorBase == nil or Class.isSubclass(options.conditionalActorBase, Engine.Actor),
         "Data conditionalActorBase must derive from Engine.Actor"
     )
     assert(
-        Class.isSubclass(options.childActorComponentBase, Engine.Component),
+        options.childActorComponentBase == nil or Class.isSubclass(options.childActorComponentBase, Engine.Component),
         "Data childActorComponentBase must derive from Engine.Component"
     )
     classDict = Engine.ClassDict.new()
@@ -57,6 +56,9 @@ function Data.InitializeRuntime(options)
     dataTextConfigs = DataTextConfigs.new(dataState)
     dataBlueprints = DataBlueprints.new(dataState, dataLoading, classDict, options)
     RuntimeProviders.installData(function (name)
+        if dataState.curveTypes[name] == nil then
+            return nil
+        end
         return Data.GetCurve(name)
     end,
         function (name)
@@ -74,7 +76,7 @@ function Data.ApplyInitialLoadItem(stage, item, remainingMilliseconds)
 end
 
 function Data.CommitInitialLoad(stage)
-    dataLoading:commitInitialLoad(stage, dataBlueprints)
+    dataLoading:commitInitialLoad(stage)
 end
 
 function Data.AbortInitialLoad(stage)
@@ -180,10 +182,6 @@ end
 
 function Data.GetCommonFunction(name)
     return dataBlueprints:getCommonFunction(name)
-end
-
-function Data.GenGraphFromData(data, parent, parentClass)
-    return dataBlueprints:genGraphFromData(data, parent, parentClass)
 end
 
 ---@param classVarChanges table<string, Global.Data.ClassVarValue> | nil

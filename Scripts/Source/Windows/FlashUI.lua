@@ -12,11 +12,11 @@ function FlashUI.PlayCursor()
 end
 
 function FlashUI.PlayDecision()
-    GlobalCore.AudioManager.playSound(GameSystem.GetDecisionSE())
+    GameSystem.PlaySE(GameSystem.GetDecisionSE())
 end
 
 function FlashUI.PlayCancel()
-    GlobalCore.AudioManager.playSound(GameSystem.GetCancelSE())
+    GameSystem.PlaySE(GameSystem.GetCancelSE())
 end
 
 -- Original artwork is associated with its default zh_CN wording. Workbook

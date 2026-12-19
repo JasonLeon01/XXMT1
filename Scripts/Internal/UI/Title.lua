@@ -140,7 +140,7 @@ function View:init(instance)
         StoryYellowKeyTimes = assert(self.instance:requireControl("StoryYellowKeyTimes")),
         TitleBricks = assert(self.instance:requireControl("TitleBricks")),
         Version = assert(self.instance:requireControl("Version")),
-        Vignette = assert(self.instance:requireControl("Vignette"))
+        Vignette = assert(self.instance:requireControl("Vignette")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Title
     self.controls = controls
@@ -148,7 +148,7 @@ function View:init(instance)
         BestiaryFrame = self:own(ChildView2.new(assert(self.instance:requireAsset("BestiaryFrame")))),
         GuideEndFrame = self:own(ChildView2.new(assert(self.instance:requireAsset("GuideEndFrame")))),
         GuideFrame = self:own(ChildView2.new(assert(self.instance:requireAsset("GuideFrame")))),
-        StoryTowerFrame = self:own(ChildView1.new(assert(self.instance:requireAsset("StoryTowerFrame"))))
+        StoryTowerFrame = self:own(ChildView1.new(assert(self.instance:requireAsset("StoryTowerFrame")))),
     }
     ---@cast assets Internal.UIBase.GeneratedAssets.Title
     self.assets = assets

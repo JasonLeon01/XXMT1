@@ -8,6 +8,7 @@
 ---@field scale              sf.Vector2f
 ---@field origin             sf.Vector2f
 ---@field visible            boolean
+---@field surfaceProperties  Engine.SurfaceProperties
 ---@field material           string
 ---@field materialParameters table<string, any>
 ---@field conditionVariable  string
@@ -27,8 +28,8 @@
 ---@field private _classDict               Engine.ClassDict
 ---@field private _resolveClassPath        fun(classPath: string): string
 ---@field private _configResolver          fun(configName: string, settingName: string): string
----@field private _conditionalActorBase    Class.ClassType<Engine.Actor>
----@field private _childActorComponentBase Class.ClassType<Engine.Component>
+---@field private _conditionalActorBase    Class.ClassType<Engine.Actor> | nil
+---@field private _childActorComponentBase Class.ClassType<Engine.Component> | nil
 ---@field private _templates               table<string, Global.Data.ActorPreviewTemplate>
 ---@field new                              fun(classDict: Engine.ClassDict, resolveClassPath: (fun(classPath: string): string), options: Global.Data.RuntimeOptions): Global.Data.ActorPreviews
 local ActorPreviews = {}

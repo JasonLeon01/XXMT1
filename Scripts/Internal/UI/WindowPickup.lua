@@ -14,11 +14,13 @@ function View:init(instance)
         Advance = assert(self.instance:requireControl("Advance")),
         ItemName = assert(self.instance:requireControl("ItemName")),
         Obtained = assert(self.instance:requireControl("Obtained")),
-        Root = assert(self.instance:requireControl("Root"))
+        Root = assert(self.instance:requireControl("Root")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowPickup
     self.controls = controls
-    local assets = { PickupSurface = self:own(ChildView1.new(assert(self.instance:requireAsset("PickupSurface")))) }
+    local assets = {
+        PickupSurface = self:own(ChildView1.new(assert(self.instance:requireAsset("PickupSurface")))),
+    }
     ---@cast assets Internal.UIBase.GeneratedAssets.WindowPickup
     self.assets = assets
 end

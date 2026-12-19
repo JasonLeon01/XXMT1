@@ -13,11 +13,12 @@ local displayFields = {
     defaultScale = "scale",
     defaultOrigin = "origin",
     visible = "visible",
+    surfaceProperties = "surfaceProperties",
     material = "material",
     materialParameters = "materialParameters",
     conditionVariable = "conditionVariable",
     conditionOperator = "conditionOperator",
-    conditionValue = "conditionValue"
+    conditionValue = "conditionValue",
 }
 
 ---@class Global.Data.ActorPreviews
@@ -47,12 +48,13 @@ local function copyData(source)
         scale = source.scale:copy(),
         origin = source.origin:copy(),
         visible = source.visible,
+        surfaceProperties = source.surfaceProperties:copy(),
         material = source.material,
         materialParameters = deepcopy(source.materialParameters),
         conditionVariable = source.conditionVariable,
         conditionOperator = source.conditionOperator,
         conditionValue = source.conditionValue,
-        childOffset = source.childOffset:copy()
+        childOffset = source.childOffset:copy(),
     }
 end
 
@@ -65,7 +67,7 @@ function ActorPreviews:_getTemplate(classPath)
         return nil
     end
     assert(Class.isSubclass(classModel, Actor), "Actor preview class must derive from Engine.Actor: " .. classPath)
-    local conditional = Class.isSubclass(classModel, self._conditionalActorBase)
+    local conditional = self._conditionalActorBase ~= nil and Class.isSubclass(classModel, self._conditionalActorBase)
     ---@type Global.Data.ActorPreviewData
     local data = {
         texturePath = classModel.texturePath or "",
@@ -75,12 +77,13 @@ function ActorPreviews:_getTemplate(classPath)
         scale = classModel.defaultScale:copy(),
         origin = classModel.defaultOrigin:copy(),
         visible = classModel.visible,
-        material = bool(classModel.material) and classModel.material or Actor.material,
+        surfaceProperties = classModel.surfaceProperties:copy(),
+        material = classModel.material,
         materialParameters = deepcopy(classModel.materialParameters or {}),
         conditionVariable = conditional and classModel.conditionVariable or "",
         conditionOperator = conditional and classModel.conditionOperator or "==",
         conditionValue = conditional and classModel.conditionValue or 0,
-        childOffset = sf.Vector2f.new(0.0, 0.0)
+        childOffset = sf.Vector2f.new(0.0, 0.0),
     }
     if conditional then
         data.conditionValue = classModel.conditionValue
@@ -88,7 +91,7 @@ function ActorPreviews:_getTemplate(classPath)
     local childClassName = ""
     local componentType = ComponentsFunctions.getComponentTypes(classModel).childActorComp
     if componentType ~= nil then
-        if Class.isSubclass(componentType, self._childActorComponentBase) then
+        if self._childActorComponentBase ~= nil and Class.isSubclass(componentType, self._childActorComponentBase) then
             local component = classModel.childActorComp
             local defaults = ComponentsFunctions.getComponentFieldDefaults(componentType)
             childClassName = component ~= nil and component.className or defaults.className
@@ -104,7 +107,7 @@ function ActorPreviews:_getTemplate(classPath)
         conditional = conditional,
         data = data,
         childClassName = childClassName,
-        componentType = componentType
+        componentType = componentType,
     }
     self._templates[classPath] = template
     return template
@@ -164,7 +167,7 @@ function ActorPreviews:_get(classPath, classVarChanges, ancestors)
                     or key == "conditionValue"
                 if target ~= nil and (not conditionField or template.conditional) then
                     local resolved = BlueprintActorOverrides.ResolveValue(
-                        template.classModel, key, value, descriptor, self._configResolver
+                        data, template.classModel, key, value, descriptor, self._configResolver
                     )
                     if key == "material" and data.material ~= resolved then
                         data.materialParameters = {}

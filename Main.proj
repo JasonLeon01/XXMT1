@@ -3,7 +3,23 @@
   "Cpp": true,
   "packaging": {
     "version": "1.0.0",
-    "dev": false
+    "dev": true
   },
-  "IndividualWindow": true
+  "IndividualWindow": true,
+  "editor": {
+    "fileExplorer": {
+      "tabs": [
+        {
+          "number": 1,
+          "path": "Assets",
+          "iconView": true,
+          "zoom": 100,
+          "sourcesExpanded": false
+        }
+      ],
+      "activeTabNumber": 1
+    }
+  },
+  "lastOpenedMapKey": "Main_17",
+  "LiveDebug": true
 }

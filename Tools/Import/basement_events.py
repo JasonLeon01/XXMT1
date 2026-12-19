@@ -71,7 +71,7 @@ def _shop_graph(name, speech, offers, price, increment, currency):
     events = graph()
     params = [None, name, speech, offers, price, increment, currency]
     nodes = [
-        {"nodeFunction": "GlobalFunctions.Scene.OpenAttrShop", "params": params, "pos": [0, 0]},
+        {"nodeFunction": "GlobalFunctions.Mota.OpenAttrShop", "params": params, "pos": [0, 0]},
         {"nodeFunction": "GlobalFunctions.Utils.SELF", "params": [], "pos": [-640, 280]},
     ]
     links = [{"left": 1, "right": 0, "leftOutPin": 0, "rightInPin": 0, "linkType": "Params"}]

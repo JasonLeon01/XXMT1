@@ -10,23 +10,24 @@
 ---@field equipInfo   table<string, string>
 ---@field states      table<string, integer>
 
----@class Source.MapActors.Player.Player: Engine.Character, Source.Battler.Battler
----@field attributes                Source.Configs.GeneralDataTypes.PlayerAttributeSet
----@field _classAppearanceParams    Source.MapActors.Player.Player[]
----@field _normalWalkingTexture     sf.Texture
----@field _loading                  boolean
----@field _items                    table<string, integer>
----@field _equips                   table<string, integer>
----@field _equipInfo                table<string, string>
----@field _equipEffectHandles       table<string, integer>
----@field _classPath                string
----@field _customName               string
+---@class Source.MapActors.Player.Player: Source.MapActors.MotaActor, Engine.Character, Source.Battler.Battler
+---@field ID                                 string
+---@field attributes                         Source.Configs.GeneralDataTypes.PlayerAttributeSet
+---@field _classAppearanceParams             Source.MapActors.Player.Player[]
+---@field _normalWalkingTexture              sf.Texture
+---@field _loading                           boolean
+---@field _items                             table<string, integer>
+---@field _equips                            table<string, integer>
+---@field _equipInfo                         table<string, string>
+---@field _equipEffectHandles                table<string, integer>
+---@field _classPath                         string
+---@field _customName                        string
 ---@field _forbiddenMoving                   boolean
 ---@field private _virtualJoystickMoveOffset sf.Vector2i | nil
 ---@field _wasMovingOnLastFixedTick          boolean
----@field _movementSpecialPath      sf.Vector2i[]
----@field new                       fun(texture?: sf.Texture, tag?: string): Source.MapActors.Player.Player
----@field MAX_NAME_GRAPHEMES        integer
+---@field _movementSpecialPath               sf.Vector2i[]
+---@field new                                fun(texture?: sf.Texture, tag?: string): Source.MapActors.Player.Player
+---@field MAX_NAME_GRAPHEMES                 integer
 local Player = {}
 
 ---@return boolean

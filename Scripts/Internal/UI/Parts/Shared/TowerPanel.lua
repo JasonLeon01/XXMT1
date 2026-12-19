@@ -16,7 +16,7 @@ function View:init(instance)
         BorderRight = assert(self.instance:requireControl("BorderRight")),
         BorderTop = assert(self.instance:requireControl("BorderTop")),
         Root = assert(self.instance:requireControl("Root")),
-        Stone = assert(self.instance:requireControl("Stone"))
+        Stone = assert(self.instance:requireControl("Stone")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Parts.Shared.TowerPanel
     self.controls = controls

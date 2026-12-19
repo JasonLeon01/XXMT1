@@ -17,14 +17,14 @@ function View:init(instance)
         BuyerHeader = assert(self.instance:requireControl("BuyerHeader")),
         BuyerName = assert(self.instance:requireControl("BuyerName")),
         BuyerSpeech = assert(self.instance:requireControl("BuyerSpeech")),
-        Root = assert(self.instance:requireControl("Root"))
+        Root = assert(self.instance:requireControl("Root")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowShop
     self.controls = controls
     local assets = {
         DetailAsset = self:own(ChildView1.new(assert(self.instance:requireAsset("DetailAsset")))),
         ItemAsset = self:own(ChildView2.new(assert(self.instance:requireAsset("ItemAsset")))),
-        TabsAsset = self:own(ChildView3.new(assert(self.instance:requireAsset("TabsAsset"))))
+        TabsAsset = self:own(ChildView3.new(assert(self.instance:requireAsset("TabsAsset")))),
     }
     ---@cast assets Internal.UIBase.GeneratedAssets.WindowShop
     self.assets = assets

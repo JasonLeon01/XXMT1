@@ -16,12 +16,11 @@ local GameplayConstants = require("Source.Configs.GameplayConstants")
 ---@type fun(value: string): string
 local LOC = Locale.ApplyStringLocaleFormat
 local GameplayEventData = GlobalCore.GameplayEventData
-local AudioManager = GlobalCore.AudioManager
 
 ---@class Source.Windows.WindowEnemyBook.Controller
 local Controller = {
     _MAX_SPECIAL_DISPLAYS = 3,
-    _DEFAULT_PREVIEW_FRAME_INTERVAL = 0.2
+    _DEFAULT_PREVIEW_FRAME_INTERVAL = 0.2,
 }
 
 Controller.windowOptions = {
@@ -29,7 +28,7 @@ Controller.windowOptions = {
     hidden = true,
     returnButton = true,
     list = "EnemyList",
-    scroll = "EnemyScrollBox"
+    scroll = "EnemyScrollBox",
 }
 
 local function formatSpecialDescription(descSource, specialID, value)
@@ -88,7 +87,7 @@ function Controller:refreshEnemies(gameMap)
             entry = enemyEntry,
             callback = function (_obj, _kwargs)
                 self:confirmEnemy(enemyEntry)
-            end
+            end,
         })
     end
     self._cells:layout()
@@ -145,7 +144,8 @@ function Controller:buildEntry(enemy, visual)
         animatable = bool(visual.animatable),
         switchInterval = visual.switchInterval or Controller._DEFAULT_PREVIEW_FRAME_INTERVAL,
         material = visual.material,
-        materialParameters = deepcopy(visual.materialParameters)
+        surfaceProperties = visual.surfaceProperties,
+        materialParameters = deepcopy(visual.materialParameters),
     }
 end
 
@@ -159,8 +159,8 @@ function Controller:buildSpecialDisplays(special)
             {
                 texture = nil,
                 nameSource = "MORE_SPECIAL",
-                name = LOC("MORE_SPECIAL")
-            }
+                name = LOC("MORE_SPECIAL"),
+            },
         }
     end
     local displays = {}
@@ -171,7 +171,7 @@ function Controller:buildSpecialDisplays(special)
         displays[#displays + 1] = {
             texture = IconTexture.Load(iconPath),
             nameSource = nameSource,
-            name = self:formatName(nameSource)
+            name = self:formatName(nameSource),
         }
     end
     return displays
@@ -193,7 +193,7 @@ function Controller:buildSpecialDetails(special)
             nameSource = nameSource,
             descSource = descSource,
             name = self:formatText(nameSource),
-            desc = formatSpecialDescription(descSource, tostring(specialKey), value)
+            desc = formatSpecialDescription(descSource, tostring(specialKey), value),
         }
     end
     return details
@@ -244,7 +244,7 @@ function Controller:getSelectionLayoutRect(index)
 end
 
 function Controller:onReturn()
-    AudioManager.playSound(GameSystem.GetCancelSE())
+    GameSystem.PlaySE(GameSystem.GetCancelSE())
     self:close(function ()
         if self._onCloseCallback ~= nil then
             self._onCloseCallback()
@@ -253,7 +253,7 @@ function Controller:onReturn()
 end
 
 function Controller:confirmEnemy(entry)
-    AudioManager.playSound(GameSystem.GetDecisionSE())
+    GameSystem.PlaySE(GameSystem.GetDecisionSE())
     self:close()
     if self._onConfirmCallback ~= nil then
         self._onConfirmCallback(entry)

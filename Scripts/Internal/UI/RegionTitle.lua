@@ -15,7 +15,7 @@ function View:init(instance)
         MapText21Ink_285bbedd = assert(self.instance:requireControl("MapText21Ink_285bbedd")),
         MapText21Text = assert(self.instance:requireControl("MapText21Text")),
         RegionName = assert(self.instance:requireControl("RegionName")),
-        Root = assert(self.instance:requireControl("Root"))
+        Root = assert(self.instance:requireControl("Root")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.RegionTitle
     self.controls = controls

@@ -97,7 +97,7 @@ function View:init(instance)
         TimingTarget = assert(self.instance:requireControl("TimingTarget")),
         TimingTargetBox = assert(self.instance:requireControl("TimingTargetBox")),
         TimingTouch = assert(self.instance:requireControl("TimingTouch")),
-        TimingWrong = assert(self.instance:requireControl("TimingWrong"))
+        TimingWrong = assert(self.instance:requireControl("TimingWrong")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowBattle
     self.controls = controls

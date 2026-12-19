@@ -1,32 +1,27 @@
-local TowerInventory = require("Source.Gameplay.TowerInventory")
-local Item = require("Enums.GeneralData.Item")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
-local GlobalFunctions = require("GlobalFunctions")
-local PlayerChangeKind = require("Enums.PlayerChangeKind")
-local EventKey = require("Enums.EventKey")
-local Logging = require("Global.Utils.Logging")
-local GameSystem = require("Source.System")
-local GameplayScene = require("Source.Gameplay.GameplayScene")
-local MapBuilder = require("Source.SceneComponents.MapBuilder")
-local LiveDebug = require("Internal.LiveDebug")
-local MapSession = require("Source.Scenes.SceneMap.MapSession")
-local Dialogue = require("Source.Scenes.SceneMap.Dialogue")
-local Windows = require("Source.Scenes.SceneMap.Windows")
-local Environment = require("Source.Scenes.SceneMap.Environment")
-local RegionTitleController = require("Source.Scenes.SceneMap.RegionTitle.Controller")
+local TowerInventory = require("Source.Gameplay.TowerInventory")
+local Item = require("Enums.GeneralData.Item")
 local MapDisplayName = require("Source.Utils.MapDisplayName")
-local PlayerAttrHUD = require("Source.Windows.HUDPlayerAttr")
 local WindowDefeat = require("Source.Windows.WindowDefeat")
 local WindowBattle = require("Source.Windows.WindowBattle")
+local PlayerChangeKind = require("Enums.PlayerChangeKind")
+local MotaEventKey = require("Enums.MotaEventKey")
+local MapSceneBase = require("Source.Scenes.MapSceneBase")
+local GameplayScene = require("Source.Gameplay.GameplayScene")
+local ConditionalActor = require("Source.MapActors.ConditionalActor")
+local MapClickAutoPath = require("Source.SceneComponents.MapClickAutoPath")
+local LiveDebug = require("Internal.LiveDebug")
+local MapSession = require("Source.Mota.MapSession")
+local Dialogue = require("Source.Scenes.SceneMap.Dialogue")
+local Windows = require("Source.Scenes.SceneMap.Windows")
+local RegionTitleController = require("Source.Scenes.SceneMap.RegionTitle.Controller")
+local PlayerAttrHUD = require("Source.Windows.HUDPlayerAttr")
 local TutorialController = require("Source.SceneComponents.Tutorial")
 
 local Display = GlobalCore.Display
-local Graphics = GlobalCore.Graphics
-local SceneManager = GlobalCore.SceneManager
 local Transition = GlobalCore.Transition
 local Input = Engine.Input
-local ManagerFunctions = GlobalFunctions.Manager
 
 ---@param sceneRef Source.Scenes.SceneMap.SceneMap[]
 ---@param action   fun(scene: Source.Scenes.SceneMap.SceneMap): boolean
@@ -44,29 +39,12 @@ end
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
 local Scene = {}
 
-function Scene:setInst(inst)
-    self._gameOverRequest = nil
-    self.inst = inst
-end
-
----@async
-function Scene:prepareInitialMap()
-    local startMap = self.inst:getCurrentMapPath() or GameSystem.GetStartMap()
-    self._preparedEntry = MapBuilder.new():prepareInitialMap(startMap, self.inst)
-end
-
-function Scene:onCreate()
-    self._gameplayRequestsActive = true
+function Scene:_createMapServices()
+    TowerInventory.RefreshConditions(self.inst)
+    local uiManager = assert(self:getUIManager())
     self._gameOverRequest = nil
     self._mapClickMoveBlockedUntilLateTick = false
-    self._mapInputBlockFrames = 0
-    local uiManager = assert(self:getUIManager(), "Scene map UI manager is unavailable")
-    uiManager:setFocusNavigationEnabled(true)
-    self.player = self.inst:getPlayer()
-    TowerInventory.RefreshConditions(self.inst)
-    self._environment = Environment.new()
     self._maps = MapSession.new(self, self._environment, self._preparedEntry)
-    self._preparedEntry = nil
     self._dialogue = Dialogue.new(self)
     self._windows = Windows.new(self)
     self._windowBattle = WindowBattle.new(self)
@@ -88,131 +66,79 @@ function Scene:onCreate()
             commands = bindSceneShortcut(sceneRef, Scene.openTowerCommands),
             enemyBook = bindSceneShortcut(sceneRef, Scene.showEnemyBook),
             floorTeleporter = bindSceneShortcut(sceneRef, Scene.showFloorTeleporter),
-            shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords)
+            shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords),
         }
     )
     self._regionTitleUI = RegionTitleController.new(Display.getGameSize())
     self._regionTitleUI:prepare()
     self._playerHUD:mount(uiManager)
-    self._inventoryConditionToken = Engine.subscribe(EventKey.PlayerChanged, function (payload)
+    self._inventoryConditionToken = Engine.subscribe(MotaEventKey.PlayerChanged, function (payload)
         local scene = sceneRef[1]
         if scene and payload.owner == scene.player
             and (payload.name == Item.TowerPickaxe or payload.name == Item.TowerMysticKey) then
             TowerInventory.RefreshConditions(scene.inst)
         end
     end)
-    self._localeChangedToken = Engine.subscribe(EventKey.LocaleChanged, function ()
-        local scene = sceneRef[1]
-        if scene ~= nil then
-            scene:refreshLocale()
-        end
-    end)
-    local startMap = self.inst:getCurrentMapPath() or GameSystem.GetStartMap()
-    self:gotoMapAndPos(startMap, nil, true)
+end
+
+function Scene:onCreate()
+    MapSceneBase.onCreate(self)
     if PLATFORM == "web" then
         self._tutorials:request("WebMenu")
     end
-    LiveDebug.BindScene(self)
-end
-
-function Scene:onEnter()
-    self._environment:enter(self:getGameMap(), self.player)
-    Transition.setTransition()
-end
-
-function Scene:_cancelInteractions()
-    self:_setVirtualJoystickMovement(false)
-    self:cancelTimers()
-    self._gameOverRequest = nil
-    self._dialogue:cancel()
-    self._windows:cancelAsyncOperations()
-    self._maps:cancelActorOperations()
-    self._tutorials:cancel()
-end
-
-function Scene:_cancelPendingRequests()
-    self._windows:cancelPendingRequests()
-    self._maps:cancelPendingTransfers()
 end
 
 function Scene:onQuit()
-    self:_cancelPendingRequests()
-    self:_cancelInteractions()
-    ManagerFunctions.stopVoice()
-    self._environment:quit()
+    MapSceneBase.onQuit(self)
     if self._towerVolume ~= nil then
         GlobalCore.AudioManager.setMusicVolume(self._towerVolume)
         self._towerVolume = nil
     end
 end
 
-function Scene:onDestroy()
-    self:_cancelPendingRequests()
-    self:_cancelInteractions()
-    self._gameplayRequestsActive = false
-    LiveDebug.UnbindScene(self)
-    if self._inventoryConditionToken ~= nil then Engine.unsubscribe(self._inventoryConditionToken) end
-    if self._localeChangedToken ~= nil then
-        Engine.unsubscribe(self._localeChangedToken)
-        self._localeChangedToken = nil
+function Scene:_bindLiveDebug()
+    LiveDebug.BindScene(self, MapClickAutoPath.CancelForMap, ConditionalActor.OnLiveVariableChanged)
+end
+
+function Scene:_cancelInteractions()
+    self:_setVirtualJoystickMovement(false)
+    MapSceneBase._cancelInteractions(self)
+    self._gameOverRequest = nil
+    self._dialogue:cancel()
+    self._windows:cancelAsyncOperations()
+    self._tutorials:cancel()
+end
+
+function Scene:_disposeMapServices()
+    if self._inventoryConditionToken ~= nil then
+        Engine.unsubscribe(self._inventoryConditionToken)
     end
-    ManagerFunctions.stopVoice()
-    self._tutorials:dispose()
-    self._maps:dispose()
-    self._dialogue:dispose()
     self._windowDefeat:dispose()
     self._windowBattle:dispose()
-    self._windows:dispose()
-    self._environment:dispose()
     if self._pickup ~= nil then
         self._pickup:dispose()
     end
+    self._tutorials:dispose()
+    self._maps:dispose()
+    self._dialogue:dispose()
+    self._windows:dispose()
     self._playerHUD:dispose()
     self._regionTitleUI:dispose()
 end
 
 function Scene:refreshLocale()
-    self._maps:refreshLocale()
+    MapSceneBase.refreshLocale(self)
     self._tutorials:refreshLocale()
     self._dialogue:refreshLocale()
     self._windows:refreshLocale()
 end
 
-function Scene:onFixedTick(fixedDelta)
-    if not self._maps:isTransferInProgress() then
-        self:getGameMap():onFixedTick(fixedDelta)
-    end
-    return super(Scene, self).onFixedTick(fixedDelta)
-end
-
-function Scene:onInput()
-    if not (Input.isKeyPressed() or Input.isKeyReleased()) or self:isInputBlocked() then
-        return
-    end
-    local HotKey = require("Source.Configs.HotKey")
-
-    for key, hotKeyConfig in pairs(HotKey) do
-        if Class.isInstance(self, hotKeyConfig.Scene) and hotKeyConfig.Filter ~= nil
-            and table.contains(hotKeyConfig.Filter, "casual") then
-            local functionWhenPressed = hotKeyConfig.FunctionWhenPressed
-            if functionWhenPressed ~= nil and Input.getKeyPressed(key, false) then
-                if functionWhenPressed(self) then
-                    Input.getKeyPressed(key, true)
-                end
-            end
-            local functionWhenReleased = hotKeyConfig.FunctionWhenReleased
-            if functionWhenReleased ~= nil and Input.getKeyReleased(key, false) then
-                if functionWhenReleased(self) then
-                    Input.getKeyReleased(key, true)
-                end
-            end
-        end
-    end
-end
-
 function Scene:onTick(deltaTime)
     self._tutorials:update()
-    self._environment:updateAudio(deltaTime)
+    return MapSceneBase.onTick(self, deltaTime)
+end
+
+function Scene:_tickMap(deltaTime)
     self._dialogue:update()
     self._regionTitleUI:update(deltaTime)
     if LUDORK_ENABLE_VIRTUAL_JOYSTICK and PLATFORM ~= "web" then
@@ -220,20 +146,16 @@ function Scene:onTick(deltaTime)
     end
     if self._maps:isTransferInProgress() then
         self:_setVirtualJoystickMovement(false)
-        return super(Scene, self).onTick(deltaTime)
+        return
     end
     self._mapClickMoveBlockedUntilLateTick = self:_isMapClickMoveBlocked()
     self:_setVirtualJoystickMovement(not self._mapClickMoveBlockedUntilLateTick and self.player:getMoveEnabled()
             and not self.player:getForbiddenMoving() and not Transition.isTransitionPending()
             and not Transition.isInTransition())
-    local gameMap = self:getGameMap()
-    gameMap:onTick(deltaTime)
-    gameMap:updateAutoTileAnimation(deltaTime)
-    self._environment:updateWorld(self:getGameMap(), self.player, deltaTime)
+    MapSceneBase._tickMap(self, deltaTime)
     if self._windows:canOpenMenu() and Scene.IsMenuOpenTriggered() then
         self:openMenu()
     end
-    return super(Scene, self).onTick(deltaTime)
 end
 
 function Scene:onLateTick(deltaTime)
@@ -246,40 +168,35 @@ function Scene:onLateTick(deltaTime)
     end
     if self._mapInputBlockFrames > 0 then
         Scene.ConsumeMapClickMoveInput()
-        self._mapInputBlockFrames = self._mapInputBlockFrames - 1
     end
-    self:getGameMap():onLateTick(deltaTime)
     return super(Scene, self).onLateTick(deltaTime)
 end
 
 function Scene:loadMap(mapPath, initialPosition)
-    self:_cancelInteractions()
-    Logging.info("Loading map: %s", mapPath)
-    local startTime = perfCounter()
-    local mapFile, mapData = self._maps:replaceMap(mapPath, initialPosition)
-    self._environment:applyMap(self:getGameMap(), mapData)
+    local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
     local region = self._maps:updateRegion()
     Scene.ShowRegionTitle(region)
-    Engine.publish(EventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
-    Logging.info("Loaded map %s in %.3fs", mapFile, perfCounter() - startTime)
+    Engine.publish(MotaEventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
     return mapFile
 end
 
-function Scene:_drawSceneAnims()
-    local animSnapshot = self:getAnims()
-    if not bool(animSnapshot) then
-        return
-    end
-    local gameMap = self:getGameMap()
-    Graphics.setWindowMapView(gameMap:getMapViewRect())
-    for _, anim in ipairs(animSnapshot) do
-        local worldPosition = anim:getPosition()
-        local drawPosition = gameMap:worldToMapViewPosition(worldPosition)
-        anim:setPosition(drawPosition)
-        Graphics.draw(anim)
-        anim:setPosition(worldPosition)
-    end
-    Graphics.setWindowDefaultView()
+function Scene:_renderMap(deltaTime)
+    self._tutorials:updateUI(deltaTime)
+    MapSceneBase._renderMap(self, deltaTime)
+end
+
+function Scene:_bindPlayer()
+    MapSceneBase._bindPlayer(self)
+    self._windows:rebindPlayer()
+    self._playerHUD:setInstance(self.inst)
+end
+
+function Scene:applyPrimaryPlayer()
+    self:_cancelPendingRequests()
+    self:_cancelInteractions()
+    self:_bindPlayer()
+    local mapPath = assert(self.inst:getCurrentMapPath(), "Primary player has no stored map")
+    self:gotoMapAndPos(mapPath, self.player:getMapCell())
 end
 
 function Scene:_drawCommonTipOverlay()
@@ -288,14 +205,6 @@ function Scene:_drawCommonTipOverlay()
         self._regionTitleUI:draw()
     end
     self._tutorials:draw()
-end
-
-function Scene:_renderHandle(deltaTime)
-    self._tutorials:updateUI(deltaTime)
-    self:getGameMap():show()
-    super(Scene, self)._renderHandle(deltaTime)
-    self._maps:processPendingTransfers()
-    self._windows:afterRender()
 end
 
 function Scene.IsMenuOpenTriggered()
@@ -361,40 +270,6 @@ function Scene:isDialogueBlocking()
     return self._dialogue:isBlocking() or (self._pickup ~= nil and self._pickup:getVisible())
 end
 
-function Scene:isGameplayRequestActive()
-    return self._gameplayRequestsActive and SceneManager.getScene() == self
-end
-
-function Scene:getGameInstance()
-    return self.inst
-end
-
-function Scene:getPlayer()
-    return self.player
-end
-
-function Scene:applyLoadedGame(inst)
-    self:_cancelPendingRequests()
-    self:_cancelInteractions()
-    self.inst = inst
-    self.player = inst:getPlayer()
-    self._windows:rebindPlayer()
-    self._playerHUD:setInstance(self.inst)
-    self._maps:invalidateLoadedMap()
-    self:gotoMapAndPos(inst:getCurrentMapPath() or GameSystem.GetStartMap(), self.player:getMapPosition())
-end
-
-function Scene:applyPrimaryPlayer()
-    self:_cancelPendingRequests()
-    self:_cancelInteractions()
-    self.player = self.inst:getPlayer()
-    self._windows:rebindPlayer()
-    self._playerHUD:setInstance(self.inst)
-    self._maps:invalidateLoadedMap()
-    local mapPath = assert(self.inst:getCurrentMapPath(), "Primary player has no stored map")
-    self:gotoMapAndPos(mapPath, self.player:getMapPosition())
-end
-
 function Scene:requestGameOver(player, delay)
     assert(math.isFinite(delay) and delay >= 0, "Game over delay must be finite and non-negative")
     local gameMap = self._maps:peekGameMap()
@@ -422,9 +297,7 @@ function Scene:requestGameOver(player, delay)
 end
 
 function Scene:showMessage(name, message, refActor, localeArgs)
-    return self:showMessageWithContext(
-        name, message, refActor, localeArgs, Dialogue.CaptureLocalVars(Scene.showMessage)
-    )
+    return self:showMessageWithContext(name, message, refActor, localeArgs, Dialogue.CaptureLocalVars())
 end
 
 function Scene:showMessageWithContext(name, message, refActor, localeArgs, localVars)
@@ -433,7 +306,7 @@ end
 
 function Scene:showVoiceMessage(name, message, voiceFileName, refActor, minDistance, spatial)
     return self:showVoiceMessageWithContext(
-        name, message, voiceFileName, refActor, minDistance, spatial, Dialogue.CaptureLocalVars(Scene.showVoiceMessage)
+        name, message, voiceFileName, refActor, minDistance, spatial, Dialogue.CaptureLocalVars()
     )
 end
 
@@ -442,9 +315,7 @@ function Scene:showVoiceMessageWithContext(name, message, voiceFileName, refActo
 end
 
 function Scene:showSelection(name, options, refActor, allowCancel, localeArgs)
-    return self:showSelectionWithContext(
-        name, options, refActor, allowCancel, localeArgs, Dialogue.CaptureLocalVars(Scene.showSelection)
-    )
+    return self:showSelectionWithContext(name, options, refActor, allowCancel, localeArgs, Dialogue.CaptureLocalVars())
 end
 
 function Scene:showDialogueChoice(name, message, options, speaker, allowCancel, cursorX, purchase)
@@ -453,10 +324,6 @@ end
 
 function Scene:showSelectionWithContext(name, options, refActor, allowCancel, localeArgs, localVars)
     return self._dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars)
-end
-
-function Scene:getGameMap()
-    return self._maps:getGameMap()
 end
 
 function Scene:requestFloorStep(teleporter, step)
@@ -473,10 +340,6 @@ function Scene:requestTeleporterTransfer(
     return self._maps:requestTeleporterTransfer(
         targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection
     )
-end
-
-function Scene:gotoMapAndPos(mapPath, pos, blockTransition)
-    return self._maps:gotoMapAndPos(mapPath, pos, blockTransition)
 end
 
 function Scene:tryCenterSymmetricTeleport()
@@ -499,26 +362,6 @@ function Scene:clearFloorMapPreviewCache()
     return self._maps:clearFloorMapPreviewCache()
 end
 
-function Scene:recordAddedActor(actor)
-    return self._maps:recordAddedActor(actor)
-end
-
-function Scene:recordActorPosition(actor, position)
-    return self._maps:recordActorPosition(actor, position)
-end
-
-function Scene:recordDestroyedActor(actor)
-    return self._maps:recordDestroyedActor(actor)
-end
-
-function Scene:recordDestroyedActorTag(actorTag)
-    return self._maps:recordDestroyedActorTag(actorTag)
-end
-
-function Scene:recordTerrainDestructions(layerName, positions)
-    return self._maps:recordTerrainDestructions(layerName, positions)
-end
-
 function Scene:showEnemyBook()
     return self._windows:showEnemyBook()
 end
@@ -533,14 +376,6 @@ end
 
 function Scene:openMenu()
     return self._windows:openMenu()
-end
-
-function Scene:openSaveUI()
-    return self._windows:openSaveUI()
-end
-
-function Scene:openLoadUI()
-    return self._windows:openLoadUI()
 end
 
 function Scene:openTowerCommands()
@@ -604,18 +439,6 @@ function Scene:openAttrShop(actor, shopName, shopDescription, abilities, priceRe
     return self._windows:openAttrShop(actor, shopName, shopDescription, abilities, priceRef, priceIncrement, moneyName)
 end
 
-function Scene:playBgm(bgm, bgmFilter)
-    return self._environment:playBgm(bgm, bgmFilter)
-end
-
-function Scene:setBgmFilter(attr, value)
-    return self._environment:setBgmFilter(attr, value)
-end
-
-function Scene:setBgsFilter(attr, value)
-    return self._environment:setBgsFilter(attr, value)
-end
-
 function Scene:getFloorMapPreviewRevision(mapKey)
     return self._maps:getFloorMapPreviewState(mapKey)
 end
@@ -640,7 +463,7 @@ end
 
 function Scene.ShowRegionTitle(region)
     RegionTitleController.Publish({
-        region = region
+        region = region,
     })
 end
 

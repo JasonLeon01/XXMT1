@@ -1,5 +1,4 @@
 local Engine = require("Engine")
-local GlobalCore = require("GlobalCore")
 local FlashUI = require("Source.Windows.FlashUI")
 local GameSystem = require("Source.System")
 local TowerTools = require("Source.Gameplay.TowerTools")
@@ -83,7 +82,7 @@ function Controller:useSelectedItem()
     if TowerTools.Use(self._scene, self._kind) then
         self:close()
     else
-        GlobalCore.AudioManager.playSound(GameSystem.GetBuzzerSE())
+        GameSystem.PlaySE(GameSystem.GetBuzzerSE())
     end
 end
 

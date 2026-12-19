@@ -33,9 +33,8 @@ function Dialogue:init(scene) end
 
 --- Snapshot user variables belonging to the exact active Blueprint entry function.
 --- Ordinary Lua calls return an empty table.
----@param nodeFunction function
 ---@return table<string, any>
-function Dialogue.CaptureLocalVars(nodeFunction) end
+function Dialogue.CaptureLocalVars() end
 
 --- Replace the active dialogue and retain its text and variable snapshots until completion or cancellation.
 ---@param name       string
@@ -66,8 +65,10 @@ function Dialogue:showVoiceMessage(name, message, voiceFileName, refActor, minDi
 ---@return Engine.AsyncOperation
 ---@param question?   string
 ---@param cursorX?    number
----@param purchase? boolean
-function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX, purchase) end
+---@param purchase?   boolean
+function Dialogue:showSelection(
+    name, options, refActor, allowCancel, localeArgs, localVars, question, cursorX, purchase
+) end
 
 ---@return boolean
 function Dialogue:isBlocking() end

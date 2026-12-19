@@ -2,6 +2,7 @@ local Item = require("Enums.GeneralData.Item")
 local TowerInventory = require("Source.Gameplay.TowerInventory")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
+local MapConstants = require("Source.Configs.MapConstants")
 local TowerNPC = require("Source.MapActors.TowerNPC")
 local Player = require("Source.MapActors.Player")
 local Pickup = require("Source.Utils.Pickup")
@@ -28,63 +29,63 @@ local advice = {
         { speaker = merchant, text = "DEPTH_SHAPE_1536" },
         {
             speaker = merchant,
-            text = "DEPTH_SHAPE_1537"
-        }
+            text = "DEPTH_SHAPE_1537",
+        },
     },
     LatentAdvice = { { speaker = elder, text = 1530 } },
     SageAdvice = { { speaker = elder, text = "DEPTH_SHAPE_1529" } },
     SwordmasterAdvice = { { speaker = elder, text = "DEPTH_SHAPE_1531" } },
     PoisonAdvice = { { speaker = elder, text = "DEPTH_SHAPE_1532" } },
     CriticalAdvice = { { speaker = elder, text = "DEPTH_SHAPE_1533" } },
-    CrystalAdvice = { { speaker = elder, text = "DEPTH_SHAPE_1568" } }
+    CrystalAdvice = { { speaker = elder, text = "DEPTH_SHAPE_1568" } },
 }
 local fairyKey = {
     { speaker = fairy, text = "DEPTH_SHAPE_1504" },
     { speaker = hero, text = 1506 },
     {
         speaker = fairy,
-        text = "DEPTH_SHAPE_1508"
-    }
+        text = "DEPTH_SHAPE_1508",
+    },
 }
 local fairyPassage = { { speaker = hero, text = 1509 }, { speaker = fairy, text = "DEPTH_SHAPE_1511" } }
 local ordinaryEnding = {
     { speaker = hero, text = "DEPTH_SHAPE_1569" },
     {
         speaker = princess,
-        text = "DEPTH_SHAPE_1570"
+        text = "DEPTH_SHAPE_1570",
     },
     {
         speaker = hero,
-        text = "DEPTH_SHAPE_1572"
-    }
+        text = "DEPTH_SHAPE_1572",
+    },
 }
 local hiddenEnding = {
     { speaker = princess, text = "DEPTH_SHAPE_1584" },
     { speaker = hero, text = "DEPTH_SHAPE_1585" },
     {
         speaker = princess,
-        text = "DEPTH_SHAPE_1586"
+        text = "DEPTH_SHAPE_1586",
     },
-    { speaker = hero, text = "DEPTH_SHAPE_1588" }
+    { speaker = hero, text = "DEPTH_SHAPE_1588" },
 }
 local illusion = {
     { speaker = hero, text = "DEPTH_SHAPE_1573" },
     { speaker = chief, text = "DEPTH_SHAPE_1574" },
     {
         speaker = hero,
-        text = "DEPTH_SHAPE_1575"
+        text = "DEPTH_SHAPE_1575",
     },
-    { speaker = chief, text = "DEPTH_SHAPE_1577" }
+    { speaker = chief, text = "DEPTH_SHAPE_1577" },
 }
 local confrontation = {
     { speaker = demon, text = "DEPTH_SHAPE_1579" },
     { speaker = hero, text = "DEPTH_SHAPE_1580" },
     {
         speaker = demon,
-        text = "DEPTH_SHAPE_1581"
+        text = "DEPTH_SHAPE_1581",
     },
     { speaker = hero, text = "DEPTH_SHAPE_1582" },
-    { speaker = demon, text = "DEPTH_SHAPE_1583" }
+    { speaker = demon, text = "DEPTH_SHAPE_1583" },
 }
 
 local function removeFromFloor(actor, scene)
@@ -99,8 +100,7 @@ local function meetFairy(actor, scene, player)
             TowerInventory.SetCount(player, Item.TowerMysticKey, 1)
             Pickup.ShowFirstAcquisition(scene, "TowerMysticKey", "DEPTH_MYSTIC_KEY")
         end)
-    elseif instance:getVariable("TowerFairyPassageOpen") == 0
-        and TowerInventory.HasEmblem(player) then
+    elseif instance:getVariable("TowerFairyPassageOpen") == 0 and TowerInventory.HasEmblem(player) then
         -- Frame 63 tests possession, so an unappraised 0.1 seal qualifies.
         actor:speakPages(scene, fairyPassage, actor, function ()
             instance:setVariable("TowerFairyPassageOpen", 1)
@@ -119,13 +119,13 @@ local function offerAmulet(actor, scene, player)
         end
         local gold = player:getAttr("GOLD", true)
         if gold < 700 then
-            GlobalCore.AudioManager.playSound(GameSystem.GetBuzzerSE())
+            GameSystem.PlaySE(GameSystem.GetBuzzerSE())
             offerAmulet(actor, scene, player)
             return
         end
         player:setAttr("GOLD", gold - 700)
         TowerInventory.SetCount(player, Item.TowerMagicAmulet, 1)
-        GlobalCore.AudioManager.playSound(GameSystem.GetGetSE())
+        GameSystem.PlaySE(GameSystem.GetConfigValue("Audio", "getSE"))
         removeFromFloor(actor, scene)
         Pickup.ShowFirstAcquisition(scene, "TowerMagicAmulet", "DEPTH_AMULET")
     end)
@@ -194,12 +194,12 @@ local function meet(actor, scene, player)
         face.animatable = true
         face.switchInterval = 4 / 26
         actor:speakPages(scene, confrontation, face)
-    elseif event == "PrincessIllusion" and instance:getVariable("TowerAbyssReturnOpen") == 0 then
+    elseif event == "PrincessIllusion" and instance:getVariable(MapConstants.ABYSS_VARIABLE) == 0 then
         -- Frame 114 places a second front-facing hero clip in the upper panel.
         local face = Engine.Actor.new(player:getTexture(), Engine.ToIntRect(0, 0, 32, 32))
         actor:speakPages(scene, illusion, face, function ()
-            instance:clearMapEdits("Basement_24.json")
-            instance:setVariable("TowerAbyssReturnOpen", 1)
+            instance:clearMapEdits(MapConstants.ABYSS_MAP)
+            instance:setVariable(MapConstants.ABYSS_VARIABLE, 1)
         end)
     elseif event == "AbyssWarning" and instance:getVariable("TowerAbyssExitWarned") == 0 then
         instance:setVariable("TowerAbyssExitWarned", 1)

@@ -1,17 +1,14 @@
-local GlobalCore = require("GlobalCore")
 local Player = require("Source.MapActors.Player")
 local System = require("Source.System")
-
-local AudioManager = GlobalCore.AudioManager
 
 local Pickup = {}
 
 local function playPickupSound(actor)
     local getSE = actor.getSE
     if not bool(getSE) then
-        getSE = System.GetGetSE()
+        getSE = System.GetConfigValue("Audio", "getSE")
     end
-    AudioManager.playSound(getSE)
+    System.PlaySE(getSE)
 end
 
 local function recordFirstAcquisition(inst, itemID)
@@ -34,7 +31,7 @@ local function showNewItemMessage(actor, inst, scene)
     end
     scene:showMessage("", "ITEM_NEW", nil, {
         name = actor.attributes.name,
-        desc = actor.attributes.desc
+        desc = actor.attributes.desc,
     })
 end
 

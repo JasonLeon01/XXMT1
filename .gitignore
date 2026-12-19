@@ -1,6 +1,9 @@
 /build/
 /build-web/
 /cmake-build-*/
+/.vs/
+/Main.sln
+/Binaries/
 /bin/
 /dist/
 /Intermediate/

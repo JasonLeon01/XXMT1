@@ -25,7 +25,7 @@ function TowerStair:onOverlap(other)
     local step = self.stairDirection == "Up" and 1 or -1
     local nextMap = region[index + step]
     if nextMap ~= nil then
-        self:goToMap(nextMap .. ".json", self:getMapPosition(), true)
+        self:goToMap(nextMap .. ".json", self:getMapCell(), true)
     end
 end
 

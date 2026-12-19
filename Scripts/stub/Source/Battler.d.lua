@@ -27,9 +27,12 @@ function Battler:setAttr(name, value) end
 ---@param delta integer | number
 function Battler:addAttr(name, delta) end
 
----@param scene          GlobalCore.SceneBase
+--- Play the configured attack animation. XXMT1 applies movement damage immediately.
+---@param scene          Source.Scenes.MapSceneBase
 ---@param targetPosition sf.Vector2f
----@return GlobalCore.Animation | nil
+---@return GlobalCore.Animation | nil animation
+---@return number duration
+---@return number damageTime                    Delay before showing damage, in seconds.
 function Battler:playAttackAnimationAt(scene, targetPosition) end
 
 return Battler

@@ -15,14 +15,14 @@ function View:init(instance)
         Description = assert(self.instance:requireControl("Description")),
         DescriptionArea = assert(self.instance:requireControl("DescriptionArea")),
         ItemName = assert(self.instance:requireControl("ItemName")),
-        Root = assert(self.instance:requireControl("Root"))
+        Root = assert(self.instance:requireControl("Root")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Parts.WindowEquip.WindowEquipStatus
     self.controls = controls
     local assets = {
         StatusPlaceholder1 = self:own(ChildView1.new(assert(self.instance:requireAsset("StatusPlaceholder1")))),
         StatusPlaceholder2 = self:own(ChildView1.new(assert(self.instance:requireAsset("StatusPlaceholder2")))),
-        StatusPlaceholder3 = self:own(ChildView1.new(assert(self.instance:requireAsset("StatusPlaceholder3"))))
+        StatusPlaceholder3 = self:own(ChildView1.new(assert(self.instance:requireAsset("StatusPlaceholder3")))),
     }
     ---@cast assets Internal.UIBase.GeneratedAssets.Parts.WindowEquip.WindowEquipStatus
     self.assets = assets

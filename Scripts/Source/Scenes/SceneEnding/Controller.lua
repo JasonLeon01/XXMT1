@@ -33,7 +33,10 @@ end
 ---@param index integer
 ---@return integer
 local function sample(value, index)
-    if type(value) == "table" then return assert(value[index]) end
+    if Class.isInstance(value, "table") then
+        return assert(value[index])
+    end
+    ---@cast value integer
     return value
 end
 

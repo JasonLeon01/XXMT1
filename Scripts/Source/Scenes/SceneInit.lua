@@ -2,6 +2,7 @@ local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local FileBatch = require("Global.Utils.FileBatch")
 local Logging = require("Global.Utils.Logging")
+local LoadSpecs = require("Global.Data.LoadSpecs")
 local Data = require("Global.Data")
 local BlueprintFiles = require("Global.Data.BlueprintFiles")
 local AnimationCache = require("Source.Utils.AnimationCache")
@@ -30,7 +31,7 @@ end
 
 ---@class Source.Scenes.SceneInit.SceneInit
 local Scene = {
-    _DISPLAY_PROGRESS_COMPLETE_THRESHOLD = 0.999
+    _DISPLAY_PROGRESS_COMPLETE_THRESHOLD = 0.999,
 }
 
 ---@diagnostic disable-next-line: unused
@@ -129,56 +130,14 @@ function Scene:loadGameData()
             suffix = ResourceFileConstants.ANIMATION_CACHE_SUFFIX,
             parseData = cacheFiles,
             recursive = true,
-            required = true
+            required = false,
         },
-        {
-            category = "commonFunctions",
-            root = os.path.join(".", "Data", "CommonFunctions"),
-            suffix = ResourceFileConstants.DATA_EXTENSION,
-            parseData = true,
-            recursive = false,
-            required = true
-        },
-        {
-            category = "tilesets",
-            root = os.path.join(".", "Data", "Tilesets"),
-            suffix = ResourceFileConstants.DATA_EXTENSION,
-            parseData = true,
-            recursive = false,
-            required = true
-        },
-        {
-            category = "autoTiles",
-            root = os.path.join(".", "Data", "AutoTiles"),
-            suffix = ResourceFileConstants.DATA_EXTENSION,
-            parseData = true,
-            recursive = false,
-            required = false
-        },
-        {
-            category = "general",
-            root = os.path.join(".", "Data", "General"),
-            suffix = ResourceFileConstants.DATA_EXTENSION,
-            parseData = true,
-            recursive = false,
-            required = true
-        },
-        {
-            category = "curves",
-            root = os.path.join(".", "Data", "Curves"),
-            suffix = ResourceFileConstants.DATA_EXTENSION,
-            parseData = true,
-            recursive = true,
-            required = false
-        },
-        {
-            category = "textConfigs",
-            root = os.path.join(".", "Data", "TextConfigs"),
-            suffix = ResourceFileConstants.DATA_EXTENSION,
-            parseData = true,
-            recursive = true,
-            required = true
-        }
+        LoadSpecs.commonFunctions,
+        LoadSpecs.tilesets,
+        LoadSpecs.autoTiles,
+        LoadSpecs.general,
+        LoadSpecs.curves,
+        LoadSpecs.textConfigs,
     })
     self:_pumpInitialLoad()
 end
@@ -190,13 +149,9 @@ function Scene:prepareAssets()
     if not self:_awaitCache(request, "planned", false) then
         return
     end
-    local materials = request:needsMaterialExport()
     local shaders = request:needsShaderCompilation()
     local animations = #self._pendingAnimations > 0
     local phases = {}
-    if materials then
-        phases[#phases + 1] = "INIT_MATERIALS"
-    end
     if shaders then
         phases[#phases + 1] = "INIT_SHADERS"
     end
@@ -206,17 +161,10 @@ function Scene:prepareAssets()
     phases[#phases + 1] = "INIT_DATA"
     self._phases = phases
     Logging.info(
-        "Init preflight finished in %.3fs (materials=%s, shaders=%s, animations=%d)",
-        perfCounter() - self._preflightStart, tostring(materials), tostring(shaders), #self._pendingAnimations
+        "Init preflight finished in %.3fs (shaders=%s, animations=%d)", perfCounter() - self._preflightStart,
+        tostring(shaders), #self._pendingAnimations
     )
 
-    if materials then
-        self:_beginPhase()
-    end
-    request:startMaterials()
-    if not self:_awaitCache(request, "materialsReady", materials) then
-        return
-    end
     if shaders then
         self:_beginPhase()
     end
@@ -302,7 +250,7 @@ function Scene:_planAnimationSource(item, payload, sourceRoot, cacheRoot)
             relativePath = relativePath,
             sourcePath = sourcePath,
             sourceTime = os.path.getmtime(sourcePath),
-            fingerprint = fingerprint
+            fingerprint = fingerprint,
         }
     end
     if os.path.isfile(alternateCachePath) then
@@ -400,8 +348,8 @@ function Scene:_planAnimations()
             excludeSuffix = ResourceFileConstants.ANIMATION_CACHE_SUFFIX,
             recursive = true,
             parseData = true,
-            required = true
-        }
+            required = false,
+        },
     })
     while not self._loadCancelled do
         local snapshot = asyncio.poll_file_batch(self._activeBatch, 32)

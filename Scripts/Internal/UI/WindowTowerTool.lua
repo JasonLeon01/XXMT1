@@ -52,13 +52,13 @@ function View:init(instance)
         SwordText1653Text = assert(self.instance:requireControl("SwordText1653Text")),
         SwordText250Ink_ee3acd89 = assert(self.instance:requireControl("SwordText250Ink_ee3acd89")),
         SwordText250Text = assert(self.instance:requireControl("SwordText250Text")),
-        SwordUse = assert(self.instance:requireControl("SwordUse"))
+        SwordUse = assert(self.instance:requireControl("SwordUse")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowTowerTool
     self.controls = controls
     local assets = {
         DoorSurface = self:own(ChildView1.new(assert(self.instance:requireAsset("DoorSurface")))),
-        SwordSurface = self:own(ChildView1.new(assert(self.instance:requireAsset("SwordSurface"))))
+        SwordSurface = self:own(ChildView1.new(assert(self.instance:requireAsset("SwordSurface")))),
     }
     ---@cast assets Internal.UIBase.GeneratedAssets.WindowTowerTool
     self.assets = assets
