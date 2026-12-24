@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:ffdec="https://www.free-decompiler.com/flash" xmlns:xlink="http://www.w3.org/1999/xlink" ffdec:objectType="shape" height="32.0px" width="32.0px" xmlns="http://www.w3.org/2000/svg">
+  <g transform="matrix(1.0, 0.0, 0.0, 1.0, 16.0, 16.0)">
+    <pattern height="32" id="PatternID_334_1" overflow="visible" patternTransform="matrix(1.0, 0.0, 0.0, 1.0, -16.0, -16.0)" patternUnits="userSpaceOnUse" viewBox="0 0 32 32" width="32">
+      <image height="32" style="image-rendering:optimizeQuality" width="32" xlink:href="data:image/PNG;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC6UlEQVR4XrWWzW0bMRCFVUoQuAr7FkeVBDJ0CXwy3EEiwYCuCdJAYt8Xxtol0GzAEXJzGRKzH6lHzVI/0ErrAQhS3OF7b4YztAeDjnY7/Bi2jdKvd7sdnmWym8sP4cfoU57fXYjARWZnxq/RZRwIehcRJalmSCXCZqI8f5Ip5ZH0athKt0gRot+9Z8ESaV3e+zZRJc7RBljOwApcv5ntmnn+8D38fZj2L+B5erVBZmdIGQv/uxHRswB711qLkPXC34fg7vM1kIUS5ySDlAyIQBFDSsTMaZ3Gz/HnfgVgilozxCIXsbJCpsrzJ5ut/IX7k0klgLSrHcuzJ9nb23WYTc/D/PU6tyDXoWq3Uc//fY2+JcbRBlgIdfh2d57BEYQIFST3zRxFNj7ym91dnCaGw5PZRQQMoWoRxNFkpPV7RawzCGXNnve+mxAOMJx/iRlAgMAAFoGI8SFiK4SsVfVjPOfdy+EicFwul3nwGwESYjOR9upMyneJq+s6TBsR7DvnIo73br+IGHXjbAWUIpQJBgREypy+p4GIqqriN+fWASkTFHHJPWBTA8cNEc2eiHXXiThlhhk/1mRA0VsMsJ8mo8zTIn+afNkpQPVARBDX1WNcK+0M+apt8S+zCTbvxg4Bo/yoZCHNnZFCkStaikuZgFD7qgXhcl419TwdR0yLnwVg+mhfuCQidQTAdZ2KkNlWfOz5ZsT6KPof8enexxsBWv5oZEECrBOpJFIitxEragkp+1+4iBDeTnJMV8EovwnYVrtNfbqitK8itOf3Ye+1daGlJzllYE0uQlJvO0LFWOJ1MhVZruymICFSB8Q+p9q5Z0fV+7inbinxOlsqoNRKegcAL33UESpYta6EWv9OBogKiui2vecIkA/3rgconvHpPSnPHGxqP5tygXMV+JRdkWti5SO/zqb7b1f9uuCUWiuAtdqSoT/NJfZBtv5foA2ei3IVmVKua1CW9LfiaAFYCRzBV13QS5U39h+FfwUZuXBj2QAAAABJRU5ErkJggg=="/>
+    </pattern>
+    <path d="M-16.0 -16.0 L16.0 -16.0 16.0 16.0 -16.0 16.0 -16.0 -16.0" ffdec:fill-bitmapId="333" fill-rule="evenodd" style="fill:url(#PatternID_334_1)"/>
+  </g>
+</svg>

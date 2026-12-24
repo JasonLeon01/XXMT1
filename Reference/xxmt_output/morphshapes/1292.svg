@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:ffdec="https://www.free-decompiler.com/flash" xmlns:xlink="http://www.w3.org/1999/xlink" ffdec:objectType="morphshape" height="91.65px" width="14.2px" xmlns="http://www.w3.org/2000/svg">
+  <g transform="matrix(1.0, 0.0, 0.0, 1.0, -3.25, 44.75)">
+    <path d="M10.8 3.8 Q10.5 12.75 11.15 19.1 11.75 25.4 12.9 25.45 14.05 25.5 15.05 19.2 16.05 12.9 16.35 4.0 16.6 -4.9 16.0 -11.2 15.4 -17.55 14.25 -17.6 13.05 -17.65 12.05 -11.35 11.05 -5.1 10.8 3.8 M8.35 3.95 Q7.95 17.1 8.95 26.45 10.0 35.85 11.85 35.95 13.7 35.95 15.3 26.65 16.9 17.35 17.35 4.2 17.75 -9.0 16.75 -18.35 15.7 -27.75 13.85 -27.75 12.0 -27.85 10.4 -18.55 8.75 -9.3 8.35 3.95" fill="url(#gradient0)" fill-rule="evenodd" stroke="none">
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M10.8 3.8 Q10.5 12.75 11.15 19.1 11.75 25.4 12.9 25.45 14.05 25.5 15.05 19.2 16.05 12.9 16.35 4.0 16.6 -4.9 16.0 -11.2 15.4 -17.55 14.25 -17.6 13.05 -17.65 12.05 -11.35 11.05 -5.1 10.8 3.8 M8.35 3.95 Q7.95 17.1 8.95 26.45 10.0 35.85 11.85 35.95 13.7 35.95 15.3 26.65 16.9 17.35 17.35 4.2 17.75 -9.0 16.75 -18.35 15.7 -27.75 13.85 -27.75 12.0 -27.85 10.4 -18.55 8.75 -9.3 8.35 3.95;M6.95 0.7 Q6.55 13.5 7.4 22.65 8.25 31.75 9.95 31.85 11.6 31.85 13.05 22.85 14.5 13.8 14.9 0.95 15.3 -11.85 14.45 -20.95 13.55 -30.05 11.9 -30.1 10.2 -30.15 8.75 -21.1 7.35 -12.1 6.95 0.7 M3.45 0.85 Q2.8 19.8 4.3 33.25 5.75 46.75 8.45 46.9 11.15 46.95 13.45 33.55 15.75 20.2 16.4 1.2 16.95 -17.8 15.5 -31.25 14.0 -44.7 11.35 -44.75 8.65 -44.85 6.35 -31.5 4.0 -18.15 3.45 0.85"/>
+    </path>
+    <path d="M8.35 3.95 Q8.75 -9.3 10.4 -18.55 12.0 -27.85 13.85 -27.75 15.7 -27.75 16.75 -18.35 17.75 -9.0 17.35 4.2 16.9 17.35 15.3 26.65 13.7 35.95 11.85 35.95 10.0 35.85 8.95 26.45 7.95 17.1 8.35 3.95 M10.8 3.8 Q11.05 -5.1 12.05 -11.35 13.05 -17.65 14.25 -17.6 15.4 -17.55 16.0 -11.2 16.6 -4.9 16.35 4.0 16.05 12.9 15.05 19.2 14.05 25.5 12.9 25.45 11.75 25.4 11.15 19.1 10.5 12.75 10.8 3.8 Z" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.0" stroke-width="0.0">
+      <animate attributeName="stroke" dur="2.0s" repeatCount="indefinite" values="#000000;#000000"/>
+      <animate attributeName="stroke-width" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="fill-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M8.35 3.95 Q8.75 -9.3 10.4 -18.55 12.0 -27.85 13.85 -27.75 15.7 -27.75 16.75 -18.35 17.75 -9.0 17.35 4.2 16.9 17.35 15.3 26.65 13.7 35.95 11.85 35.95 10.0 35.85 8.95 26.45 7.95 17.1 8.35 3.95 M10.8 3.8 Q11.05 -5.1 12.05 -11.35 13.05 -17.65 14.25 -17.6 15.4 -17.55 16.0 -11.2 16.6 -4.9 16.35 4.0 16.05 12.9 15.05 19.2 14.05 25.5 12.9 25.45 11.75 25.4 11.15 19.1 10.5 12.75 10.8 3.8 Z;M3.45 0.85 Q4.0 -18.15 6.35 -31.5 8.65 -44.85 11.35 -44.75 14.0 -44.7 15.5 -31.25 16.95 -17.8 16.4 1.2 15.75 20.2 13.45 33.55 11.15 46.95 8.45 46.9 5.75 46.75 4.3 33.25 2.8 19.8 3.45 0.85 M6.95 0.7 Q7.35 -12.1 8.75 -21.1 10.2 -30.15 11.9 -30.1 13.55 -30.05 14.45 -20.95 15.3 -11.85 14.9 0.95 14.5 13.8 13.05 22.85 11.6 31.85 9.95 31.85 8.25 31.75 7.4 22.65 6.55 13.5 6.95 0.7 Z"/>
+    </path>
+  </g>
+  <defs>
+    <radialGradient cx="0" cy="0" gradientTransform="matrix(-0.0012, 0.039, -0.0386, -0.0012, 12.8, 4.1)" gradientUnits="userSpaceOnUse" id="gradient0" r="819.2" spreadMethod="pad">
+      <animateTransform additive="replace" attributeName="gradientTransform" dur="2s" from="1" repeatCount="indefinite" to="1" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="12.8 4.1" repeatCount="indefinite" to="9.8 1.1" type="translate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="91.792" repeatCount="indefinite" to="91.7899" type="rotate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.039 0.0386" repeatCount="indefinite" to="0.0562 0.0555" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="-0.021" repeatCount="indefinite" to="-0.0209" type="skewX"/>
+      <stop offset="0.39215686274509803" stop-color="#ffff99" stop-opacity="0.5019608">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.39215686274509803;0.39215686274509803"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff99;#ffff99"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.5019608;0.101960786"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ff0000" stop-opacity="0.8">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ff0000;#ff0000"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.8;0.2"/>
+      </stop>
+    </radialGradient>
+  </defs>
+</svg>

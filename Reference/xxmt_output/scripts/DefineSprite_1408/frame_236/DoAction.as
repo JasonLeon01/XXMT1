@@ -1,0 +1,10 @@
+_root.valuex = 1;
+_root.valuey = 1;
+_root.canup = 1;
+_root.control = 0;
+_root.countt = 0;
+_root.ddd = 1;
+_root.vsmode.de1.play();
+_root.vsmode.de2.play();
+_root.vsmode.de3.play();
+gotoAndStop(1);

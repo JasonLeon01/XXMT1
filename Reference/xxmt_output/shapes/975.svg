@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:ffdec="https://www.free-decompiler.com/flash" xmlns:xlink="http://www.w3.org/1999/xlink" ffdec:objectType="shape" height="74.0px" width="47.0px" xmlns="http://www.w3.org/2000/svg">
+  <g transform="matrix(1.0, 0.0, 0.0, 1.0, 23.5, 58.0)">
+    <pattern height="74" id="PatternID_975_1" overflow="visible" patternTransform="matrix(1.0, 0.0, 0.0, 1.0, -23.5, -58.0)" patternUnits="userSpaceOnUse" viewBox="0 0 47 74" width="47">
+      <image height="74" style="image-rendering:optimizeQuality" width="47" xlink:href="data:image/PNG;base64,iVBORw0KGgoAAAANSUhEUgAAAC8AAABKCAYAAAArHg1FAAABVElEQVR4Xu2WMQ7CMAxFOTrH4DgcgSN0ZOzIVuTBUvhKG6dKYxv9J1lVHTd5tUrI7XYh9+eyYS4NaeVF/LmsW/gXqAlq7mgsBL0yvfXkCGs3rXVTkR8n5mpY66bT6mprnFiwdHFUzXAsi46qcSGUGMrgPdI7jvfDsS4gdRo4VsNadzkq/Xi9u15gOiKIOUGE189nV3zvuRC05MNQEzySr+Uu4ew3eyTf4uyaVcqJWpPqwUuuIl/e/1b+0rPGaXTi1gIov4d1vqlY5cMhXSzlQ3W1BeW9EFkR16D8LCjvBeW90G1SI9W/LOW9oLwXlPdA9vSafIq9Pr18Ka5B+auhvBeU94LyXlDei/Tyqc82lPdAJPG71xzWhoPyXlDeC8p7QXkvKO/F38jrAS2FvAjqCVKuGmUenwkDSmOElhdQuAysDcde98N3XUHxFF1XdHcpA2tG8AUaDn956tAnTQAAAABJRU5ErkJggg=="/>
+    </pattern>
+    <path d="M-23.5 -58.0 L23.5 -58.0 23.5 16.0 -23.5 16.0 -23.5 -58.0" ffdec:fill-bitmapId="974" fill-rule="evenodd" style="fill:url(#PatternID_975_1)"/>
+  </g>
+</svg>

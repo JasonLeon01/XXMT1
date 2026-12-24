@@ -1,0 +1,11 @@
+this.nameagain = "";
+this.special = "";
+this.hpagain = 0;
+this.atagain = 0;
+this.dfagain = 0;
+this.missagain = 0;
+this.timesagain = 0;
+this.damageagain = 0;
+this.expagain = 0;
+this.goldagain = 0;
+gotoAndStop(1);

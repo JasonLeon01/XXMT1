@@ -1,0 +1,11 @@
+_root.brave = 0.1;
+_root.control = 2;
+_root.getitem.itemname = "{invalid_utf8=198}^{invalid_utf8=166}{invalid_utf8=179}{invalid_utf8=172}{invalid_utf8=245}{invalid_utf8=196}{invalid_utf8=95}{invalid_utf8=165}۪{invalid_utf8=186}{invalid_utf8=179}{invalid_utf8=185}";
+_root.getitem.play();
+_root.p1_2.gotoAndStop(93);
+_root.p6_6.gotoAndStop(93);
+_root.p5_7.gotoAndStop(93);
+_root.p6_2.gotoAndStop(93);
+_root.p11_2.gotoAndStop(126);
+_root.p6_10.gotoAndStop(48);
+_parent.gotoAndStop(126);
