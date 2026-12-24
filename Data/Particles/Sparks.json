@@ -9,14 +9,6 @@
       "time": 0.06666666666666667
     }
   ],
-  "soundTracks": [
-    {
-      "name": "HitSound",
-      "events": [
-        { "time": 0, "asset": "/Game/Assets/Sounds/SparksHit.wav" }
-      ]
-    }
-  ],
   "tracks": [
     {
       "name": "Burst",

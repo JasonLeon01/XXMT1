@@ -79,7 +79,7 @@ function System.Init()
     end
     systemState.fontSize = systemData.fontSize.value
     local iconPath = systemData.icon.value
-    local cursorPath = systemData.cursor.value
+    local cursorPath = PLATFORM == "web" and "" or systemData.cursor.value
     systemState.windowskinName = systemData.windowskinName.value
     systemState.titleBackgroundFile = systemData.titleBackgroundFile.value
     local coverOpaqueAlpha = systemData.coverOpaqueAlpha.value
